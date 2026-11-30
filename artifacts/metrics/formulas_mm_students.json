@@ -1,0 +1,113 @@
+{
+ "models": {
+  "artifacts/model/v4s_kd_sheet_mm": {
+   "cells": 2058082,
+   "grid_cells": 3010478,
+   "grid_ok": true,
+   "formulas": 12536,
+   "formula_chars": 846984,
+   "sheets": 85,
+   "mmult": true,
+   "dm": 128,
+   "per_sheet_top": [
+    [
+     "Blk1_Att",
+     944
+    ],
+    [
+     "Blk2_Att",
+     944
+    ],
+    [
+     "Blk3_Att",
+     944
+    ],
+    [
+     "Blk4_Att",
+     944
+    ],
+    [
+     "Prompt",
+     576
+    ],
+    [
+     "Pixels",
+     576
+    ]
+   ]
+  },
+  "artifacts/model/v4s_kd192_sheet_mm": {
+   "cells": 2864314,
+   "grid_cells": 4144750,
+   "grid_ok": true,
+   "formulas": 15056,
+   "formula_chars": 1023800,
+   "sheets": 85,
+   "mmult": true,
+   "dm": 192,
+   "per_sheet_top": [
+    [
+     "Blk1_Att",
+     1416
+    ],
+    [
+     "Blk2_Att",
+     1416
+    ],
+    [
+     "Blk3_Att",
+     1416
+    ],
+    [
+     "Blk4_Att",
+     1416
+    ],
+    [
+     "Prompt",
+     576
+    ],
+    [
+     "Pixels",
+     576
+    ]
+   ]
+  },
+  "artifacts/model/v4s_kd256_sheet_mm": {
+   "cells": 3932690,
+   "grid_cells": 5541166,
+   "grid_ok": true,
+   "formulas": 17576,
+   "formula_chars": 1202196,
+   "sheets": 85,
+   "mmult": true,
+   "dm": 256,
+   "per_sheet_top": [
+    [
+     "Blk1_Att",
+     1888
+    ],
+    [
+     "Blk2_Att",
+     1888
+    ],
+    [
+     "Blk3_Att",
+     1888
+    ],
+    [
+     "Blk4_Att",
+     1888
+    ],
+    [
+     "Blk1_Ctx",
+     711
+    ],
+    [
+     "Blk2_Ctx",
+     711
+    ]
+   ]
+  }
+ },
+ "time": "2026-11-30 11:53"
+}

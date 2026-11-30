@@ -1,0 +1,42 @@
+{
+ "name": "v4skd192_g3",
+ "set": "e1",
+ "n_prompts": 187,
+ "seeds": 8,
+ "clip_R@5": {
+  "creatures": 0.5474,
+  "objects": 0.5875,
+  "colour": 0.8844,
+  "size": 0.4297,
+  "facing": 0.4531,
+  "pose": 0.2656,
+  "test": 0.3724,
+  "all": 0.5508
+ },
+ "clip_score": 0.3353,
+ "colour_acc": 0.9344,
+ "size_giant_over_tiny_area": 1.287,
+ "size_giant_bigger_share": 0.875,
+ "empty_share": 0.0,
+ "fg_frac": 0.3807,
+ "colours_per_sprite": 2.62,
+ "seed_diversity": 0.4444,
+ "distinct_per_8": 8.0,
+ "neardup_share_lt5pct": 0.0,
+ "neardup_min_diff_median": 0.2361,
+ "vlm": {
+  "naming_acc": {
+   "creatures": 0.8103,
+   "objects": 0.7667,
+   "colour": 0.7688,
+   "size": 0.75,
+   "facing": 0.5469,
+   "pose": 0.7188,
+   "test": 0.4531,
+   "all": 0.6711
+  },
+  "clear_share": 0.3783,
+  "eyes_visible": 0.1887,
+  "facing_acc": 0.5625
+ }
+}

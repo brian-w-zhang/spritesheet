@@ -796,3 +796,20 @@ Batch 256, T 64, step time in seconds:
   Fewer formulas, but slower. The first comparison was unfair (a paused training job was holding memory during the folded run only), so the default build was pushed again (5,324 s, render check matched) and timed with the same job paused and resident, same prompts in the same order. It stayed at 9.4–9.6 s.
 - **Action:** D-61 stays opt-in (`att_fold`, default off). Untested hypothesis for why: `SUM(e)` is recomputed inside every context formula, and the pad-row mask adds per-key work, while the separate Z cells it replaced were cheap.
 - **Learned so far:** formula count was the right lever going from 494k to 26k formulas. At about 12–18k array formulas, what each formula does matters at least as much, and so does when it recalculates. Fusing may make a formula recompute more, or less cache-friendly.
+
+### Middle-width distilled student v4s_kd192 (dm192) [metrics/e1_v4skd192_g3.json, e1_v4skd192_g0.json, e1_paired_v4skd_g3__v4skd192_g3.json, e1_paired_v4skd192_g3__v4skd256_g3.json]
+- **What:** same KD recipe as v4s_kd256 (kd_v4s_b.npz, 75% teacher / 25% real, 50k steps), dm192 H6 mlp384 L4, 1.63M params. Goal: a speed/quality middle point, since browser time now tracks width.
+- **E1** (g 0.3, t 0.8, 187 prompts × 8 seeds):
+
+  | metric | dm128 (v4skd_g3) | **dm192** | dm256 | teacher v4sb |
+  |---|---|---|---|---|
+  | naming | 0.636 | 0.671 | 0.687 | 0.702 |
+  | naming creatures | 0.716 | 0.810 | 0.836 | 0.828 |
+  | clear (not blob) | 0.368 | 0.378 | 0.416 | 0.404 |
+  | eyes | 0.132 | 0.189 | 0.160 | 0.212 |
+  | CLIP R@5 | 0.519 | 0.551 | 0.592 | 0.625 |
+
+- **Paired bootstrap:** dm192 vs dm128: naming +0.035 [−0.008, 0.078], eyes +0.057 [−0.009, 0.123]. dm256 vs dm192: naming +0.016 [−0.020, 0.054], clear +0.037 [−0.009, 0.083]. No interval excludes 0; the trend is monotone in width except eyes.
+- **By eye** (artifacts/eval/e1/sheets/v4skd_g3_vs_v4skd192_g3_vs_v4skd256_g3_creatures.png): dm192 and dm256 frogs and crabs are cleaner and more consistent than dm128; dm256 bees and cats are the most coherent; dm192 sits between.
+- **Formulas** (MMULT build, `formulas_mm_students.json`): dm128 12,536 · dm192 15,056 · dm256 17,576.
+- **Next:** dm192 sheet build pushed to the probe sheet for A4 and browser timing, to place it on the speed/quality curve.
