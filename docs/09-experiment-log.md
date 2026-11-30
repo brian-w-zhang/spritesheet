@@ -712,3 +712,4 @@ Batch 256, T 64, step time in seconds:
   - 26k formulas instead of 494k, with ~6 s warm prompt changes in the browser (measured on the v4s MMULT build).
 
   Brian decides.
+- **Bank site:** `v4skd` (student, g 0.3) added as the first row, 56,048 sprites, 24/24 pixel-exact against the MMULT spec export. Redeployed; the site now has 6 models.

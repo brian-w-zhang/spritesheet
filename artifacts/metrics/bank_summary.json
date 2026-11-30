@@ -93,6 +93,22 @@
    },
    "mean_clip_text": 0.3355,
    "mean_clip_real": 0.9227
+  },
+  "v4skd": {
+   "spec": "v4s_kd@g=0.3:t=0.8:u=v4s_u48",
+   "sprites": 56048,
+   "seconds": 2877.4,
+   "ms_per_sprite": 51.34,
+   "distinct_per_prompt_mean": 8.0,
+   "device": "cpu",
+   "time": "2026-11-30 00:52",
+   "parity_vs_spec": {
+    "spec_model": "v4s_kd_sheet_mm",
+    "pairs": 24,
+    "pixel_exact": 24
+   },
+   "mean_clip_text": 0.3289,
+   "mean_clip_real": 0.912
   }
  }
 }
