@@ -142,6 +142,6 @@ Append-only. Format: `D-NN · date · decision · why · alternatives rejected`.
   - Gate A2 (`test_parity_mmult`, which includes pad prompts) passes on HyperFormula and LibreOffice; the full suite passes (46). The Z block is no longer emitted, so it is not compared; E and ctx still are.
   - *Update, same day:* D-61 is now **opt-in** (cfg `att_fold`, default off) because the browser didn't get faster. On the probe sheet the folded dm256 build (12,012 formulas, A4 8/8) took 12.1–14.5 s warm, against 9.3–9.4 s for the 17,576-formula build [metrics/latency_browser_v4skd256_mm.json].
     - The two runs were under different conditions: a paused training job was resident during the folded run.
-    - The default build is being re-timed under the same conditions before deciding.
+    - *Re-timed under the same conditions* (training paused but resident, same prompts in the same order): the default build took 9.4–9.6 s warm (first change 52.8 s) [latency_browser_v4skd256_mm.json "v4skd256_mmult_onehot_retime"]. The slowdown is real, so D-61 stays **off** by default.
     - Fewer formulas is not automatically faster once the formulas are array formulas.
     - `test_parity_mmult` covers both variants.

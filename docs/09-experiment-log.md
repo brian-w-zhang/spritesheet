@@ -791,7 +791,8 @@ Batch 256, T 64, step time in seconds:
   |---|---|---|
   | 17,576 formulas (earlier run) | 56.3 s | 9.3–9.4 s |
   | 12,012 formulas (folded) | 59.2 s | **12.1–14.5 s** (5 trials) |
+  | 17,576 formulas, re-timed under the folded run's conditions | 52.8 s | 9.4–9.6 s (5 trials) |
 
-  Fewer formulas, but slower. Caveat: in the folded run a paused training job was still holding memory, and the 17.6k run had nothing resident.
-- **Action:** D-61 is now opt-in (`att_fold`). The 17.6k default build is being pushed again to time it under the same conditions as the folded run.
+  Fewer formulas, but slower. The first comparison was unfair (a paused training job was holding memory during the folded run only), so the default build was pushed again (5,324 s, render check matched) and timed with the same job paused and resident, same prompts in the same order. It stayed at 9.4–9.6 s.
+- **Action:** D-61 stays opt-in (`att_fold`, default off). Untested hypothesis for why: `SUM(e)` is recomputed inside every context formula, and the pad-row mask adds per-key work, while the separate Z cells it replaced were cheap.
 - **Learned so far:** formula count was the right lever going from 494k to 26k formulas. At about 12–18k array formulas, what each formula does matters at least as much, and so does when it recalculates. Fusing may make a formula recompute more, or less cache-friendly.

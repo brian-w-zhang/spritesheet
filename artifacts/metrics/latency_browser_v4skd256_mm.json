@@ -41,5 +41,22 @@
   },
   "a4": "parity_sheets_probe_v4skd256_mmfold.json (8/8 pixel-exact)",
   "conditions": "2026-11-30 08:50, training job (v4s_kd192) paused with SIGSTOP for the trials but still resident; memory compressor ~5.8 GB occupied. NOT the same conditions as the 17,576-formula run, which had no job resident."
- }
+ },
+ "v4skd256_mmult_onehot_retime": {
+  "build": "artifacts/model/v4s_kd256_sheet_mm, D-59 + D-60 (default, att_fold off), re-pushed to probe (push render check: 'an owl' seed 6 matches reference: True)",
+  "dm": 256,
+  "formulas": 17576,
+  "first_change_s": {
+   "a frog": 52.8
+  },
+  "warm_change_s": {
+   "a fox": 9.4,
+   "a golden crown": 9.6,
+   "a treasure chest": 9.6,
+   "an owl": 9.6,
+   "a blue slime": 9.4
+  },
+  "conditions": "2026-11-30 10:27, same as the attfold run: v4s_kd192 training paused with SIGSTOP but resident; same prompts in the same order"
+ },
+ "verdict_D61": "Same conditions: default 17,576-formula build warm 9.4-9.6 s vs folded 12,012-formula build 12.1-14.5 s. Fewer formulas, slower recalc. Untested hypothesis: SUM(e) is recomputed inside every ctx formula and the pad-row mask adds per-key work, while the separate Z cells were cheap. D-61 stays opt-in (off)."
 }
