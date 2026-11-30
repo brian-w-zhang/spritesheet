@@ -255,3 +255,66 @@ def sample_grouped(net, unet, ids, noise, guidance=0.0, tau=1.0, trunc=None):
             lg = (1 + guidance) * lg - guidance * unet.logits(None, codes)[:, pos]
         codes[:, pos] = pick(lg, noise[:, pos], tau, trunc)
     return codes
+
+
+# ---------------------------------------------------------------- KV-cached sampling (training-data generation only)
+def _block_kv(b, x, mask, cache):
+    """One Block on the new rows x [B, n, dm] given cached keys/values (cache = (K, V) [B, H, M, dh] or None).
+    mask [B, n, M + n]: which keys each new row sees. Returns (x_out, (K, V) incl. the new rows)."""
+    B, n, dm = x.shape
+    q, k, v = b.qkv(b.n1(x)).view(B, n, 3, b.H, dm // b.H).permute(2, 0, 3, 1, 4)
+    if cache is not None:
+        k, v = torch.cat([cache[0], k], 2), torch.cat([cache[1], v], 2)
+    s = (q @ k.transpose(-1, -2)) / math.sqrt(dm // b.H)
+    s = s.masked_fill(~mask[:, None], float("-inf"))
+    x = x + b.o((torch.softmax(s, -1) @ v).transpose(1, 2).reshape(B, n, dm))
+    return x + b.f2(F.relu(b.f1(b.n2(x)))), (k, v)
+
+
+@torch.no_grad()
+def sample_guided_kv(net, unet, ids, noise, guidance=0.0, tau=1.0, trunc=None, allow=None):
+    """Same sampler as sample_guided (same maths, same picks up to float rounding), but each step runs only the new
+    row through the blocks, reusing cached keys/values: O(T) rows instead of O(T^2). For KD data generation."""
+    B, L = ids.shape
+    T = noise.shape[1]
+    dev = ids.device
+    keyok = ids != 1
+    # conditional chain: prefill the prompt rows with the training mask
+    x = net.text_rows(ids)
+    m = net.mask(ids, 0)
+    cc = []
+    for b in net.blocks:
+        x, kv = _block_kv(b, x, m, None)
+        cc.append(kv)
+    h = x[:, -1:]
+    use_u = bool(guidance) and unet is not None
+    if use_u:
+        xu = unet.start.expand(B, 1, -1)
+        uc = []
+        for b in unet.blocks:
+            xu, kv = _block_kv(b, xu, torch.ones(B, 1, 1, dtype=torch.bool, device=dev), None)
+            uc.append(kv)
+        hu = xu
+    codes = torch.zeros(B, T, dtype=torch.long, device=dev)
+    for t in range(T):
+        lg = net.out(net.nf(h))[:, 0]
+        if use_u:
+            lg = (1 + guidance) * lg - guidance * unet.out(unet.nf(hu))[:, 0]
+        if allow is not None:
+            lg = lg.masked_fill(~allow[t], -1e30)
+        codes[:, t] = pick(lg, noise[:, t], tau, trunc)
+        if t == T - 1:
+            break
+        # new image row t: E[code_t] + pos_img[t]; sees every non-pad prompt key, every image key, and itself
+        x = net.E[codes[:, t]][:, None] + net.pos_img[t]
+        km = torch.cat([keyok, torch.ones(B, t + 1, dtype=torch.bool, device=dev)], 1)[:, None]
+        for i, b in enumerate(net.blocks):
+            x, cc[i] = _block_kv(b, x, km, cc[i])
+        h = x
+        if use_u:
+            xu = unet.E[codes[:, t]][:, None] + unet.pos_img[t]
+            ku = torch.ones(B, 1, t + 2, dtype=torch.bool, device=dev)
+            for i, b in enumerate(unet.blocks):
+                xu, uc[i] = _block_kv(b, xu, ku, uc[i])
+            hu = xu
+    return codes

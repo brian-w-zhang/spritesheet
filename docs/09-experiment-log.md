@@ -813,3 +813,8 @@ Batch 256, T 64, step time in seconds:
 - **By eye** (artifacts/eval/e1/sheets/v4skd_g3_vs_v4skd192_g3_vs_v4skd256_g3_creatures.png): dm192 and dm256 frogs and crabs are cleaner and more consistent than dm128; dm256 bees and cats are the most coherent; dm192 sits between.
 - **Formulas** (MMULT build, `formulas_mm_students.json`): dm128 12,536 · dm192 15,056 · dm256 17,576.
 - **Next:** dm192 sheet build pushed to the probe sheet for A4 and browser timing, to place it on the speed/quality curve.
+
+### KV-cached teacher sampling (D-62) and a 1M-sample KD set (queued)
+- **Observation:** the dm256 student's validation NLL plateaus at about 2.52 from step ~17k (artifacts/runs/logs/v4s_kd256.txt), and with 192 teacher rows per batch over 50k steps each of the 200k KD samples is reused about 48 times. Training loss (≈2.0–2.1) sits well below validation.
+- **Change:** a KV-cached version of the guided sampler. Same codes on 256/256 sequences as the old sampler, 3.7× faster at batch 256 [metrics/kv_sampler_check.json].
+- **Queued:** 1M fresh teacher samples (seed 12, otherwise the kd_v4s_b settings) → `v4s_kd256_1m` (identical recipe to v4s_kd256, only the KD file differs) → E1 g0.3 and g0 → judge. Comparison: paired bootstrap against v4skd256_g3.

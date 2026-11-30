@@ -145,3 +145,8 @@ Append-only. Format: `D-NN · date · decision · why · alternatives rejected`.
     - *Re-timed under the same conditions* (training paused but resident, same prompts in the same order): the default build took 9.4–9.6 s warm (first change 52.8 s) [latency_browser_v4skd256_mm.json "v4skd256_mmult_onehot_retime"]. The slowdown is real, so D-61 stays **off** by default.
     - Fewer formulas is not automatically faster once the formulas are array formulas.
     - `test_parity_mmult` covers both variants.
+- **D-62 · 2026-11-30 · KV-cached teacher sampling for distillation data.**
+  - *What:* `patchgpt.sample_guided_kv` runs only the new row through the blocks at each step, reusing cached keys and values for the prompt and earlier image rows (teacher and unconditional prior both). `scripts/gen_teacher_codes.py` uses it by default (`--no-kv` restores the old sampler).
+  - *Check:* on v4s_b + v4s_u48 (guidance 0.75, tau 0.8), 256 captions gave identical codes on every sequence, 3.7× faster [metrics/kv_sampler_check.json, `scripts/check_kv_sampler.py`].
+  - *Why:* the students reuse each of the 200k teacher samples about 48 times (50k steps × 192 teacher rows per batch). Cheaper generation makes a 1M-sample set practical, to test whether the dm256 student is data-limited.
+  - Training and the spec are unchanged; this only affects how KD data is produced.

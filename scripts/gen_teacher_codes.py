@@ -15,7 +15,7 @@ import torch  # noqa: E402
 
 from spritesheet import tokenizer as T  # noqa: E402
 from spritesheet.data.v3 import OUT as V3, Sampler3  # noqa: E402
-from spritesheet.patchgpt import PatchGPT, UPatchGPT, sample_guided  # noqa: E402
+from spritesheet.patchgpt import PatchGPT, UPatchGPT, sample_guided, sample_guided_kv  # noqa: E402
 
 
 def main():
@@ -29,6 +29,8 @@ def main():
     ap.add_argument("--unet", default=None, help="causal unconditional prior: guided teacher samples (guidance distillation)")
     ap.add_argument("--guidance", type=float, default=0.0)
     ap.add_argument("--trunc", type=float, default=None, help="foreground min-p truncation (patchgpt.pick)")
+    ap.add_argument("--no-kv", action="store_true", help="old uncached sampler (the KV sampler gives identical codes: "
+                    "256/256 sequences on v4s_b + v4s_u48, docs/09; 3.7x faster)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     dev = os.environ.get("SPRITESHEET_DEVICE") or ("mps" if torch.backends.mps.is_available() else "cpu")
@@ -56,14 +58,14 @@ def main():
         ids = torch.tensor([T.encode(x, vocab) for x in c], device=dev)
         u = torch.rand(len(c), cfg["T"], cfg["Kp"], generator=g).clamp(1e-9, 1 - 1e-9)
         noise = (-torch.log(-torch.log(u))).to(dev)
-        codes.append(sample_guided(net, unet, ids, noise, a.guidance, a.tau, a.trunc, allow=allow).cpu().numpy().astype(np.int16))
+        codes.append((sample_guided if a.no_kv else sample_guided_kv)(net, unet, ids, noise, a.guidance, a.tau, a.trunc, allow=allow).cpu().numpy().astype(np.int16))
         caps += c
         if len(caps) % (a.batch * 20) == 0:
             print(len(caps), f"{time.time() - t0:.0f}s", flush=True)
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     np.savez_compressed(a.out, caption=np.array(caps[: a.n]), codes=np.concatenate(codes)[: a.n],
                         meta=json.dumps({"teacher": a.teacher, "tau": a.tau, "n": a.n, "p_short": a.p_short, "unet": a.unet,
-                                         "guidance": a.guidance, "trunc": a.trunc}))
+                                         "guidance": a.guidance, "trunc": a.trunc, "seed": a.seed}))
     print("wrote", a.out, a.n, f"{time.time() - t0:.0f}s")
 
 
