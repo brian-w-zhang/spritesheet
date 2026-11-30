@@ -122,3 +122,14 @@ Append-only. Format: `D-NN · date · decision · why · alternatives rejected`.
   - *Engines:* MMULT spills natively in Google Sheets and HyperFormula (array arithmetic on). The xlsx writer emits `Spill` cells as array formulas over their range and drops the Sheets-only `ARRAYFORMULA(...)` wrapper. LibreOffice 26.8 evaluates them.
   - *Gate A2* passes on both engines for v3-P with and without guidance, and for slot models with and without guidance (`tests/test_pixcell_p.py::test_parity_mmult`). Lint allows MMULT/TRANSPOSE/ARRAYFORMULA only in MMULT builds.
   - *Formulas* on the small random test models: 3.7k–4.7k, against 18.6k–26.1k for per-cell builds.
+- **D-60 · 2026-11-30 · MMULT build: whole-row embedding lookups as one-hot MMULT.**
+  - *Why:* after D-59 the per-cell input lookups were the largest formula block left. Inputs had 10,880 formulas at dm128 and 20,992 at dm256, and U_X0 had 3,264.
+  - *What:* in MMULT builds (`emit_p.compile_p`), each WordVec row, X0 row and U_X0 row is one array formula, `MMULT((idx_row = i)*1, table) [+ position row]`. Here `idx_row` is a constant row of row numbers stored under the table.
+    - This is exact: one product by 1, and the rest are products by 0.
+    - It costs about 1,073 × dm multiply-adds per image row, roughly 15% more arithmetic than the stack.
+  - *Rejected:*
+    - `INDEX(range, r, column_array)`: Google Sheets silently returns a single value instead of a row (probe-sheet test, docs/09 speed experiment 4).
+    - `INDEX(range, r, 0)`: HyperFormula rejects it.
+    - `OFFSET`: HyperFormula only takes constant arguments.
+    - `FILTER`: HyperFormula's FILTER is 1-D only.
+  - *Result:* formulas drop 26,474 → 12,536 for the dm128 build and 41,626 → 17,576 for dm256 [metrics/formulas_mm_before_onehot.json → formulas_mm_onehot.json]. Gate A2 (`test_parity_mmult`) passes on HyperFormula and LibreOffice; the full suite passes (46).

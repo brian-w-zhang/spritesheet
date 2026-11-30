@@ -713,3 +713,54 @@ Batch 256, T 64, step time in seconds:
 
   Brian decides.
 - **Bank site:** `v4skd` (student, g 0.3) added as the first row, 56,048 sprites, 24/24 pixel-exact against the MMULT spec export. Redeployed; the site now has 6 models.
+
+### Wider distilled student v4s_kd256 (dm256) [metrics/e1_v4skd256_g3.json, e1_v4skd256_g0.json, e1_paired_v4skd_g3__v4skd256_g3.json; sheets/v4skd_g3_vs_v4skd256_g3_vs_v4sb_creatures.png]
+- **Why:** the dm128 student kept only part of the teacher's gain, which pointed to capacity. The MMULT build makes width cheap in formulas, because the formula count grows with rows, not with dm².
+- **Setup:**
+  - Same distillation data as v4s_kd: 200k samples from the teacher v4s_b, 75% teacher and 25% real.
+  - Student: dm256, H8, mlp512, L4; 2.69M parameters against 0.82M for v4s_kd.
+  - Training: 50k steps from scratch, 18,019 s; final val NLL 2.523, token accuracy 0.485.
+- **E1** (sampled with u48 guidance g 0.3 and t 0.8 unless noted):
+
+  | metric | v3 | v4s | v4skd (dm128) | **v4skd256** | v4skd256 g 0 | teacher v4sb |
+  |---|---|---|---|---|---|---|
+  | naming, all | 0.539 | 0.596 | 0.636 | **0.687** | 0.687 | 0.702 |
+  | naming, creatures | 0.578 | 0.638 | 0.716 | **0.836** | 0.759 | 0.828 |
+  | naming, objects | 0.708 | 0.750 | 0.792 | **0.850** | 0.858 | 0.833 |
+  | clear | 0.223 | 0.316 | 0.368 | **0.416** | 0.410 | 0.404 |
+  | eyes | 0.047 | 0.146 | 0.132 | **0.160** | 0.179 | 0.212 |
+  | CLIP R@5 | 0.443 | 0.473 | 0.519 | **0.592** | 0.578 | 0.625 |
+
+- **Paired, v4skd → v4skd256** (both g 0.3):
+  - naming +0.051, CI [0.012, 0.091], p 0.006;
+  - clear +0.048, CI [0.004, 0.094], p 0.019;
+  - eyes +0.028, CI [−0.033, 0.090] (not significant).
+- **By eye** (creatures sheet, 8 fixed seeds each, not picked), the dm256 student looks like the teacher:
+  - cats have faces;
+  - frogs have eyes and spots;
+  - crabs, bats and ducks have clean silhouettes;
+  - dogs and foxes have legs and tails.
+
+  The dm128 student's cats and dogs are often pale blobs. The judge agrees with what I see here.
+- **Lesson:** the distillation gap was mostly capacity. At 2.7M parameters, the sheet-size student scores at the teacher's level on naming and clarity (teacher 5.3M), and it still trails on eyes.
+- **Decision:** v4s_kd256 (g 0.3, t 0.8) is the new best sheet model. Next:
+  1. MMULT build;
+  2. A4 on the probe sheet;
+  3. browser timing (dm256 has 4× the multiply-adds per row);
+  4. bank.
+
+### Speed experiment 4: whole-row lookups (D-60) [metrics/formulas_mm_before_onehot.json, formulas_mm_onehot.json]
+- **Problem:** the input embedding lookups were the largest per-cell block left in the MMULT build: Inputs 10,880 formulas at dm128 and 20,992 at dm256.
+- **Probe-sheet test** (scratch tab `ProbeIdx`, API readback):
+  - `ARRAYFORMULA(INDEX(range, r, column_array))` returns **one value**, and adding a row to it returns a wrong row with no error. So Sheets does not vectorise INDEX's column argument.
+  - `INDEX(range, r, 0)` and `OFFSET(…,1,n)` return the whole row in Sheets.
+- **Local engines:** HyperFormula rejects `INDEX(r,c,0)`, takes OFFSET only with constant arguments, and its FILTER is 1-D only.
+- **Fix:** a one-hot `MMULT((idx_row=i)*1, table)` works in all three engines and is exact.
+
+  | build | formulas before | after |
+  |---|---|---|
+  | v4s_kd MMULT (dm128) | 26,474 | **12,536** |
+  | v4s_kd256 MMULT (dm256) | 41,626 | **17,576** |
+
+- **Lesson for the write-up:** a formula that is "valid" in Sheets can still compute the wrong thing silently when it is array-ified. Every vectorisation needs a readback check on real Sheets, not only on the local engines.
+- **Next:** A4 for the dm256 build on real Sheets (push running), then browser timing.

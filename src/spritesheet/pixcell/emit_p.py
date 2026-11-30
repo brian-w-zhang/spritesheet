@@ -105,7 +105,7 @@ def compile_p(w, cfg, vocab_words, palette_hex, default_prompt="a red frog", def
     """mmult (default cfg["mmult"]): per-row array formulas (emit_pm, D-59) instead of per-cell SUMPRODUCT."""
     L, T, Kp, dm, P = T_L(cfg), cfg["T"], cfg["Kp"], cfg["dm"], cfg["P"]
     mmult = bool(cfg.get("mmult", False)) if mmult is None else bool(mmult)
-    from .emit_pm import emit_stack_mm, wtab_io
+    from .emit_pm import emit_stack_mm, lin_row, wtab_io
     stack = emit_stack_mm if mmult else emit_stack
     N = L + T - 1
     S, Ks = int(cfg.get("slots", 0)), int(cfg.get("Ks", Kp))   # v4 slot models (D-57): S palette tokens first
@@ -129,24 +129,40 @@ def compile_p(w, cfg, vocab_words, palette_hex, default_prompt="a red frog", def
     wb.meta["seed_range"] = "'Seed'!A1:B1"
 
     # ---- input rows X0: prompt words, then image tokens fed back from Codes
-    Win = _wtab(wb, "W_in", w["Win"].T, w["b_in"])
+    Win = wtab_io(wb, "W_in", w["Win"], w["b_in"]) if mmult else _wtab(wb, "W_in", w["Win"].T, w["b_in"])
     Pt = _wtab(wb, "W_postext", w["pos_text"])
     Eb = _wtab(wb, "W_E", w["E"])
     Pi = _wtab(wb, "W_posimg", w["pos_img"])
     Db = _wtab(wb, "W_D", w["D"])
     d = w["wordvec"].shape[1]
     WVr = wb.add_block("WV", "Inputs", 1, 1, L, d)
-    wb.fill(WVr, lambda n, k: f"=INDEX({tk['WV']},Tokens!$D${1 + n},{k + 1})")
     X0 = wb.add_block("X0", "Inputs", 1, d + 2, N, dm)
     CODES = wb.add_block("Codes", "Out", 1, 1, T, 1)
     ER = Eb.range("W_E", absolute=True)
+    if mmult:
+        # one array formula per row. Whole-row lookups are a one-hot MMULT((idx_row=i)*1, table), exact (x*1 + 0s):
+        # Google Sheets does NOT vectorise INDEX(range, r, column_array) (it silently returns one value; docs/09
+        # speed experiment 4); HyperFormula rejects INDEX(range, r, 0), takes OFFSET only with constant arguments
+        # and its FILTER is 1-D only.
+        nwv = int(w["wordvec"].shape[0])
+        WIX = _idx_row(wb, "WordVec", nwv + 2, 1, nwv)
+        EIX = _idx_row(wb, "W_E", Eb.r0 + Eb.nrows + 1, 1, Eb.nrows, start=0)
+        for n in range(L):
+            wb.set("Inputs", WVr.r0 + n, WVr.c0, Spill(f"=ARRAYFORMULA(MMULT(({WIX}=Tokens!$D${1 + n})*1,{tk['WV']}))", 1, d))
+            wb.set("Inputs", X0.r0 + n, X0.c0, Spill(
+                f"=ARRAYFORMULA({lin_row(WVr.row_range(n), *Win)}+{Pt.row_range(n, sheet='W_postext')})", 1, dm))
+        for t in range(T - 1):
+            wb.set("Inputs", X0.r0 + L + t, X0.c0, Spill(
+                f"=ARRAYFORMULA(MMULT(({EIX}={CODES.ref(t, 0, 'Out')})*1,{ER})+{Pi.row_range(t, sheet='W_posimg')})", 1, dm))
+    else:
+        wb.fill(WVr, lambda n, k: f"=INDEX({tk['WV']},Tokens!$D${1 + n},{k + 1})")
 
-    def x0cell(n, j):
-        if n < L:
-            return f"=" + _lin(Win, j, WVr.row_range(n), d) + f"+{Pt.ref(n, j, 'W_postext')}"
-        t = n - L
-        return f"=INDEX({ER},{CODES.ref(t, 0, 'Out')}+1,{j + 1})+{Pi.ref(t, j, 'W_posimg')}"
-    wb.fill(X0, x0cell)
+        def x0cell(n, j):
+            if n < L:
+                return f"=" + _lin(Win, j, WVr.row_range(n), d) + f"+{Pt.ref(n, j, 'W_postext')}"
+            t = n - L
+            return f"=INDEX({ER},{CODES.ref(t, 0, 'Out')}+1,{j + 1})+{Pi.ref(t, j, 'W_posimg')}"
+        wb.fill(X0, x0cell)
     keymask = lambda m: f"Tokens!$E${1 + m}" if m < L else None
     xf = stack(wb, w, "", X0, N, dm, cfg["H"], cfg["mlp"], cfg["layers"], keymask)
 
@@ -159,8 +175,16 @@ def compile_p(w, cfg, vocab_words, palette_hex, default_prompt="a red frog", def
         UP = _wtab(wb, "U_W_pos", w["U_pos"])
         US = _wtab(wb, "U_W_start", w["U_start"][None, :])
         UER = UE.range("U_W_E", absolute=True)
-        wb.fill(U0, lambda t, j: f"={US.ref(0, j, 'U_W_start')}" if t == 0 else
-                f"=INDEX({UER},{CODES.ref(t - 1, 0, 'Out')}+1,{j + 1})+{UP.ref(t - 1, j, 'U_W_pos')}")
+        if mmult:
+            UIX = _idx_row(wb, "U_W_E", UE.r0 + UE.nrows + 1, 1, UE.nrows, start=0)
+            wb.fill(Block("U_X0", U0.r0, U0.c0, 1, cfg["U_dm"]), lambda _, j: f"={US.ref(0, j, 'U_W_start')}")
+            for t in range(1, T):
+                wb.set("U_X0", U0.r0 + t, U0.c0, Spill(
+                    f"=ARRAYFORMULA(MMULT(({UIX}={CODES.ref(t - 1, 0, 'Out')})*1,{UER})"
+                    f"+{UP.row_range(t - 1, sheet='U_W_pos')})", 1, cfg["U_dm"]))
+        else:
+            wb.fill(U0, lambda t, j: f"={US.ref(0, j, 'U_W_start')}" if t == 0 else
+                    f"=INDEX({UER},{CODES.ref(t - 1, 0, 'Out')}+1,{j + 1})+{UP.ref(t - 1, j, 'U_W_pos')}")
         ux = stack(wb, w, "U", U0, T, cfg["U_dm"], cfg["U_H"], cfg["U_mlp"], cfg["U_layers"],
                    tab=lambda l, part: f"U{l + 1}_{part}")
         UWo = wtab_io(wb, "U_W_out", w["U_Wout"], w["U_bout"]) if mmult else _wtab(wb, "U_W_out", w["U_Wout"].T, w["U_bout"])
@@ -229,6 +253,13 @@ def compile_p(w, cfg, vocab_words, palette_hex, default_prompt="a red frog", def
     emit_output(wb, px, palette_hex, render, tk["PROMPT"])
     emit_about(wb, w, cfg, vocab_words, palette_hex, spec="src/spritesheet/reference_p.py")
     return wb
+
+
+def _idx_row(wb: Workbook, sheet: str, r0: int, c0: int, n: int, start=1) -> str:
+    """Constant row start..start+n-1 on `sheet` (one-hot keys for whole-row lookups); returns its absolute range."""
+    b = wb.add_block(f"{sheet}.idx", sheet, r0, c0, 1, n)
+    wb.fill(b, lambda _, j: float(j + start))
+    return b.range(sheet, absolute=True)
 
 
 def T_L(cfg):
