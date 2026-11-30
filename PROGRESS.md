@@ -51,3 +51,11 @@ Started 2026-11-04 ~00:30 EST (overnight `/goal` run). Updated after every miles
     2. evaluate on E1;
     3. size control and colour richness are the weak spots;
     4. facing needs labels (29 of 217k captions mention it).
+- 2026-11-30 · **dm256 distilled student, MMULT build to ~17.6k formulas, bank site at 7 models** (docs/09 "Wider distilled student", "Speed experiment 4/5"; D-59, D-60, D-61):
+  - **Model:** `v4s_kd256` (dm256 H8 L4, 2.69M params, distilled from teacher `v4s_b`): naming 0.687, clear 0.416, about teacher level; eyes 0.160 vs teacher 0.212 (`e1_v4skd256_g3.json`, `e1_paired_v4skd_g3__v4skd256_g3.json`). Best model small enough for the sheet.
+  - **Sheet build:** `artifacts/model/v4s_kd256_sheet_mm` (g 0.3, t 0.8). Per-row MMULT (D-59) + one-hot MMULT lookups on an `Idx` tab (D-60): 17,576 formulas, grid 5.54M cells (`formulas_mm_onehot.json`). A4 on the probe sheet: 8/8 pixel-exact (`parity_sheets_probe_v4skd256_mm.json`).
+  - **Browser latency** (canvas poller, `latency_browser_v4skd256_mm.json`): first change ~53–56 s, warm prompt change 9.3–9.6 s.
+  - **Rejected:** D-61 attention fold (12,012 formulas) was slower in the browser under the same conditions (12.1–14.5 s vs 9.4–9.6 s); kept opt-in (`att_fold`, off).
+  - **Bank site:** 7 models, deployed to the `spritesheet-bank` Vercel project (always pass `--project spritesheet-bank`; `.vercel/project.json` points at a stray `bank-site` project, not deleted, owner to decide).
+  - **Running:** `v4s_kd192` (dm192 middle point) training; its E1 gen + judge are queued in `artifacts/queue/jobs.txt`.
+  - **Open for the owner:** replace v3 on the demo sheet with the dm256 student? (not done; demo sheet unchanged).
