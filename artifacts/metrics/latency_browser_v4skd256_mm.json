@@ -1,8 +1,45 @@
 {
  "what": "Prompt change -> sprite redrawn, timed in Chrome with an in-page canvas poller (100 ms) on the Prompt tab display; seed 5 and guidance 0.3 unchanged. 'first change' = first edit after opening the sheet. Same method as latency_browser_v4mm_vs_v3.json.",
  "conditions": "2026-11-30 07:25, MacBook M4 16 GB; no training or bank job running (bank generation had finished); probe sheet",
- "v4skd256_mmult_onehot": {"build": "artifacts/model/v4s_kd256_sheet_mm, D-59 + D-60 (one-hot input lookups), before D-61", "dm": 256, "formulas": 17576,
-   "first_change_s": {"a frog": 56.3}, "warm_change_s": {"a fox": 9.3, "a golden crown": 9.4, "a treasure chest": 9.4},
-   "a4": "parity_sheets_probe_v4skd256_mm.json (8/8 pixel-exact)"},
- "reference_v4s_mmult_dm128": {"formulas": 26473, "first_change_s": 37.5, "warm_change_s": [5.6, 5.7, 7.8], "source": "latency_browser_v4mm_vs_v3.json"}
+ "v4skd256_mmult_onehot": {
+  "build": "artifacts/model/v4s_kd256_sheet_mm, D-59 + D-60 (one-hot input lookups), before D-61",
+  "dm": 256,
+  "formulas": 17576,
+  "first_change_s": {
+   "a frog": 56.3
+  },
+  "warm_change_s": {
+   "a fox": 9.3,
+   "a golden crown": 9.4,
+   "a treasure chest": 9.4
+  },
+  "a4": "parity_sheets_probe_v4skd256_mm.json (8/8 pixel-exact)"
+ },
+ "reference_v4s_mmult_dm128": {
+  "formulas": 26473,
+  "first_change_s": 37.5,
+  "warm_change_s": [
+   5.6,
+   5.7,
+   7.8
+  ],
+  "source": "latency_browser_v4mm_vs_v3.json"
+ },
+ "v4skd256_mmult_attfold": {
+  "build": "artifacts/model/v4s_kd256_sheet_mm, D-59 + D-60 + D-61 (one attention formula per row/head, Z inlined)",
+  "dm": 256,
+  "formulas": 12012,
+  "first_change_s": {
+   "a frog": 59.2
+  },
+  "warm_change_s": {
+   "a fox": 14.5,
+   "a golden crown": 13.3,
+   "a treasure chest": 12.1,
+   "an owl": 12.3,
+   "a blue slime": 12.3
+  },
+  "a4": "parity_sheets_probe_v4skd256_mmfold.json (8/8 pixel-exact)",
+  "conditions": "2026-11-30 08:50, training job (v4s_kd192) paused with SIGSTOP for the trials but still resident; memory compressor ~5.8 GB occupied. NOT the same conditions as the 17,576-formula run, which had no job resident."
+ }
 }

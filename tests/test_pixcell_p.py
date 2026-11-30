@@ -103,17 +103,20 @@ def test_parity_v4_slots(guidance):
     assert r["lint_violations"] == 0 and r["pass"]
 
 
-@pytest.mark.parametrize("kind,guidance", [("v3p", 0.0), ("v3p", 2.0), ("slots", 0.0), ("slots", 1.0)])
-def test_parity_mmult(kind, guidance):
-    """D-59: the MMULT build (per-row array formulas) matches the spec on both engines, block by block."""
+@pytest.mark.parametrize("kind,guidance,fold", [("v3p", 0.0, False), ("v3p", 2.0, False), ("slots", 0.0, False),
+                                             ("slots", 1.0, False), ("v3p", 2.0, True), ("slots", 1.0, True)])
+def test_parity_mmult(kind, guidance, fold):
+    """D-59: the MMULT build (per-row array formulas) matches the spec on both engines, block by block.
+    fold: D-61 attention (one formula per row and head, Z inlined)."""
     if not os.path.exists(os.path.join(ROOT, "tools", "node_modules", "hyperformula")):
         pytest.skip("HyperFormula not installed (npm ci --prefix tools)")
     w, cfg, vocab, pal = _model(guidance, 3) if kind == "v3p" else _slot_model(guidance)
+    cfg = {**cfg, "att_fold": fold}
     wb = emit_p.compile_p(w, cfg, vocab, pal, mmult=True)
     r = G.parity(wb, w, cfg, vocab, CASES, G.ENGINES)
     out = os.path.join(ROOT, "artifacts", "metrics", "parity_ops_v3p.json")
     prev = json.load(open(out)) if os.path.exists(out) else {}
-    prev[f"mmult,{kind},guidance={guidance:g}"] = {k: v for k, v in r.items()}
+    prev[f"mmult,{kind},guidance={guidance:g}" + (",att_fold" if fold else "")] = {k: v for k, v in r.items()}
     json.dump(prev, open(out, "w"), indent=1, default=G.np_default)
     for eng, e in r["engines"].items():
         assert e["n_fail"] == 0 and e["error_cells"] == 0, (eng, e["failures"][:2])

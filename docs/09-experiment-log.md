@@ -782,3 +782,16 @@ Batch 256, T 64, step time in seconds:
 ### Bank: v4s_kd256 added (7 models) [metrics/bank_summary.json "added"]
 - 56,048 sprites in 2,756 s (49 ms per sprite, CPU); 24/24 pixel-exact against the MMULT spec export `v4s_kd256_sheet_mm`. It is listed first in each row as "v4 distilled wide".
 - Redeployed to the existing `spritesheet-bank` project (https://spritesheet-bank.vercel.app; the live meta lists 7 models).
+
+### Speed experiment 5: attention fold (D-61) on real Sheets [metrics/parity_sheets_probe_v4skd256_mmfold.json, latency_browser_v4skd256_mm.json "v4skd256_mmult_attfold"]
+- **Push:** the same model with D-61 (12,012 formulas, 32% fewer): 3,656 s, 260 requests. **A4:** 8/8 pixel-exact.
+- **Browser:**
+
+  | build | first change | warm changes |
+  |---|---|---|
+  | 17,576 formulas (earlier run) | 56.3 s | 9.3–9.4 s |
+  | 12,012 formulas (folded) | 59.2 s | **12.1–14.5 s** (5 trials) |
+
+  Fewer formulas, but slower. Caveat: in the folded run a paused training job was still holding memory, and the 17.6k run had nothing resident.
+- **Action:** D-61 is now opt-in (`att_fold`). The 17.6k default build is being pushed again to time it under the same conditions as the folded run.
+- **Learned so far:** formula count was the right lever going from 494k to 26k formulas. At about 12–18k array formulas, what each formula does matters at least as much, and so does when it recalculates. Fusing may make a formula recompute more, or less cache-friendly.

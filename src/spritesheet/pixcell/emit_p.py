@@ -106,7 +106,11 @@ def compile_p(w, cfg, vocab_words, palette_hex, default_prompt="a red frog", def
     L, T, Kp, dm, P = T_L(cfg), cfg["T"], cfg["Kp"], cfg["dm"], cfg["P"]
     mmult = bool(cfg.get("mmult", False)) if mmult is None else bool(mmult)
     from .emit_pm import emit_stack_mm, lin_row, wtab_io
-    stack = emit_stack_mm if mmult else emit_stack
+    if mmult:
+        fold = bool(cfg.get("att_fold", False))
+        stack = lambda *a, **k: emit_stack_mm(*a, att_fold=fold, **k)
+    else:
+        stack = emit_stack
     N = L + T - 1
     S, Ks = int(cfg.get("slots", 0)), int(cfg.get("Ks", Kp))   # v4 slot models (D-57): S palette tokens first
     Gd = int(round((T - S) ** 0.5))
