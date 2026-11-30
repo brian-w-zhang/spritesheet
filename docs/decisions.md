@@ -127,6 +127,7 @@ Append-only. Format: `D-NN · date · decision · why · alternatives rejected`.
   - *What:* in MMULT builds (`emit_p.compile_p`), each WordVec row, X0 row and U_X0 row is one array formula, `MMULT((idx_row = i)*1, table) [+ position row]`. Here `idx_row` is a constant row of row numbers stored under the table.
     - This is exact: one product by 1, and the rest are products by 0.
     - It costs about 1,073 × dm multiply-adds per image row, roughly 15% more arithmetic than the stack.
+    - The index rows live on their own small `Idx` tab. In the first version they sat under each table, which made the WordVec tab's grid vocab × vocab. Google refused the push because the grid exceeded its 20M-cell limit: Sheets counts whole grids, not only filled cells. `scripts/count_formulas.py` now reports `grid_cells`.
   - *Rejected:*
     - `INDEX(range, r, column_array)`: Google Sheets silently returns a single value instead of a row (probe-sheet test, docs/09 speed experiment 4).
     - `INDEX(range, r, 0)`: HyperFormula rejects it.

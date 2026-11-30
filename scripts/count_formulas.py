@@ -1,4 +1,5 @@
 """Formula / cell counts of a compiled sheet build (no Google API): how big is what we would push?
+grid_cells = sum of rows x cols over tabs; Google Sheets refuses a workbook whose grids exceed 20M cells.
 
   uv run python scripts/count_formulas.py artifacts/model/v4s_kd_sheet_mm [more model dirs] --out artifacts/metrics/x.json
 """
@@ -19,7 +20,8 @@ def count(model_dir):
             cells += 1
             if isinstance(v, str) and v.startswith("="):
                 f += 1; ch += len(v); per[s] += 1
-    return {"cells": cells, "formulas": f, "formula_chars": ch, "sheets": len(wb.sheets),
+    grid = sum(a * b for a, b in (wb.dims(s) for s in wb.sheets))
+    return {"cells": cells, "grid_cells": grid, "grid_ok": grid < 20_000_000, "formulas": f, "formula_chars": ch, "sheets": len(wb.sheets),
             "mmult": bool(wb.meta.get("mmult")), "dm": cfg["dm"], "per_sheet_top": per.most_common(6)}
 
 

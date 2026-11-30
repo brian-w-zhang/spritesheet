@@ -145,8 +145,8 @@ def compile_p(w, cfg, vocab_words, palette_hex, default_prompt="a red frog", def
         # speed experiment 4); HyperFormula rejects INDEX(range, r, 0), takes OFFSET only with constant arguments
         # and its FILTER is 1-D only.
         nwv = int(w["wordvec"].shape[0])
-        WIX = _idx_row(wb, "WordVec", nwv + 2, 1, nwv)
-        EIX = _idx_row(wb, "W_E", Eb.r0 + Eb.nrows + 1, 1, Eb.nrows, start=0)
+        WIX = _idx_row(wb, "WordVec", 1, nwv)
+        EIX = _idx_row(wb, "W_E", 2, Eb.nrows, start=0)
         for n in range(L):
             wb.set("Inputs", WVr.r0 + n, WVr.c0, Spill(f"=ARRAYFORMULA(MMULT(({WIX}=Tokens!$D${1 + n})*1,{tk['WV']}))", 1, d))
             wb.set("Inputs", X0.r0 + n, X0.c0, Spill(
@@ -176,7 +176,7 @@ def compile_p(w, cfg, vocab_words, palette_hex, default_prompt="a red frog", def
         US = _wtab(wb, "U_W_start", w["U_start"][None, :])
         UER = UE.range("U_W_E", absolute=True)
         if mmult:
-            UIX = _idx_row(wb, "U_W_E", UE.r0 + UE.nrows + 1, 1, UE.nrows, start=0)
+            UIX = _idx_row(wb, "U_W_E", 3, UE.nrows, start=0)
             wb.fill(Block("U_X0", U0.r0, U0.c0, 1, cfg["U_dm"]), lambda _, j: f"={US.ref(0, j, 'U_W_start')}")
             for t in range(1, T):
                 wb.set("U_X0", U0.r0 + t, U0.c0, Spill(
@@ -255,11 +255,12 @@ def compile_p(w, cfg, vocab_words, palette_hex, default_prompt="a red frog", def
     return wb
 
 
-def _idx_row(wb: Workbook, sheet: str, r0: int, c0: int, n: int, start=1) -> str:
-    """Constant row start..start+n-1 on `sheet` (one-hot keys for whole-row lookups); returns its absolute range."""
-    b = wb.add_block(f"{sheet}.idx", sheet, r0, c0, 1, n)
+def _idx_row(wb: Workbook, table: str, r0: int, n: int, start=1) -> str:
+    """Constant row start..start+n-1 (one-hot keys for whole-row lookups into `table`) on its own small "Idx" tab, so
+    a long row does not widen the table's grid (Sheets counts the whole grid against its 20M-cell limit)."""
+    b = wb.add_block(f"{table}.idx", "Idx", r0, 1, 1, n)
     wb.fill(b, lambda _, j: float(j + start))
-    return b.range(sheet, absolute=True)
+    return b.range("Idx", absolute=True)
 
 
 def T_L(cfg):

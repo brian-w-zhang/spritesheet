@@ -2,9 +2,11 @@
  "models": {
   "artifacts/model/v4s_kd_sheet_mm": {
    "cells": 2058082,
+   "grid_cells": 3010478,
+   "grid_ok": true,
    "formulas": 12536,
-   "formula_chars": 848066,
-   "sheets": 84,
+   "formula_chars": 846984,
+   "sheets": 85,
    "mmult": true,
    "dm": 128,
    "per_sheet_top": [
@@ -36,9 +38,11 @@
   },
   "artifacts/model/v4s_kd256_sheet_mm": {
    "cells": 3932690,
+   "grid_cells": 5541166,
+   "grid_ok": true,
    "formulas": 17576,
-   "formula_chars": 1203278,
-   "sheets": 84,
+   "formula_chars": 1202196,
+   "sheets": 85,
    "mmult": true,
    "dm": 256,
    "per_sheet_top": [
@@ -69,5 +73,5 @@
    ]
   }
  },
- "time": "2026-11-30 06:08"
+ "time": "2026-11-30 06:10"
 }
