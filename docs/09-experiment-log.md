@@ -672,3 +672,29 @@ Batch 256, T 64, step time in seconds:
   - `v4sb` (the 5.3M teacher, same sampling): 56,048 sprites, 24/24 pixel-exact.
 - **Mean CLIP text score:** v4s 0.328, v4sb 0.336. CLIP is a weak judge for pixel art (see E1); look at the rows.
 - The site intro now says "5 models" and that the v4 rows are not yet reviewed. Redeployed to the existing Vercel project `spritesheet-bank`.
+
+### Distilled sheet-size student v4s_kd [metrics/e1_v4skd_g0.json, e1_v4skd_g3.json, e1_v4skd.json, e1_paired_v4s__v4skd_g3.json, e1_paired_v4s__v4skd_g0.json]
+- **Setup:**
+  - Data: 200k samples from the teacher `v4s_b` (50k), guided with u48 at g 0.75, t 0.8 (`data/build/v3/kd_v4s_b.npz`; 73k s to generate, including overnight sleep).
+  - Student: dm128 L4 (same size as v4s_a), initialised from v4s_a, 40k steps, 75% teacher samples and 25% real. Final val NLL 2.515.
+
+  | metric | v4s | student g 0 | **student g 0.3** | student g 0.75 | teacher 50k |
+  |---|---|---|---|---|---|
+  | naming, all | 0.596 | 0.588 | **0.636** | 0.583 | 0.702 |
+  | naming, creatures | 0.638 | 0.578 | 0.716 | 0.672 | 0.828 |
+  | naming, objects | 0.750 | 0.800 | 0.792 | 0.625 | 0.833 |
+  | clear | 0.316 | 0.325 | **0.368** | 0.265 | 0.404 |
+  | eyes | 0.146 | 0.123 | 0.132 | 0.236 | 0.212 |
+  | colours/sprite | 2.56 | 2.39 | 2.55 | 2.83 | 2.87 |
+
+- **Paired, v4s → student g 0.3:**
+  - naming +0.040, CI [0.000, 0.080] (borderline);
+  - clear +0.052, CI [0.012, 0.092] (significant);
+  - eyes −0.014 (no change).
+- **By eye** (`sheets/v4s_vs_v4skd_g3_vs_v4sb_objects.png`): keys go from loops and sticks to real keys with bows and bits. Potions are corked glass bottles like the teacher's, and crowns are crowns. Shields are about equal.
+- **Guidance:**
+  - At g 0.75 the student is over-guided (noisy, cluttered): the teacher samples were already guided, so guiding again overshoots.
+  - At g 0 the creatures looked cleaner to me, but the judge scored it no better than v4s. **My eye and the judge disagreed here; the judge's per-prompt numbers win.**
+  - Light guidance (0.3) is best.
+- **Lesson:** distillation transfers part of the teacher's gain to the sheet size (clarity +0.05 of the teacher's +0.09). It does not transfer eyes. The bottleneck is now student capacity at 0.8M parameters. Since the MMULT build made formula count cheap, the next experiment is a bigger sheet model (dm192–256) and its real browser latency.
+- **Decision:** `v4s_kd` at g 0.3, t 0.8 is the best sheet-size model so far. Next: bank, MMULT probe build, A4.
