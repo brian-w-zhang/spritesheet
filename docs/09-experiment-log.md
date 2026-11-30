@@ -698,3 +698,17 @@ Batch 256, T 64, step time in seconds:
   - Light guidance (0.3) is best.
 - **Lesson:** distillation transfers part of the teacher's gain to the sheet size (clarity +0.05 of the teacher's +0.09). It does not transfer eyes. The bottleneck is now student capacity at 0.8M parameters. Since the MMULT build made formula count cheap, the next experiment is a bigger sheet model (dm192–256) and its real browser latency.
 - **Decision:** `v4s_kd` at g 0.3, t 0.8 is the best sheet-size model so far. Next: bank, MMULT probe build, A4.
+
+### v4s_kd as an MMULT build on the probe sheet (A4) [metrics/parity_sheets_probe_v4skd_mm.json; figures/probe_sheet_readback_v4skd_mm.png]
+- **Push:** `v4s_kd_sheet_mm` (student + u48, g 0.3 in the live cell, t 0.8, MMULT build), 2,060 s, 232 requests, 45.4 MB.
+- **A4:** 8/8 prompts read back from Google Sheets equal the spec pixel for pixel. API first-consistent read 49–62 s (API method; not user latency).
+- **By eye**, on the same 8 fixed prompts and seeds as the v4s check (not picked):
+  - a glass potion with a highlight, a front-facing frog with eyes, a side-view fox;
+  - a spotted mushroom, a crown, an owl with a face, a chest, a slime with eyes.
+
+  On v4s the fox was a blob and the owl a pale scatter.
+- **Candidate to replace v3 on the demo sheet:**
+  - better on E1 (naming 0.636 vs 0.539, clear 0.368 vs 0.223, eyes 0.132 vs 0.047);
+  - 26k formulas instead of 494k, with ~6 s warm prompt changes in the browser (measured on the v4s MMULT build).
+
+  Brian decides.
