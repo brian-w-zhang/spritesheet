@@ -764,3 +764,21 @@ Batch 256, T 64, step time in seconds:
 
 - **Lesson for the write-up:** a formula that is "valid" in Sheets can still compute the wrong thing silently when it is array-ified. Every vectorisation needs a readback check on real Sheets, not only on the local engines.
 - **Next:** A4 for the dm256 build on real Sheets (push running), then browser timing.
+
+### v4s_kd256 on real Sheets: A4 and browser timing [metrics/parity_sheets_probe_v4skd256_mm.json, latency_browser_v4skd256_mm.json; figures/probe_sheet_readback_v4skd256_mm.png]
+- **Push:** `v4s_kd256_sheet_mm` (dm256 student, D-59 + D-60, 17,576 formulas) to the probe sheet: 3,250 s, 242 requests, 86.0 MB. The first attempt failed on Google's 20M-cell grid limit (D-60 note: index rows moved to an `Idx` tab).
+- **A4:** 8/8 prompts read back from Google Sheets equal the spec pixel for pixel. This also confirms the one-hot MMULT lookups on Google's engine.
+  - Readback: a potion, a frog, a fox, a spotted mushroom, a crown, an owl, a chest and a slime.
+  - API first-consistent read: 98–153 s, against 49–62 s for the dm128 build (API method, not user latency).
+- **Browser** (canvas poller; same method as speed experiment 3; laptop idle):
+
+  | build | dm | formulas | first change | warm changes |
+  |---|---|---|---|---|
+  | v4s MMULT (11-22) | 128 | 26,473 | 37.5 s | 5.6, 5.7, 7.8 s |
+  | **v4s_kd256 MMULT + one-hot** | 256 | 17,576 | 56.3 s | **9.3, 9.4, 9.4 s** |
+
+- **Learned:** at dm256 the arithmetic shows. The build has fewer formulas than the dm128 one but about 4× the multiply-adds per row, and warm changes went from about 6 s to about 9.4 s. Formula count is no longer the whole story once formulas are MMULTs. A further A/B (same model, 12,012 formulas after D-61) is being pushed now to separate the two effects.
+
+### Bank: v4s_kd256 added (7 models) [metrics/bank_summary.json "added"]
+- 56,048 sprites in 2,756 s (49 ms per sprite, CPU); 24/24 pixel-exact against the MMULT spec export `v4s_kd256_sheet_mm`. It is listed first in each row as "v4 distilled wide".
+- Redeployed to the existing `spritesheet-bank` project (https://spritesheet-bank.vercel.app; the live meta lists 7 models).

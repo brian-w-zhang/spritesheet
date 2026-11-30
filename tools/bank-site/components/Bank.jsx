@@ -163,7 +163,7 @@ export default function Bank() {
           <span><i className="sw" style={{ borderColor: "var(--sel)" }} /> reviewer rated this seed good</span>
           <span><i className="sw" style={{ borderColor: "#c9c5cf" }} /> best seed for the row (by the current sort)</span>
           <span><i className="sw" style={{ borderColor: "var(--star)" }} /> your star (click a sprite; saved in this browser)</span>
-          <span>v4 = patch transformer on per-sprite palette + shape tokens (v4 distilled: sheet size, learned from the teacher, best sheet model; v4s: sheet size; v4 teacher: 5.3M, too big for a sheet yet)</span>
+          <span>v4 = patch transformer on per-sprite palette + shape tokens (v4 distilled wide: dm256 student of the teacher, 2.7M, best sheet model; v4 distilled: dm128 student; v4s: sheet size; v4 teacher: 5.3M)</span>
           <span>v3 = patch transformer · v2 = masked diffusion · v1 = one-pass conv decoder</span>
         </div>
       </section>
