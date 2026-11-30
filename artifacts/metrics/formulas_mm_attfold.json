@@ -1,0 +1,77 @@
+{
+ "models": {
+  "artifacts/model/v4s_kd_sheet_mm": {
+   "cells": 2055109,
+   "grid_cells": 2890268,
+   "grid_ok": true,
+   "formulas": 9484,
+   "formula_chars": 734772,
+   "sheets": 85,
+   "mmult": true,
+   "dm": 128,
+   "per_sheet_top": [
+    [
+     "Prompt",
+     576
+    ],
+    [
+     "Pixels",
+     576
+    ],
+    [
+     "Hex",
+     576
+    ],
+    [
+     "Blk1_Ctx",
+     395
+    ],
+    [
+     "Blk2_Ctx",
+     395
+    ],
+    [
+     "Blk3_Ctx",
+     395
+    ]
+   ]
+  },
+  "artifacts/model/v4s_kd256_sheet_mm": {
+   "cells": 3927205,
+   "grid_cells": 5319324,
+   "grid_ok": true,
+   "formulas": 12012,
+   "formula_chars": 997248,
+   "sheets": 85,
+   "mmult": true,
+   "dm": 256,
+   "per_sheet_top": [
+    [
+     "Blk1_Ctx",
+     711
+    ],
+    [
+     "Blk2_Ctx",
+     711
+    ],
+    [
+     "Blk3_Ctx",
+     711
+    ],
+    [
+     "Blk4_Ctx",
+     711
+    ],
+    [
+     "Blk1_Att",
+     632
+    ],
+    [
+     "Blk2_Att",
+     632
+    ]
+   ]
+  }
+ },
+ "time": "2026-11-30 06:13"
+}

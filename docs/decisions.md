@@ -134,3 +134,9 @@ Append-only. Format: `D-NN · date · decision · why · alternatives rejected`.
     - `OFFSET`: HyperFormula only takes constant arguments.
     - `FILTER`: HyperFormula's FILTER is 1-D only.
   - *Result:* formulas drop 26,474 → 12,536 for the dm128 build and 41,626 → 17,576 for dm256 [metrics/formulas_mm_before_onehot.json → formulas_mm_onehot.json]. Gate A2 (`test_parity_mmult`) passes on HyperFormula and LibreOffice; the full suite passes (46).
+- **D-61 · 2026-11-30 · MMULT build: one attention formula per (row, head).**
+  - *What:* each (row, head) is one spill over keys 0..n, including the row itself. Before, it was a spill over keys < n, a separate diagonal cell and a separate SUM for Z.
+    - The softmax denominator is inlined as `MMULT(e, V)/SUM(e)` in the context formula, so there is no Z block.
+    - A row always sees itself (spec). For prompt rows that are pads, that comes from a mask of `(kmask + (m = n)) > 0` over a constant 0..N−1 row (`kidx`).
+  - *Result:* the dm256 build has 12,012 formulas, down from 17,576; the dm128 build has 9,484, down from 12,536 [metrics/formulas_mm_onehot.json → formulas_mm_attfold.json].
+  - Gate A2 (`test_parity_mmult`, which includes pad prompts) passes on HyperFormula and LibreOffice; the full suite passes (46). The Z block is no longer emitted, so it is not compared; E and ctx still are.
