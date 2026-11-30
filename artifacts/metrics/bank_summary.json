@@ -60,5 +60,39 @@
   }
  },
  "time": "2026-11-05 11:39",
- "real_refs_per_prompt_mean": 13.5
+ "real_refs_per_prompt_mean": 13.5,
+ "added": {
+  "v4s": {
+   "spec": "v4s_a@g=0.75:t=0.8:u=v4s_u48",
+   "sprites": 56048,
+   "seconds": 73973.3,
+   "ms_per_sprite": 1319.82,
+   "distinct_per_prompt_mean": 8.0,
+   "device": "cpu",
+   "time": "2026-11-22 17:56",
+   "parity_vs_spec": {
+    "spec_model": "v4s_a_sheet",
+    "pairs": 24,
+    "pixel_exact": 24
+   },
+   "mean_clip_text": 0.3282,
+   "mean_clip_real": 0.9132
+  },
+  "v4sb": {
+   "spec": "v4s_b@g=0.75:t=0.8:u=v4s_u48",
+   "sprites": 56048,
+   "seconds": 108315.2,
+   "ms_per_sprite": 1932.54,
+   "distinct_per_prompt_mean": 8.0,
+   "device": "cpu",
+   "time": "2026-11-24 00:02",
+   "parity_vs_spec": {
+    "spec_model": "v4s_b_sheet",
+    "pairs": 24,
+    "pixel_exact": 24
+   },
+   "mean_clip_text": 0.3355,
+   "mean_clip_real": 0.9227
+  }
+ }
 }

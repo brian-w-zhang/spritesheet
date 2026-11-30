@@ -1,5 +1,5 @@
 "use client";
-// The generation bank: every prompt x 8 seeds x 3 models, with the visual-review verdicts.
+// The generation bank: every prompt x 8 seeds x each model, with the visual-review verdicts (v1-v3).
 // Data: public/data/meta.json + sprites_<model>.gz (written by scripts/export_bank_site.py).
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
@@ -152,16 +152,18 @@ export default function Bank() {
         <div>
           <h1>SpriteSheet generation bank</h1>
           <p>
-            Every sprite here was drawn by one of our three text-to-image models that run as <strong>native Google Sheets
+            Every sprite here was drawn by one of our text-to-image models built to run as <strong>native Google Sheets
             formulas</strong>: the same model, the same seed, the same pixels as the sheet, computed in Python for speed.
-            {nP ? <> <strong>{nP.toLocaleString()} prompts × 8 seeds × 3 models.</strong></> : null} Agents reviewed every row
-            by eye; blue borders mark the seeds they rated good.
+            {nP && models ? <> <strong>{nP.toLocaleString()} prompts × 8 seeds × {Object.keys(models).length} models.</strong></> : null}
+            {" "}Agents reviewed every v1–v3 row by eye; blue borders mark the seeds they rated good. The v4 rows (MP3) are new
+            and not reviewed yet.
           </p>
         </div>
         <div className="legend">
           <span><i className="sw" style={{ borderColor: "var(--sel)" }} /> reviewer rated this seed good</span>
           <span><i className="sw" style={{ borderColor: "#c9c5cf" }} /> best seed for the row (by the current sort)</span>
           <span><i className="sw" style={{ borderColor: "var(--star)" }} /> your star (click a sprite; saved in this browser)</span>
+          <span>v4 = patch transformer on per-sprite palette + shape tokens (v4s: sheet size; v4 teacher: 5.3M, too big for a sheet yet)</span>
           <span>v3 = patch transformer · v2 = masked diffusion · v1 = one-pass conv decoder</span>
         </div>
       </section>

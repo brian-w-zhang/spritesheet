@@ -664,3 +664,11 @@ Batch 256, T 64, step time in seconds:
   - make MMULT the default Pixcell build for v3-P;
   - try the remaining per-cell blocks (Inputs lookups, 10.9k);
   - put the distilled v4 student on the demo sheet once it passes E1.
+
+### Generation bank: v4 models added (2026-11-29) [metrics/bank_summary.json "added"; https://spritesheet-bank.vercel.app]
+- `scripts/bank_add_models.py` adds models to the existing bank (7,006 prompts × 8 seeds) without regenerating v1–v3 or losing their review verdicts. New models are scored with CLIP on the existing models' scale and listed first in each row.
+- **Added:**
+  - `v4s` (v4s_a + u48, g 0.75, t 0.8; the sheet-size model): 56,048 sprites, 24/24 pixel-exact against the float64 spec;
+  - `v4sb` (the 5.3M teacher, same sampling): 56,048 sprites, 24/24 pixel-exact.
+- **Mean CLIP text score:** v4s 0.328, v4sb 0.336. CLIP is a weak judge for pixel art (see E1); look at the rows.
+- The site intro now says "5 models" and that the v4 rows are not yet reviewed. Redeployed to the existing Vercel project `spritesheet-bank`.
