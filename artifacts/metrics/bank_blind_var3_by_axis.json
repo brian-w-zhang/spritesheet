@@ -138,5 +138,73 @@
    "attr": 0.213,
    "attr_given_rec": 0.333
   }
+ },
+ "seen_by_n_train": {
+  "v3": {
+   "2-3": {
+    "rows": 62,
+    "rec": 0.31,
+    "attr_given_rec": 0.442
+   },
+   "3-6": {
+    "rows": 209,
+    "rec": 0.347,
+    "attr_given_rec": 0.479
+   },
+   "6-20": {
+    "rows": 254,
+    "rec": 0.449,
+    "attr_given_rec": 0.527
+   },
+   "20-inf": {
+    "rows": 42,
+    "rec": 0.509,
+    "attr_given_rec": 0.55
+   }
+  },
+  "v4skd256": {
+   "2-3": {
+    "rows": 62,
+    "rec": 0.629,
+    "attr_given_rec": 0.433
+   },
+   "3-6": {
+    "rows": 209,
+    "rec": 0.655,
+    "attr_given_rec": 0.521
+   },
+   "6-20": {
+    "rows": 254,
+    "rec": 0.706,
+    "attr_given_rec": 0.623
+   },
+   "20-inf": {
+    "rows": 42,
+    "rec": 0.744,
+    "attr_given_rec": 0.608
+   }
+  },
+  "v4skd192": {
+   "2-3": {
+    "rows": 62,
+    "rec": 0.542,
+    "attr_given_rec": 0.405
+   },
+   "3-6": {
+    "rows": 209,
+    "rec": 0.622,
+    "attr_given_rec": 0.511
+   },
+   "6-20": {
+    "rows": 254,
+    "rec": 0.684,
+    "attr_given_rec": 0.621
+   },
+   "20-inf": {
+    "rows": 42,
+    "rec": 0.69,
+    "attr_given_rec": 0.608
+   }
+  }
  }
 }
