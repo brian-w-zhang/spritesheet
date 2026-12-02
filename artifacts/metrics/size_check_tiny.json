@@ -1,0 +1,81 @@
+{
+ "objects": [
+  "cat",
+  "dog",
+  "frog",
+  "fox",
+  "owl",
+  "bird",
+  "fish",
+  "turtle",
+  "rabbit",
+  "dragon",
+  "slime",
+  "ghost",
+  "sword",
+  "shield",
+  "potion",
+  "crown",
+  "mushroom",
+  "tree",
+  "house",
+  "apple"
+ ],
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "models": {
+  "v4s_kd256_1m@g=0.3:t=0.8:u=v4s_u48": {
+   "tiny": 0.3613,
+   "plain": 0.3886,
+   "giant": 0.4402,
+   "tiny_over_plain": 0.93,
+   "tiny_over_plain_ci95": [
+    0.891,
+    0.971
+   ],
+   "giant_over_plain": 1.144,
+   "giant_over_plain_ci95": [
+    1.088,
+    1.205
+   ]
+  },
+  "v4s_kd256m_tiny@g=0.3:t=0.8:u=v4s_u48": {
+   "tiny": 0.1071,
+   "plain": 0.3866,
+   "giant": 0.4486,
+   "tiny_over_plain": 0.282,
+   "tiny_over_plain_ci95": [
+    0.258,
+    0.306
+   ],
+   "giant_over_plain": 1.182,
+   "giant_over_plain_ci95": [
+    1.118,
+    1.249
+   ]
+  },
+  "v4s_tiny@g=0.75:t=0.8:u=v4s_u48": {
+   "tiny": 0.1116,
+   "plain": 0.382,
+   "giant": 0.4308,
+   "tiny_over_plain": 0.299,
+   "tiny_over_plain_ci95": [
+    0.276,
+    0.321
+   ],
+   "giant_over_plain": 1.159,
+   "giant_over_plain_ci95": [
+    1.083,
+    1.246
+   ]
+  }
+ }
+}

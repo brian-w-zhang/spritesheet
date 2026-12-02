@@ -998,3 +998,23 @@ Batch 256, T 64, step time in seconds:
 **Learned:** more teacher samples help the small student as much as the large one. The 1M dm192 student now matches the old dm256 student, so the smaller and faster sheet build loses nothing against the old best. dm256 1M stays the best overall.
 
 **Next:** the size-augmentation fine-tune on dm256 1M (queued). A dm192 1M sheet build is worth it only if the latency gap to dm256 matters on the demo sheet. Earlier timing showed dm192 and dm256 within noise warm, so dm256 1M stays the recommendation.
+
+## Size control on the best student: v4s_kd256m_tiny (D-58 augmentation as a fine-tune)
+
+**Tried:** fine-tune v4s_kd256_1m for 15k steps at lr 3e-4 with D-58 size augmentation (`--p-tiny 0.4` on the real-data quarter of each batch, so about 10% of samples are shrunk and captioned "tiny X"; the KD share is unchanged). Val NLL 2.4663 at 15k (`artifacts/runs/logs/v4s_kd256m_tiny.txt`), against 2.4523 before the fine-tune.
+
+**Size** (`artifacts/metrics/size_check_tiny.json`, 20 objects × seeds 1-8, foreground area ratio, 95% bootstrap CI over objects):
+
+| model | tiny/plain | giant/plain |
+|---|---|---|
+| v4s_kd256_1m | 0.93 [0.89, 0.97] | 1.14 |
+| **v4s_kd256m_tiny** | **0.28 [0.26, 0.31]** | 1.18 |
+| v4s_tiny (D-58 on v4s_a, earlier) | 0.30 [0.28, 0.32] | 1.16 |
+
+**Plain-prompt quality, E1 g 0.3** (`e1_v4skd256mt_g3.json`, paired `e1_paired_v4skd256m_g3__v4skd256mt_g3.json`): naming 0.690 → 0.701 (+0.011 [-0.025, 0.046]); clear 0.475 → 0.448 (-0.027 [-0.068, 0.016]); eyes 0.241 → 0.184 (-0.057 [-0.123, 0.005]); facing n.s. None is significant, but eyes is borderline.
+
+**By eye** (`artifacts/figures/size_check_v4s_kd256m_tiny.png`, seed 1, 12 objects, no picking): "tiny X" now draws a small, still recognisable object (mushroom, tree, house, frog, fox, sword). Before, it drew a full-size sprite. Plain and giant rows look like the parent model's. Giant is barely different from plain in both models, because plain sprites already fill most of the 24×24 frame.
+
+**Learned:** size control transfers to the distilled student with a short fine-tune; it does not need a new teacher. It costs little or nothing measurable on plain prompts in E1, with eyes the one metric to watch.
+
+**Next:** add it to the bank and run the blind all-seed review against v4skd256m on base prompts. That checks plain quality on 744 prompts instead of E1's 187. Adopt it for the sheet only if base recognisability does not drop.
