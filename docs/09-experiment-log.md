@@ -937,3 +937,21 @@ Batch 256, T 64, step time in seconds:
   2. Run the blind all-seed review against the 200k student on the base bank and on variants.
   3. If it holds, run A4 and the browser timing on the probe sheet. It has the same shape as dm256, so the speed should be the same.
   4. dm192 on the same 1M samples is queued.
+
+### Blind all-seed review: 1M-sample student vs 200k-sample student [metrics/bank_blind_base_m.json, bank_blind_var_m.json, bank_blind_var_m_by_axis.json]
+- **Setup:** same blind protocol as base3/var3 (each row = one bank prompt, both models' 8 seeds as blocks A/B shuffled per row; graders never see the key). All 744 base prompts (62 sheets) and 600 random variant prompts (50 sheets, seed 12), 11 Claude grader agents with the shared rubric.
+- **Bank:** the 1M student (`v4skd256m`, g 0.3) generated 56,048 sprites; 24/24 spot pairs are pixel-exact against the float64 spec export `v4s_kd256m_sheet_mm`. Added to https://spritesheet-bank.vercel.app (now 9 models).
+
+  | set | metric | dm256 (200k) | **dm256 (1M)** | paired diff [95% CI] |
+  |---|---|---|---|---|
+  | base, 744 | rec (seeds of 8 recognisable) | 0.578 | **0.621** | **+0.043 [0.031, 0.055]** |
+  | base | rows ≥ 4/8 | 66.8% | 69.8% | |
+  | base | rows 0/8 | 3.5% | 2.4% | |
+  | base | picked best | 23% | **42%** (35% tie) | 179 rows worse, 320 better |
+  | variants, 600 | rec | 0.644 | **0.674** | **+0.029 [0.014, 0.044]** |
+  | variants | modifier shown, given recognisable | 0.560 | 0.543 | |
+  | variants | picked best | 27% | 37% (36% tie) | |
+
+- **By axis** (variants, attr|rec): colour 0.89 → 0.95, size 0.20 → 0.26, material, state, pose about equal, seen pairs 0.58 → 0.55. Modifier binding did not move; the object got easier to recognise on every axis but colour.
+- **Learned:** the E1 clarity gain reproduces on the full bank, blind, over every seed: more teacher samples make the object more recognisable (+4 points base, +3 variants) but do not teach modifiers, the same conclusion as the rare-pair test (modifiers are a teacher/data limit).
+- **Decision:** the 1M student replaces the 200k dm256 as the best sheet-deployable model. Same shape, so the same formula count and browser speed; A4 on the probe sheet is running.

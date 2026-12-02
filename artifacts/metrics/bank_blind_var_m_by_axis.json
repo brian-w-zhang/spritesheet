@@ -1,0 +1,146 @@
+{
+ "seen": {
+  "v4skd256": {
+   "rows": 278,
+   "rec": 0.638,
+   "attr": 0.366,
+   "attr_given_rec": 0.575
+  },
+  "v4skd256m": {
+   "rows": 278,
+   "rec": 0.683,
+   "attr": 0.372,
+   "attr_given_rec": 0.546
+  }
+ },
+ "common": {
+  "v4skd256": {
+   "rows": 195,
+   "rec": 0.642,
+   "attr": 0.293,
+   "attr_given_rec": 0.457
+  },
+  "v4skd256m": {
+   "rows": 195,
+   "rec": 0.653,
+   "attr": 0.288,
+   "attr_given_rec": 0.441
+  }
+ },
+ "state": {
+  "v4skd256": {
+   "rows": 48,
+   "rec": 0.646,
+   "attr": 0.391,
+   "attr_given_rec": 0.605
+  },
+  "v4skd256m": {
+   "rows": 48,
+   "rec": 0.659,
+   "attr": 0.385,
+   "attr_given_rec": 0.585
+  }
+ },
+ "colour": {
+  "v4skd256": {
+   "rows": 37,
+   "rec": 0.767,
+   "attr": 0.679,
+   "attr_given_rec": 0.885
+  },
+  "v4skd256m": {
+   "rows": 37,
+   "rec": 0.74,
+   "attr": 0.703,
+   "attr_given_rec": 0.95
+  }
+ },
+ "material": {
+  "v4skd256": {
+   "rows": 20,
+   "rec": 0.612,
+   "attr": 0.469,
+   "attr_given_rec": 0.765
+  },
+  "v4skd256m": {
+   "rows": 20,
+   "rec": 0.694,
+   "attr": 0.525,
+   "attr_given_rec": 0.757
+  }
+ },
+ "pose": {
+  "v4skd256": {
+   "rows": 12,
+   "rec": 0.521,
+   "attr": 0.229,
+   "attr_given_rec": 0.44
+  },
+  "v4skd256m": {
+   "rows": 12,
+   "rec": 0.594,
+   "attr": 0.26,
+   "attr_given_rec": 0.439
+  }
+ },
+ "size": {
+  "v4skd256": {
+   "rows": 10,
+   "rec": 0.625,
+   "attr": 0.125,
+   "attr_given_rec": 0.2
+  },
+  "v4skd256m": {
+   "rows": 10,
+   "rec": 0.688,
+   "attr": 0.175,
+   "attr_given_rec": 0.255
+  }
+ },
+ "seen_by_n_train": {
+  "v4skd256": {
+   "2-3": {
+    "rows": 36,
+    "rec": 0.521,
+    "attr_given_rec": 0.513
+   },
+   "3-6": {
+    "rows": 102,
+    "rec": 0.618,
+    "attr_given_rec": 0.486
+   },
+   "6-20": {
+    "rows": 117,
+    "rec": 0.683,
+    "attr_given_rec": 0.629
+   },
+   "20-inf": {
+    "rows": 22,
+    "rec": 0.676,
+    "attr_given_rec": 0.739
+   }
+  },
+  "v4skd256m": {
+   "2-3": {
+    "rows": 36,
+    "rec": 0.597,
+    "attr_given_rec": 0.436
+   },
+   "3-6": {
+    "rows": 102,
+    "rec": 0.69,
+    "attr_given_rec": 0.458
+   },
+   "6-20": {
+    "rows": 117,
+    "rec": 0.704,
+    "attr_given_rec": 0.625
+   },
+   "20-inf": {
+    "rows": 22,
+    "rec": 0.67,
+    "attr_given_rec": 0.678
+   }
+  }
+ }
+}
