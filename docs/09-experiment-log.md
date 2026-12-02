@@ -885,3 +885,9 @@ Batch 256, T 64, step time in seconds:
 
 ### v4s_kd256_1m mid-training: the bigger KD set helps validation NLL [artifacts/runs/logs/v4s_kd256_1m.txt vs v4s_kd256.txt]
 - Same recipe, same validation set; only the KD file differs (1M vs 200k teacher samples). val NLL at step 5k/10k/12.5k: 2.555/2.503/2.495 (1M) vs 2.576/2.533/2.532 (200k). The 200k run's best over all 50k steps was 2.519 (step 22.5k), so the 1M run is already past it at a quarter of training. Image-level evaluation (E1, judge) runs when training finishes.
+
+### No-guidance dm256 sheet: A4 8/8, but no faster [metrics/parity_sheets_probe_v4skd256g0_mm.json, latency_browser_v4skd256_mm.json "v4skd256_g0_mmult_onehot"]
+- **Push:** 2,666 s, 251 requests, 82 MB. **A4:** 8/8 pixel-exact at guidance 0 (artifacts/figures/probe_sheet_readback_v4skd256g0_mm.png).
+- **Browser** (same method and conditions as the dm256/dm192 re-times; GPU training paused but resident): first change after opening 40.8 s; warm prompt changes 9.5, 9.5, 9.3, 9.6, 10.5 s. The guided build was 9.4–9.6 s.
+- **Learned:** removing the guidance chain (2.5k formulas, 26 tabs) saves no wall time. The unconditional chain runs alongside the conditional one, so the recalculation time is set by the length of the dependency chain (rows × layers), not the formula count. That matches dm192 being faster: narrower rows make each step cheaper, while dropping a parallel chain does not shorten the critical path.
+- **Decision input:** for the demo sheet the g0 build is equal in quality (E1 naming 0.687 both) and speed, and simpler to explain (59 vs 85 tabs), but loses the live guidance knob. Owner's call; logged, not switched.

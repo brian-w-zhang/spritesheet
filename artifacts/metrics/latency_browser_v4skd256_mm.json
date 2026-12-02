@@ -75,5 +75,26 @@
   },
   "a4": "parity_sheets_probe_v4skd192_mm.json (8/8 pixel-exact)",
   "conditions": "2026-12-01 23:21: KD generation job paused with SIGSTOP but resident (same as the dm256 re-time). First change is 'a cat', not 'a frog': the sheet already showed 'a frog' when opened (typed by an interrupted earlier attempt), so this first change may be less cold than the dm256 ones. The browser window was resized during the last two trials (an owl, a blue slime), so those two are less reliable."
+ },
+ "v4skd256_g0_mmult_onehot": {
+  "model": "v4s_kd256_g0_sheet_mm",
+  "guidance": 0,
+  "formulas": 15085,
+  "tabs": 59,
+  "first_change_s": {
+   "prompt": "a cat",
+   "from": "a blue slime (left by the A4 check)",
+   "s": 40.8
+  },
+  "warm_s": {
+   "a frog": 9.5,
+   "a red potion": 9.5,
+   "a golden crown": 9.3,
+   "an owl": 9.6,
+   "a treasure chest": 10.5
+  },
+  "method": "in-page canvas poller on the sprite region (100 ms), time of last pixel change after Enter; GPU training process paused (SIGSTOP) but resident; frame 1456x819, innerWidth 2560, dpr 1.5",
+  "date": "2026-12-02",
+  "compare": "guided dm256 build (17,576 formulas, 85 tabs) warm 9.4-9.6 s under the same conditions (v4skd256_mmult_onehot_retime)"
  }
 }
