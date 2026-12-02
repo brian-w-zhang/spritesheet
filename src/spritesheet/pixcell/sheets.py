@@ -211,7 +211,11 @@ def push(wb: Workbook, client: Client | None = None, log=print, key="v32", inert
             if rest:
                 cl.batch_update([{"deleteSheet": {"sheetId": p["sheetId"]}} for p in rest])
     adds = []
-    for idx, name in enumerate(wb.sheets):
+    order = list(wb.sheets)
+    if "Tour" in order and "Prompt" in order:   # the learner tour sits right after the Prompt tab (D-63)
+        order.remove("Tour")
+        order.insert(order.index("Prompt") + 1, "Tour")
+    for idx, name in enumerate(order):
         nr, nc = wb.dims(name)
         if name == "Prompt":
             d = wb.meta["display"]
@@ -234,6 +238,8 @@ def push(wb: Workbook, client: Client | None = None, log=print, key="v32", inert
     if inert:  # switch formulas on tab by tab, upstream first (workbook order), so each request computes one tab
         t_activate = activate(wb, cl, ids, log, row_tabs=row_tabs)
     fmt = format_prompt(cl, wb, ids["Prompt"])
+    if "Tour" in ids:
+        format_tour(cl, ids["Tour"])
     return {"tabs": len(ids), "value_requests": len(chunks), "tabs_s": t_tabs, "values_s": t_values,
             "inert": inert, "activate_s": t_activate,
             "upload_s": time.time() - t0, "requests": cl.requests, "retries": cl.retries,
@@ -278,6 +284,24 @@ def activate(wb: Workbook, cl: Client, ids=None, log=print, start=None, tries=12
             fr(name)
         log(f"  activate {name}: {time.time() - ta:.1f}s")
     return time.time() - t2
+
+
+def format_tour(cl: Client, gid: int):
+    """Tour tab (D-63): readable column widths, wrapped explanation text, bold header row."""
+    def dim(a, b, px):
+        return {"updateDimensionProperties": {"range": {"sheetId": gid, "dimension": "COLUMNS", "startIndex": a - 1,
+                                                        "endIndex": b}, "properties": {"pixelSize": px},
+                                              "fields": "pixelSize"}}
+    col = lambda c: {"sheetId": gid, "startColumnIndex": c - 1, "endColumnIndex": c}
+    cl.batch_update([dim(1, 1, 120), dim(2, 2, 560), dim(3, 3, 380),
+                     {"repeatCell": {"range": {**col(2), "startRowIndex": 0}, "cell": {"userEnteredFormat": {
+                         "wrapStrategy": "WRAP", "verticalAlignment": "TOP"}}, "fields": "userEnteredFormat(wrapStrategy,verticalAlignment)"}},
+                     {"repeatCell": {"range": {"sheetId": gid, "startColumnIndex": 0, "endColumnIndex": 3, "startRowIndex": 1},
+                                     "cell": {"userEnteredFormat": {"verticalAlignment": "TOP"}},
+                                     "fields": "userEnteredFormat.verticalAlignment"}},
+                     {"repeatCell": {"range": {"sheetId": gid, "startRowIndex": 0, "endRowIndex": 1},
+                                     "cell": {"userEnteredFormat": {"textFormat": {"bold": True}}},
+                                     "fields": "userEnteredFormat.textFormat.bold"}}])
 
 
 def format_prompt(cl: Client, wb: Workbook, gid: int, pixel=PIXEL) -> dict:
