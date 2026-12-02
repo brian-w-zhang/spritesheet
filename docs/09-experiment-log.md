@@ -830,3 +830,12 @@ Batch 256, T 64, step time in seconds:
 
   First change after opening: 28.8 s ("a cat"; the sheet was already showing "a frog", so this is less cold than the dm256 52.8 s).
 - **Learned:** about a third less waiting for −0.016 naming and −0.038 clear (neither CI excludes 0). dm192 is the speed/quality middle point; the choice for the demo sheet depends on what the presentation needs more.
+
+### Peer feedback re-check (2026-12-01) and the guidance chain's value
+- **Feedback:** pulled the course repo (origin/main @ 2026-11-30). No new Whiplash reviews since nfindakl (2026-11-23); all 12 MP2 critiques re-read. Status against their recurring asks:
+  - *Typical output, not best-of-8:* E1 already scores every seed of 187 fixed prompts (no picking). The bank's MP2 visual review graded only the best seed per row, so it is being redone blind and per seed (next entry).
+  - *Measured speed and where it goes:* 2–3 min (v3) → 6.3–9.6 s warm prompt change (MMULT builds), timed in the browser with load separated; controlled re-times (D-61).
+  - *Isolate the guidance model's value* (nfindakl, r23nguye): done below.
+  - *Human blind naming test, guided tour tab for learners:* not done yet.
+- **Guidance at 0.3 adds nothing measurable for the distilled students** [e1_paired via `scripts/e1_paired.py v4skd256_g0 v4skd256_g3`, and the same for dm192]: dm256 naming 0.687 vs 0.687 (diff 0.000, CI [−0.033, 0.035]); clear +0.005 [−0.036, 0.047]; dm192 naming +0.015 [−0.020, 0.050]. The students were distilled from *guided* teacher samples, so the guidance is already in their weights.
+- **Its cost in the sheet:** the no-guidance dm256 build has 15,085 formulas in 59 tabs, against 17,576 in 85 tabs [count_formulas on artifacts/model/v4s_kd256_g0_sheet_mm]. Fewer tabs also answers the "84 tabs is a lot to follow" critiques. It loses the live guidance knob (Prompt!B4). Pushed to the probe sheet for A4 and browser timing.
