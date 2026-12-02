@@ -910,3 +910,30 @@ Batch 256, T 64, step time in seconds:
   - Picked best: teacher 46%, student 27%, tie 27%.
 - **Learned:** the student still trails the teacher on drawing the object for rare pairs (the gap the 1M-sample KD run targets). The teacher, though, binds rare modifiers barely better (0.52 vs 0.49), so synthetic-caption distillation would mostly transfer object quality, not modifier binding. Modifier binding for rare pairs is a teacher/data limit, not a distillation loss. **Not pursuing** synthetic modifier KD captions; the next lever for modifiers would be the teacher's own training data.
 - (`--score` now also reports `attr_given_rec`. Base3: v3 0.815, dm192 0.825, dm256 0.846. Var3: 0.510 / 0.550 / 0.554.)
+
+### 1M teacher samples for the dm256 student (v4s_kd256_1m) [metrics/e1_v4skd256m_g3.json, e1_v4skd256m_g0.json, e1_paired_v4skd256_g3__v4skd256m_g3.json, e1_paired_v4skd256_g0__v4skd256m_g0.json; eval/e1/sheets/v4skd256_g3_vs_v4skd256m_g3_vs_v4sb_creatures.png]
+- **Setup:** same student as v4s_kd256 (dm256 L4, 2.7M params, 50k steps, 75% teacher samples), but the teacher samples come from 1M KV-cached generations of v4s_b instead of 200k. Each sample is seen about 10 times instead of about 48.
+- **Val NLL:** 2.452 at 50k, against 2.519 for the 200k student. The 200k run had overfit its samples; this one was still improving slowly at the end.
+- **E1 (187 prompts × 8 seeds, VLM judge), guidance 0.3:**
+
+  | metric | dm256 (200k) | **dm256 (1M)** | teacher v4sb |
+  |---|---|---|---|
+  | naming, all | 0.687 | 0.690 | 0.702 |
+  | clear (not blob) | 0.416 | **0.475** | 0.404 |
+  | eyes visible | 0.160 | **0.241** | 0.212 |
+  | facing acc (16 prompts) | 0.406 | 0.531 | 0.500 |
+
+- **Paired over prompts (200k → 1M, g 0.3):**
+  - clear +0.059, CI [0.016, 0.103], significant;
+  - eyes +0.080, CI [0.014, 0.146], significant;
+  - naming +0.003, CI [−0.029, 0.035], no change;
+  - facing +0.125, CI [−0.08, 0.33] (16 prompts, inconclusive).
+  
+  At g 0: clear +0.031 [−0.012, 0.072], eyes 0, naming +0.004. So guidance 0.3 stays.
+- **By eye** (creatures sheet, seeds 1–8, no picking): rabbits go from pale scattered pixels to clear white rabbits with ears. Wolves, bats and mice are cleaner silhouettes. Skeletons got fainter (a regression on that prompt).
+- **Learned:** the 200k-sample student was limited by data repetition, not only by capacity. More teacher samples make it cleaner, and it now scores at or above the teacher on clarity and eyes, though not on naming. Naming is stuck near the teacher's 0.70, which matches the rare-pair finding: what the object is comes from the teacher's knowledge, and more samples of the same teacher do not add knowledge.
+- **Next:**
+  1. Bank the 1M student (queued: all 56k sprites, parity against the spec export).
+  2. Run the blind all-seed review against the 200k student on the base bank and on variants.
+  3. If it holds, run A4 and the browser timing on the probe sheet. It has the same shape as dm256, so the speed should be the same.
+  4. dm192 on the same 1M samples is queued.
