@@ -1,0 +1,159 @@
+<title>What Is This Sprite?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap">
+<style>
+/* Layout: one centred card, a big pixel sprite above a single answer field; progress as a row of 24px "pixels". */
+:root {
+  --bg: #eef0ea; --panel: #fbfcf8; --fg: #1d2420; --muted: #5d6a62; --line: #cfd6cd;
+  --accent: #2f6b4f; --accent-fg: #ffffff; --done: #2f6b4f; --todo: #d9ded6; --checker: #e4e8e0;
+  --f-display: "Silkscreen", "Courier New", monospace;
+  --f-body: "IBM Plex Sans", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #151a17; --panel: #1d2420; --fg: #e8ede6; --muted: #9aa79f; --line: #34403a;
+  --accent: #7cc59c; --accent-fg: #0f1512; --done: #7cc59c; --todo: #2c3631; --checker: #252d29; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #151a17; --panel: #1d2420; --fg: #e8ede6; --muted: #9aa79f; --line: #34403a;
+  --accent: #7cc59c; --accent-fg: #0f1512; --done: #7cc59c; --todo: #2c3631; --checker: #252d29; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 16px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px; }
+main { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+h1 { font-family: var(--f-display); font-weight: 400; font-size: 1.6rem; line-height: 1.2; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.muted { color: var(--muted); font-size: 0.9rem; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.sprite { width: min(288px, 100%); aspect-ratio: 1; margin: 0 auto; image-rendering: pixelated; display: block;
+  background: repeating-conic-gradient(var(--checker) 0 25%, var(--panel) 0 50%) 0 0 / 24px 24px; border: 1px solid var(--line); }
+label { font-weight: 600; }
+input[type=text] { font: inherit; font-size: 1.1rem; padding: 10px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--fg); width: 100%; box-sizing: border-box; }
+input[type=text]:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+button { font: inherit; padding: 10px 16px; border-radius: 4px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; }
+button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; flex: 1; }
+.progress { display: flex; flex-wrap: wrap; gap: 3px; }
+.progress i { width: 8px; height: 8px; background: var(--todo); }
+.progress i.on { background: var(--done); }
+.count { font-family: var(--f-mono); font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+code.answer { font-family: var(--f-mono); font-size: 0.75rem; word-break: break-all; background: var(--bg); border: 1px solid var(--line); padding: 10px; border-radius: 4px; display: block; max-height: 140px; overflow: auto; }
+ul { margin: 0; padding-left: 1.2em; }
+@media (prefers-reduced-motion: no-preference) { .sprite { transition: opacity .12s } }
+</style>
+
+<main>
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <h1>What is this sprite?</h1>
+    <p class="muted">A blind test for SpriteSheet, a text-to-pixel-art model that runs inside Google Sheets. Each 24×24 sprite was drawn by a model from a short text prompt. Type what you think it shows.</p>
+  </header>
+
+  <section id="intro" class="card">
+    <ul>
+      <li>Name the thing in one or two words, the way you would to a friend ("frog", "sword", "red mushroom").</li>
+      <li>Go with your first impression. No hints, no wrong answers.</li>
+      <li>If you can't tell, press <b>Can't tell</b>. That is a useful answer too.</li>
+    </ul>
+    <p class="muted"><span id="n-total">48</span> sprites, about 3 minutes. You can stop at any time; answers save as you go.</p>
+    <button class="primary" id="start">Start</button>
+  </section>
+
+  <section id="quiz" class="card" hidden>
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <span class="count" id="count">1 / 48</span>
+      <span class="count" id="saved"></span>
+    </div>
+    <img class="sprite" id="img" alt="A 24 by 24 pixel sprite to name">
+    <form id="form" style="display:flex;flex-direction:column;gap:10px">
+      <label for="answer">What is it?</label>
+      <input type="text" id="answer" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60">
+      <div class="row">
+        <button type="submit" class="primary">Next</button>
+        <button type="button" id="skip">Can't tell</button>
+      </div>
+    </form>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+  </section>
+
+  <section id="end" class="card" hidden>
+    <h1 style="font-size:1.2rem">Thank you</h1>
+    <p id="end-msg">Your answers are saved.</p>
+    <div id="code-box" style="display:flex;flex-direction:column;gap:8px">
+      <p class="muted">If the person who sent you this asks for it, copy this answer code and send it to them:</p>
+      <code class="answer" id="code"></code>
+      <div class="row"><button type="button" id="copy">Copy answer code</button><span class="muted" id="copied" aria-live="polite"></span></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const DATA = /*DATA*/null;
+const $ = (id) => document.getElementById(id);
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rng(seed) { let x = seed || 1; return () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; }
+
+let viewer = store.get("naming.viewer");
+if (!viewer) { viewer = "v" + Math.random().toString(36).slice(2, 10); store.set("naming.viewer", viewer); }
+let answers = store.get("naming.answers") || {};
+let db = null, uid = null;
+
+function buildOrder() {
+  const h = hash(viewer), M = DATA.groups[0].length, r = rng(h);
+  const order = DATA.groups.map((g, i) => g[(i + h) % M][(h >>> 8) % 2 ^ (i % 2)]);
+  for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  return order;
+}
+const order = buildOrder();
+$("n-total").textContent = order.length;
+const bar = $("progress");
+order.forEach(() => bar.appendChild(document.createElement("i")));
+let pos = order.findIndex((id) => !(id in answers));
+
+function render() {
+  if (pos < 0 || pos >= order.length) return finish();
+  const id = order[pos];
+  $("img").src = DATA.src[id];
+  $("count").textContent = `${pos + 1} / ${order.length}`;
+  [...bar.children].forEach((el, i) => el.classList.toggle("on", order[i] in answers));
+  $("answer").value = "";
+  $("answer").focus();
+}
+function code() { return btoa(unescape(encodeURIComponent(JSON.stringify({ viewer, answers })))); }
+function finish() {
+  $("quiz").hidden = true; $("intro").hidden = true; $("end").hidden = false;
+  $("code").textContent = code();
+  if (!db) $("end-msg").textContent = "Your answers are saved in this browser only.";
+}
+async function record(id, text) {
+  answers[id] = text; store.set("naming.answers", answers);
+  if (!db || !uid) return;
+  try {
+    await db.collection(`answers/${uid}/items`).doc(id).set({ answer: text, viewer, at: Date.now(), n: Object.keys(answers).length });
+    await db.collection("answers").doc(uid).set({ viewer, n: Object.keys(answers).length, at: Date.now() });   // index doc, so the owner can list viewers
+    $("saved").textContent = "saved";
+  } catch (e) { $("saved").textContent = "saved in this browser"; }
+}
+function next(text) { const id = order[pos]; record(id, text); pos = order.findIndex((x) => !(x in answers)); render(); }
+
+$("start").addEventListener("click", () => { $("intro").hidden = true; $("quiz").hidden = false; render(); });
+$("form").addEventListener("submit", (e) => { e.preventDefault(); const t = $("answer").value.trim(); if (!t) { $("answer").focus(); return; } next(t); });
+$("skip").addEventListener("click", () => next("(can't tell)"));
+$("copy").addEventListener("click", () => {
+  const t = $("code").textContent;
+  navigator.clipboard.writeText(t).then(() => { $("copied").textContent = "Copied"; }, () => {
+    const s = window.getSelection(), rg = document.createRange(); rg.selectNodeContents($("code")); s.removeAllRanges(); s.addRange(rg);
+    $("copied").textContent = "Selected; press Ctrl+C or ⌘C";
+  });
+});
+if (pos < 0) finish();
+
+(async () => {
+  try {
+    const [d, u] = await Promise.all([window.claude?.use?.("db"), window.claude?.use?.("user")]);
+    if (d && u) { uid = await u.id(); if (uid) db = d; }
+  } catch {}
+})();
+</script>
