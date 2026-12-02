@@ -969,3 +969,9 @@ Batch 256, T 64, step time in seconds:
 
 - **By eye:** v4s_tiny's "tiny" sprites really are half-size. Potions, mushrooms, apples and frogs still read at 12×12; cats and owls mostly do not. No model has a real "giant" (the frame is already full).
 - **Next (queued):** fine-tune the 1M student 15k steps with p_tiny 0.4 on the real quarter of each batch (10% of the batch), then this size check and E1 (to make sure plain prompts do not get worse).
+
+### 1M student on real Sheets: A4 8/8 and browser timing [metrics/parity_sheets_probe_v4skd256m_mm.json, latency_browser_v4skd256_mm.json "v4skd256m_mmult_onehot"; figures/probe_sheet_readback_v4skd256m_mm.png]
+- **Push:** `v4s_kd256m_sheet_mm` (MMULT one-hot build, g 0.3, Tour tab) to the probe sheet, 265 requests, 86 MB, 3,865 s. Push check "a red frog" seed 1 matches the reference.
+- **A4:** 8/8 fixed prompts read back from Google Sheets equal the spec pixel for pixel. Read-back (not picked): a potion, a frog with eyes, a fox, a spotted mushroom, a crown, an owl, a chest, a slime.
+- **Browser** (canvas poller, GPU training paused): first change after opening 97.8 s (a freshly pushed sheet; dm256 measured 40.8 s on a sheet opened later), warm changes **9.9, 10.1, 9.7, 10.2 s**, the same as dm256 (9.3–10.5 s). As expected: same shape, same formula count.
+- **So:** the 1M student is a free quality upgrade at the same speed. It is the recommended build for the demo sheet (owner decides).

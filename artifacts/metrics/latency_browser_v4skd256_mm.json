@@ -96,5 +96,24 @@
   "method": "in-page canvas poller on the sprite region (100 ms), time of last pixel change after Enter; GPU training process paused (SIGSTOP) but resident; frame 1456x819, innerWidth 2560, dpr 1.5",
   "date": "2026-12-02",
   "compare": "guided dm256 build (17,576 formulas, 85 tabs) warm 9.4-9.6 s under the same conditions (v4skd256_mmult_onehot_retime)"
+ },
+ "v4skd256m_mmult_onehot": {
+  "model": "v4s_kd256m_sheet_mm",
+  "guidance": 0.3,
+  "shape": "same as v4s_kd256_sheet_mm (dm256 L4 + u48, MMULT one-hot build, Tour tab)",
+  "first_change_s": {
+   "prompt": "a red frog",
+   "from": "a blue slime (left by the A4 check)",
+   "s": 97.8,
+   "note": "first edit after opening a freshly pushed sheet; dm256 measured 40.8 s on a sheet opened later"
+  },
+  "warm_s": {
+   "an owl": 9.9,
+   "a golden crown": 10.1,
+   "a blue fish": 9.7,
+   "a treasure chest": 10.2
+  },
+  "method": "in-page canvas poller on the sprite region (100 ms), time of last pixel change after Enter (includes the ~1 s between arming and the Enter key); GPU training process paused (SIGSTOP) but resident; frame 1246x952, innerWidth 1307, dpr 1.5",
+  "date": "2026-12-02"
  }
 }
