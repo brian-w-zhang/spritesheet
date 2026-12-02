@@ -955,3 +955,17 @@ Batch 256, T 64, step time in seconds:
 - **By axis** (variants, attr|rec): colour 0.89 → 0.95, size 0.20 → 0.26, material, state, pose about equal, seen pairs 0.58 → 0.55. Modifier binding did not move; the object got easier to recognise on every axis but colour.
 - **Learned:** the E1 clarity gain reproduces on the full bank, blind, over every seed: more teacher samples make the object more recognisable (+4 points base, +3 variants) but do not teach modifiers, the same conclusion as the rare-pair test (modifiers are a teacher/data limit).
 - **Decision:** the 1M student replaces the 200k dm256 as the best sheet-deployable model. Same shape, so the same formula count and browser speed; A4 on the probe sheet is running.
+
+### Size control: the D-58 size-augmented model was never evaluated [metrics/size_check_v4.json; figures/size_check_v4s_tiny.png; scripts/size_check.py]
+- **Why:** the blind variant review puts size modifiers last (attr|rec 0.20–0.26), and `v4s_tiny` (v4s_a fine-tuned 15k steps with p_tiny 0.2, D-58, 2026-11-21) had never been measured.
+- **Check:** foreground fraction of "tiny X", "X" and "giant X" for 20 fixed objects × seeds 1–8 (CPU torch twin), and the ratio to the plain prompt, with a bootstrap CI over objects.
+
+  | model | tiny / plain area | giant / plain area |
+  |---|---|---|
+  | v4s_a | 0.95 [0.91, 0.98] | 1.09 [1.05, 1.13] |
+  | **v4s_tiny** | **0.30 [0.28, 0.32]** | 1.16 [1.08, 1.25] |
+  | dm256 1M student | 0.93 [0.89, 0.97] | 1.14 [1.09, 1.21] |
+  | teacher v4s_b | 0.91 [0.85, 0.96] | 1.16 [1.08, 1.23] |
+
+- **By eye:** v4s_tiny's "tiny" sprites really are half-size. Potions, mushrooms, apples and frogs still read at 12×12; cats and owls mostly do not. No model has a real "giant" (the frame is already full).
+- **Next (queued):** fine-tune the 1M student 15k steps with p_tiny 0.4 on the real quarter of each batch (10% of the batch), then this size check and E1 (to make sure plain prompts do not get worse).
