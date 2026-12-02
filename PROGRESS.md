@@ -67,6 +67,11 @@ Started 2026-11-04 ~00:30 EST (overnight `/goal` run). Updated after every miles
   - **Running:** `v4s_kd256_1m` (1M KD samples) training; val NLL already 2.495 at 12.5k vs the 200k run's best 2.519. E1 + judge queued after it.
   - **Owner decisions pending:** which build replaces v3 on the demo sheet (dm256 guided / dm256 g0 / dm192); the stray Vercel project "bank-site".
   - **Not done:** human blind naming test; learner tour tab.
+- 2026-12-02 (afternoon) · **dm192 on 1M samples; size control on the best student** (docs/09 from "1M teacher samples for the dm192 student"):
+  - **Probe sheet:** the 1M student's MMULT build passes A4 8/8; warm prompt changes take 9.7-10.2 s, the same as dm256 (`parity_sheets_probe_v4skd256m_mm.json`, `latency_browser_v4skd256_mm.json`).
+  - **dm192 1M student:** E1 clear +0.059 [0.020, 0.099] vs the 200k dm192; ties the old dm256 student; trails dm256 1M by -0.037 (n.s.) (`e1_paired_*v4skd192m_g3.json`). dm256 1M stays the sheet recommendation.
+  - **Size control:** `v4s_kd256m_tiny` (15k-step D-58 fine-tune of the 1M student) draws "tiny X" at 0.28x area [0.26, 0.31], against 0.93x before (`size_check_tiny.json`, figure `size_check_v4s_kd256m_tiny.png`). Plain E1 changes are n.s.; eyes -0.057 [-0.123, 0.005] is borderline.
+  - **Running:** bank adds for v4skd256mt and v4skd192m (CPU, queue). Next: blind all-seed review of v4skd256mt vs v4skd256m on base prompts and the size axis, then a site redeploy.
 - 2026-12-02 (overnight) · **1M-sample student is the best sheet model; human naming test page built** (docs/09 from "1M teacher samples for the dm256 student"):
   - **Model:** `v4s_kd256_1m` (dm256 student, same shape/formula count as dm256, trained on 1M KV-cached teacher samples). E1 vs the 200k student: clear +0.059 [0.016, 0.103], eyes +0.080 [0.014, 0.146], naming unchanged (`e1_paired_v4skd256_g3__v4skd256m_g3.json`).
   - **Blind all-seed review vs the 200k student:** recognisable +0.043 [0.031, 0.055] on all 744 base prompts, +0.029 [0.014, 0.044] on 600 variants; modifiers unchanged (`bank_blind_base_m.json`, `bank_blind_var_m.json`).
