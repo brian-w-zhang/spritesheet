@@ -157,6 +157,28 @@
    },
    "mean_clip_text": 0.3348,
    "mean_clip_real": 0.916
+  },
+  "v4skd256mt": {
+   "spec": "v4s_kd256m_tiny@g=0.3:t=0.8:u=v4s_u48",
+   "sprites": 56048,
+   "seconds": 2724.3,
+   "ms_per_sprite": 48.61,
+   "distinct_per_prompt_mean": 8.0,
+   "device": "cpu",
+   "time": "2026-12-02 13:29",
+   "mean_clip_text": 0.3349,
+   "mean_clip_real": 0.9161
+  },
+  "v4skd192m": {
+   "spec": "v4s_kd192_1m@g=0.3:t=0.8:u=v4s_u48",
+   "sprites": 56048,
+   "seconds": 2094.5,
+   "ms_per_sprite": 37.37,
+   "distinct_per_prompt_mean": 8.0,
+   "device": "cpu",
+   "time": "2026-12-02 14:20",
+   "mean_clip_text": 0.3331,
+   "mean_clip_real": 0.9147
   }
  }
 }
