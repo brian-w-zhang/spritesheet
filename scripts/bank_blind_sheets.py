@@ -48,6 +48,9 @@ def make(a):
     os.makedirs(out, exist_ok=True)
     keep = [i for i, p in enumerate(data["prompts"]) if a.only == "all"
             or (a.only == "base") == (p.get("axis", "base") in ("base", "demo"))]
+    if a.axis:
+        keep = [i for i in keep if data["prompts"][i].get("axis") == a.axis
+                and (a.max_n_train is None or data["prompts"][i].get("n_train", 0) <= a.max_n_train)]
     if a.sample and a.sample < len(keep):
         keep = sorted(np.random.default_rng(a.seed + 1).choice(keep, a.sample, replace=False).tolist())
     rng = np.random.default_rng(a.seed)
@@ -78,7 +81,8 @@ def make(a):
                 x += BGAP
         im.save(os.path.join(out, f"sheet_{sid}.png"))
         sheets[sid] = [{"i": i, "prompt": data["prompts"][i]["prompt"]} for i in idx]
-    json.dump({"models": show, "rows": a.rows, "seed": a.seed, "only": a.only, "sample": a.sample, "key": key},
+    json.dump({"models": show, "rows": a.rows, "seed": a.seed, "only": a.only, "sample": a.sample, "axis": a.axis,
+               "max_n_train": a.max_n_train, "key": key},
               open(os.path.join(out, "key.json"), "w"))
     json.dump(sheets, open(os.path.join(out, "sheets.json"), "w"), indent=0)
     print(f"{len(sheets)} sheets, {len(keep)} prompts -> {out}")
@@ -146,6 +150,8 @@ def main():
     ap.add_argument("--models", default="v3,v4skd192,v4skd256")
     ap.add_argument("--only", choices=["all", "base", "variants"], default="base")
     ap.add_argument("--sample", type=int, default=0, help="random subset of that many prompts (0 = all)")
+    ap.add_argument("--axis", default=None, help="only variant prompts of this axis (e.g. seen, state)")
+    ap.add_argument("--max-n-train", type=int, default=None, help="with --axis seen: pair seen at most this often")
     ap.add_argument("--rows", type=int, default=12)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--tag", required=True)
