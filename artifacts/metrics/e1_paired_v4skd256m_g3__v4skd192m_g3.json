@@ -1,0 +1,57 @@
+{
+ "a": "v4skd256m_g3",
+ "b": "v4skd192m_g3",
+ "draws": 10000,
+ "mc": {
+  "prompts": 187,
+  "a": 0.6898,
+  "b": 0.6992,
+  "diff": 0.0094,
+  "ci95": [
+   -0.0254,
+   0.0441
+  ],
+  "p_b_not_better": 0.3032,
+  "prompts_b_better": 56,
+  "prompts_a_better": 46
+ },
+ "blob": {
+  "prompts": 187,
+  "a": 0.4746,
+  "b": 0.4372,
+  "diff": -0.0374,
+  "ci95": [
+   -0.0789,
+   0.004
+  ],
+  "p_b_not_better": 0.9619,
+  "prompts_b_better": 39,
+  "prompts_a_better": 60
+ },
+ "eyes": {
+  "prompts": 53,
+  "a": 0.2406,
+  "b": 0.2028,
+  "diff": -0.0377,
+  "ci95": [
+   -0.1179,
+   0.0425
+  ],
+  "p_b_not_better": 0.8368,
+  "prompts_b_better": 15,
+  "prompts_a_better": 21
+ },
+ "facing": {
+  "prompts": 16,
+  "a": 0.5312,
+  "b": 0.5,
+  "diff": -0.0312,
+  "ci95": [
+   -0.1406,
+   0.0781
+  ],
+  "p_b_not_better": 0.7565,
+  "prompts_b_better": 5,
+  "prompts_a_better": 6
+ }
+}

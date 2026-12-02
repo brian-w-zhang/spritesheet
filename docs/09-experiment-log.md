@@ -975,3 +975,26 @@ Batch 256, T 64, step time in seconds:
 - **A4:** 8/8 fixed prompts read back from Google Sheets equal the spec pixel for pixel. Read-back (not picked): a potion, a frog with eyes, a fox, a spotted mushroom, a crown, an owl, a chest, a slime.
 - **Browser** (canvas poller, GPU training paused): first change after opening 97.8 s (a freshly pushed sheet; dm256 measured 40.8 s on a sheet opened later), warm changes **9.9, 10.1, 9.7, 10.2 s**, the same as dm256 (9.3–10.5 s). As expected: same shape, same formula count.
 - **So:** the 1M student is a free quality upgrade at the same speed. It is the recommended build for the demo sheet (owner decides).
+
+## 1M teacher samples for the dm192 student (v4s_kd192_1m)
+
+**Tried:** the same recipe as v4s_kd256_1m (1M KV-cached samples from teacher v4s_b, kd-mix 0.75, 50k steps) on the smaller, faster dm192 student. Val NLL 2.4735 at 50k (log `artifacts/runs/logs/v4s_kd192_1m.txt`), against 2.4523 for the dm256 1M student.
+
+**E1 at g 0.3** (`artifacts/metrics/e1_v4skd192m_g3.json`; paired bootstraps `e1_paired_v4skd192_g3__v4skd192m_g3.json`, `e1_paired_v4skd256_g3__v4skd192m_g3.json`, `e1_paired_v4skd256m_g3__v4skd192m_g3.json`):
+
+| metric | dm192 200k | **dm192 1M** | dm256 200k | dm256 1M |
+|---|---|---|---|---|
+| naming (VLM) | 0.671 | 0.699 | 0.687 | 0.690 |
+| clear (not blob) | 0.378 | 0.437 | 0.416 | 0.475 |
+| eyes visible | 0.189 | 0.203 | 0.160 | 0.241 |
+| CLIP R@5 | 0.551 | 0.576 | 0.592 | 0.593 |
+
+- vs dm192 200k: clear +0.059 [0.020, 0.099] (significant); naming +0.028 [-0.011, 0.068]; eyes and facing n.s.
+- vs dm256 200k (the old best sheet model): no significant difference on any judge (clear +0.021 [-0.024, 0.068]).
+- vs dm256 1M: clear -0.037 [-0.079, 0.004], borderline; naming +0.009 n.s.
+
+**By eye** (contact sheets `artifacts/eval/e1/sheets/v4skd192_g3_vs_v4skd192m_g3_vs_v4skd256m_g3_{creatures,objects}.png`, seeds 1-8, no picking): the three rows are close; 1M dm192 objects (shield, key, crown, chest) are cleaner than 200k dm192; skeletons and ghosts stay faint for all.
+
+**Learned:** more teacher samples help the small student as much as the large one. The 1M dm192 student now matches the old dm256 student, so the smaller and faster sheet build loses nothing against the old best. dm256 1M stays the best overall.
+
+**Next:** the size-augmentation fine-tune on dm256 1M (queued). A dm192 1M sheet build is worth it only if the latency gap to dm256 matters on the demo sheet. Earlier timing showed dm192 and dm256 within noise warm, so dm256 1M stays the recommendation.
