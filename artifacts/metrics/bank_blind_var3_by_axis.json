@@ -1,0 +1,142 @@
+{
+ "seen": {
+  "v3": {
+   "rows": 573,
+   "rec": 0.399,
+   "attr": 0.203,
+   "attr_given_rec": 0.507
+  },
+  "v4skd192": {
+   "rows": 573,
+   "rec": 0.646,
+   "attr": 0.362,
+   "attr_given_rec": 0.561
+  },
+  "v4skd256": {
+   "rows": 573,
+   "rec": 0.681,
+   "attr": 0.386,
+   "attr_given_rec": 0.566
+  }
+ },
+ "common": {
+  "v3": {
+   "rows": 369,
+   "rec": 0.381,
+   "attr": 0.168,
+   "attr_given_rec": 0.441
+  },
+  "v4skd192": {
+   "rows": 369,
+   "rec": 0.663,
+   "attr": 0.303,
+   "attr_given_rec": 0.457
+  },
+  "v4skd256": {
+   "rows": 369,
+   "rec": 0.705,
+   "attr": 0.326,
+   "attr_given_rec": 0.462
+  }
+ },
+ "state": {
+  "v3": {
+   "rows": 88,
+   "rec": 0.368,
+   "attr": 0.172,
+   "attr_given_rec": 0.467
+  },
+  "v4skd192": {
+   "rows": 88,
+   "rec": 0.629,
+   "attr": 0.321,
+   "attr_given_rec": 0.51
+  },
+  "v4skd256": {
+   "rows": 88,
+   "rec": 0.641,
+   "attr": 0.348,
+   "attr_given_rec": 0.543
+  }
+ },
+ "colour": {
+  "v3": {
+   "rows": 83,
+   "rec": 0.358,
+   "attr": 0.345,
+   "attr_given_rec": 0.962
+  },
+  "v4skd192": {
+   "rows": 83,
+   "rec": 0.774,
+   "attr": 0.705,
+   "attr_given_rec": 0.911
+  },
+  "v4skd256": {
+   "rows": 83,
+   "rec": 0.78,
+   "attr": 0.706,
+   "attr_given_rec": 0.905
+  }
+ },
+ "material": {
+  "v3": {
+   "rows": 46,
+   "rec": 0.397,
+   "attr": 0.285,
+   "attr_given_rec": 0.719
+  },
+  "v4skd192": {
+   "rows": 46,
+   "rec": 0.72,
+   "attr": 0.505,
+   "attr_given_rec": 0.702
+  },
+  "v4skd256": {
+   "rows": 46,
+   "rec": 0.772,
+   "attr": 0.541,
+   "attr_given_rec": 0.701
+  }
+ },
+ "size": {
+  "v3": {
+   "rows": 24,
+   "rec": 0.448,
+   "attr": 0.068,
+   "attr_given_rec": 0.151
+  },
+  "v4skd192": {
+   "rows": 24,
+   "rec": 0.646,
+   "attr": 0.109,
+   "attr_given_rec": 0.169
+  },
+  "v4skd256": {
+   "rows": 24,
+   "rec": 0.677,
+   "attr": 0.12,
+   "attr_given_rec": 0.177
+  }
+ },
+ "pose": {
+  "v3": {
+   "rows": 17,
+   "rec": 0.382,
+   "attr": 0.096,
+   "attr_given_rec": 0.25
+  },
+  "v4skd192": {
+   "rows": 17,
+   "rec": 0.647,
+   "attr": 0.279,
+   "attr_given_rec": 0.432
+  },
+  "v4skd256": {
+   "rows": 17,
+   "rec": 0.64,
+   "attr": 0.213,
+   "attr_given_rec": 0.333
+  }
+ }
+}
