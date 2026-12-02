@@ -12,7 +12,7 @@ from .. import tokenizer as T
 from ..reference import M31, LCG_A
 from ..reference_p import HASH_B, EPS
 from .emit import _wtab, emit_tokens, emit_output, emit_about
-from .workbook import Spill, Block, Text, Workbook, rng
+from .workbook import Spill, Block, Text, Workbook, is_formula, rng
 
 
 def _lin(Wb: Block, j: int, xrow: str, n: int, scale_ref=None) -> str:
@@ -256,7 +256,63 @@ def compile_p(w, cfg, vocab_words, palette_hex, default_prompt="a red frog", def
         wb.fill(px, lambda y, x: "=" + shape(y, x))
     emit_output(wb, px, palette_hex, render, tk["PROMPT"])
     emit_about(wb, w, cfg, vocab_words, palette_hex, spec="src/spritesheet/reference_p.py")
+    if cfg.get("tour", True):
+        emit_tour(wb, w, cfg, L, T, S, N, g)
     return wb
+
+
+def emit_tour(wb: Workbook, w, cfg, L: int, T: int, S: int, N: int, g: float):
+    """Tour tab (D-63): a read-only walk through the pipeline for learners. Column A = step, B = what happens and
+    which tab to open, C = a LIVE value from that stage for the current prompt. Nothing reads this tab, so the model's
+    outputs (and every parity check) are unchanged; it uses only the core function subset."""
+    tr = "Tour"
+    layers, H = cfg["layers"], cfg["H"]
+    n_par = int(sum(np.asarray(v).size for v in w.values()))
+    n_form = sum(1 for cells in wb.sheets.values() for v in cells.values() if is_formula(v))
+    # the row that picks the first shape token, and one in the middle of the picture; prompt keys only (cols 1..L)
+    t1, t2 = S, S + (T - S) // 2
+    def top_word(layer, t):
+        sa, n = f"Blk{layer}_Att", L - 1 + t
+        keys = Block(sa, 1 + n, 1, 1, L).range(sa)
+        allk = Block(sa, 1 + n, 1, 1, n + 1).range(sa)
+        return (f'=INDEX(Tokens!$C$1:$C${L},MATCH(MAX({keys}),{keys},0))&"  (prompt words get "'
+                f'&INT(100*SUM({keys})/SUM({allk}))&"% of head 1\'s attention here)"')
+    codes = lambda a, b: "=" + '&" "&'.join(f"Out!$A${1 + t}" for t in range(a, b))
+    words = "=" + '&'.join(f'IF(Tokens!$C${1 + i}="","",Tokens!$C${1 + i}&"="&Tokens!$D${1 + i}&"  ")'
+                           for i in range(min(L, 6)))
+    rows = [
+        ("step", "what happens (open the tab named in [brackets] to see it)", "live value for your prompt"),
+        ("0. Size", f"{n_par:,} learned numbers (weights) on the W_* tabs; {n_form:,} formulas compute one sprite. "
+                    "No scripts: the spreadsheet's own recalculation is the neural network.", None),
+        ("1. Prompt", "You type a prompt in [Prompt] B2 and a seed in B3.", "=Prompt!$B$2"),
+        ("2. Words", f"[Tokens] lowercases the prompt and splits it into up to {L} words; each word becomes an id from "
+                     "[Vocab] (unknown words get the <unk> id). Shown: word=id.", words),
+        ("3. Word vectors", "Each id looks up a row of [WordVec]: a list of numbers that places similar words near "
+                            "each other. [Inputs] turns them into the model's rows (word meaning + position).",
+         "=Inputs!$A$1"),
+        ("4. Transformer", f"{layers} blocks, one set of tabs each: [Blk1_QKV] queries/keys/values, [Blk1_Att] "
+                           f"attention ({H} heads: how much each row looks at earlier rows), [Blk1_Ctx] the mix, "
+                           "[Blk1_MLP] a small per-row network. Rows only read rows above them, so the sprite is drawn "
+                           "one token at a time, top to bottom.", None),
+        ("4a. Attention", "Layer 1: the prompt word the first shape token looks at most", top_word(1, t1)),
+        ("4b. Attention", f"Layer {layers}: the same, for a token in the middle of the sprite", top_word(layers, t2)),
+        ("5. Scores", "[Score] gives every possible next token a score (row = drawing step) plus seeded random "
+                      "noise, so a different seed gives a different drawing"
+                      + (f"; [U*] tabs run a prompt-free copy, and Prompt!B4 (guidance) pushes scores away from it"
+                         if g else "") + ". [Out] column A keeps the best-scoring token at each step.", None),
+        ("6. Palette", f"The first {S} tokens choose the sprite's {S} colours (numbers = palette entries; slot 0 is transparent). [Out] column E.",
+         "=" + '&" "&'.join(f"Out!$E${2 + i}" for i in range(S)) if S else None),
+        ("7. Shapes", f"The next {T - S} tokens each pick a {cfg['P']}x{cfg['P']} patch shape from the dictionary [W_D] (0 = empty); "
+                     "eight from the middle row of the sprite shown.", codes(max(S, t2 - 4), min(T, t2 + 4))),
+        ("8. Pixels", "[Pixels] looks up each patch shape and its colour slot; [Prompt] draws the result.", None),
+        ("check", "Every formula is checked against a Python reference (src/spritesheet/reference_p.py): the sprite "
+                  "read back from this sheet matches it pixel for pixel.", None),
+    ]
+    for r, (a, b, c) in enumerate(rows, start=1):
+        wb.set(tr, r, 1, Text(a))
+        wb.set(tr, r, 2, Text(b))
+        if c is not None:
+            wb.set(tr, r, 3, c if c.startswith("=") else Text(c))
 
 
 def _idx_row(wb: Workbook, table: str, r0: int, n: int, start=1) -> str:

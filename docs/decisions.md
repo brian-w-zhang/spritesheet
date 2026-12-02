@@ -147,6 +147,10 @@ Append-only. Format: `D-NN · date · decision · why · alternatives rejected`.
     - `test_parity_mmult` covers both variants.
 - **D-62 · 2026-11-30 · KV-cached teacher sampling for distillation data.**
   - *What:* `patchgpt.sample_guided_kv` runs only the new row through the blocks at each step, reusing cached keys and values for the prompt and earlier image rows (teacher and unconditional prior both). `scripts/gen_teacher_codes.py` uses it by default (`--no-kv` restores the old sampler).
-  - *Check:* on v4s_b + v4s_u48 (guidance 0.75, tau 0.8), 256 captions gave identical codes on every sequence, 3.7× faster [metrics/kv_sampler_check.json, `scripts/check_kv_sampler.py`].
+  - *Check:* on v4s_b + v4s_u48 (guidance 0.75, tau 0.8), 256 captions gave identical codes on every sequence; the sampling step is 14.1× faster at batch 256 (script re-run; an earlier hand-written 3.7× is superseded) [metrics/kv_sampler_check.json, `scripts/check_kv_sampler.py`].
   - *Why:* the students reuse each of the 200k teacher samples about 48 times (50k steps × 192 teacher rows per batch). Cheaper generation makes a 1M-sample set practical, to test whether the dm256 student is data-limited.
   - Training and the spec are unchanged; this only affects how KD data is produced.
+- **D-63 · 2026-12-02 · A read-only "Tour" tab for learners (v3-P/v4 builds).**
+  - *What:* `emit_p.emit_tour` adds a Tour tab: one row per pipeline stage (prompt → words → word vectors → transformer → scores → palette → shapes → pixels), each naming the tab to open, with a live value for the current prompt. Examples are the word ids, the prompt word layer 1 attends to most, the share of attention that goes to the prompt in the last layer, the palette codes and some shape codes. On by default (cfg `tour: false` turns it off).
+  - *Why:* MP2 critiques said the 59–85 tabs are hard to follow without a guide.
+  - *Safety:* nothing reads the Tour tab, so model outputs and all parity gates are unchanged; it uses only core functions (INDEX, MATCH, MAX, SUM, INT, IF and `&`), and the lint reports 0 violations. `test_pixcell_p` passes; HyperFormula evaluates every live cell (dm192 build, "a red frog": words "a=16 red=11337 frog=5521", layer 1 top word "red").
