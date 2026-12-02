@@ -38,4 +38,4 @@ for spec in sys.argv[1:]:
     r["giant_over_plain_ci95"] = boot(out["giant"] / out["plain"])
     res["models"][spec] = r
     print(spec, r, flush=True)
-json.dump(res, open(os.path.join(ROOT, "artifacts", "metrics", (sys.argv[0] and os.environ.get("SIZE_OUT", "size_check.json"))), "w"), indent=1)
+json.dump(res, open(os.path.join(ROOT, "artifacts", "metrics", os.environ.get("SIZE_OUT", "size_check.json")), "w"), indent=1)
