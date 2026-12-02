@@ -106,6 +106,7 @@ def score(a):
     missing = [i for i in key if i not in rows]
     rec = {m: [] for m in show}
     attr = {m: [] for m in show}
+    ar = {m: [0, 0] for m in show}      # sum attr, sum rec over rows with an attribute: "attr given rec"
     best = {m: 0 for m in show}
     ties = 0
     ids = []
@@ -117,6 +118,8 @@ def score(a):
             rec[m].append(r[L]["rec"] / 8)
             if r[L].get("attr") is not None:
                 attr[m].append(r[L]["attr"] / 8)
+                ar[m][0] += r[L]["attr"]
+                ar[m][1] += r[L]["rec"]
         b = r.get("best", "tie")
         if b in key[i]:
             best[key[i][b]] += 1
@@ -133,7 +136,8 @@ def score(a):
                                "rows_ge_half": round(float((x >= 0.5).mean()), 4),
                                "rows_zero": round(float((x == 0).mean()), 4),
                                "attr_mean": round(float(np.mean(attr[m])), 4) if attr[m] else None,
-                               "attr_rows": len(attr[m])}
+                               "attr_rows": len(attr[m]),
+                               "attr_given_rec": round(ar[m][0] / ar[m][1], 4) if ar[m][1] else None}
     for ia in range(len(show)):
         for ib in range(ia + 1, len(show)):
             ma, mb = show[ia], show[ib]

@@ -900,3 +900,13 @@ Batch 256, T 64, step time in seconds:
 ### Modifier success tracks caption frequency [metrics/bank_blind_var3_by_axis.json "seen_by_n_train"]
 - For the caption-seen variants (the "<modifier> <noun>" pair occurs n times in the training captions), the share of recognisable sprites that also show the modifier, dm256: n = 2: 0.43 (62 rows); 3–5: 0.52 (209); 6–19: 0.62 (254); ≥ 20: 0.61 (42). v3: 0.44 / 0.48 / 0.53 / 0.55.
 - **Learned:** modifier binding is data-limited at the pair level. Rare pairs bind at about 0.43 whatever the model, and the v4 advantage appears only once a pair has been seen about 6 times. A cheap lever is distillation captions: the KD set reuses training captions, so rare pairs stay rare. Synthetic "<modifier> <noun>" KD captions (colour/material/state words crossed with the noun list) would give the student many more pairs. The catch: they only teach what the teacher can already draw for unseen pairs.
+
+### Teacher vs student on rare modifier pairs [metrics/bank_blind_rare2.json]
+- **Question:** would distilling on synthetic "<modifier> <noun>" captions fix modifier binding? That only works if the teacher binds rare pairs better than the student.
+- **Setup:** `bank_blind_sheets.py --models v4sb,v4skd256 --only variants --axis seen --max-n-train 5 --sample 300 --tag rare2`. 300 caption-seen pairs that occur at most 5 times in training; 25 sheets, 3 fresh blind graders; A/B shuffled per row.
+- **Numbers:**
+  - Recognisable: teacher v4s_b (5.3M) 0.654 [0.623, 0.685] vs student dm256 0.598 [0.567, 0.629]. Paired −0.056 [−0.083, −0.029]; the teacher is better on 132 rows, the student on 90.
+  - Modifier shown given a recognisable object: teacher 0.517, student 0.490.
+  - Picked best: teacher 46%, student 27%, tie 27%.
+- **Learned:** the student still trails the teacher on drawing the object for rare pairs (the gap the 1M-sample KD run targets). The teacher, though, binds rare modifiers barely better (0.52 vs 0.49), so synthetic-caption distillation would mostly transfer object quality, not modifier binding. Modifier binding for rare pairs is a teacher/data limit, not a distillation loss. **Not pursuing** synthetic modifier KD captions; the next lever for modifiers would be the teacher's own training data.
+- (`--score` now also reports `attr_given_rec`. Base3: v3 0.815, dm192 0.825, dm256 0.846. Var3: 0.510 / 0.550 / 0.554.)
