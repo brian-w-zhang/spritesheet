@@ -1,0 +1,26 @@
+{
+ "source": "artifacts/bank/blind/size_t review_*.json + key.json",
+ "note": "rec = seeds/8 nameable; rec_and_size = seeds/8 nameable AND drawn at the prompt's size",
+ "by_word_model": {
+  "giant|v4skd256m": {
+   "rows": 71,
+   "rec": 0.759,
+   "rec_and_size": 0.759
+  },
+  "giant|v4skd256mt": {
+   "rows": 71,
+   "rec": 0.766,
+   "rec_and_size": 0.766
+  },
+  "tiny|v4skd256m": {
+   "rows": 72,
+   "rec": 0.809,
+   "rec_and_size": 0.01
+  },
+  "tiny|v4skd256mt": {
+   "rows": 72,
+   "rec": 0.281,
+   "rec_and_size": 0.28
+  }
+ }
+}

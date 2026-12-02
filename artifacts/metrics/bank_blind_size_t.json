@@ -1,0 +1,53 @@
+{
+ "tag": "size_t",
+ "models": [
+  "v4skd256m",
+  "v4skd256mt"
+ ],
+ "rows_scored": 143,
+ "rows_missing": 0,
+ "only": "variants",
+ "rubric": "rec = seeds of 8 a stranger would name as the prompt's object; attr = seeds also showing the attribute word",
+ "per_model": {
+  "v4skd256m": {
+   "rec_mean": 0.7841,
+   "rec_ci95": [
+    0.7483,
+    0.8191
+   ],
+   "rows_ge_half": 0.9021,
+   "rows_zero": 0.0,
+   "attr_mean": 0.382,
+   "attr_rows": 143,
+   "attr_given_rec": 0.4872
+  },
+  "v4skd256mt": {
+   "rec_mean": 0.5219,
+   "rec_ci95": [
+    0.4703,
+    0.5734
+   ],
+   "rows_ge_half": 0.5245,
+   "rows_zero": 0.014,
+   "attr_mean": 0.521,
+   "attr_rows": 143,
+   "attr_given_rec": 0.9983
+  }
+ },
+ "paired": {
+  "v4skd256mt-v4skd256m": {
+   "diff": -0.2622,
+   "ci95": [
+    -0.3156,
+    -0.2089
+   ],
+   "rows_b_better": 16,
+   "rows_a_better": 83
+  }
+ },
+ "best_share": {
+  "v4skd256m": 0.1259,
+  "v4skd256mt": 0.1119
+ },
+ "best_tie_share": 0.7622
+}

@@ -1018,3 +1018,26 @@ Batch 256, T 64, step time in seconds:
 **Learned:** size control transfers to the distilled student with a short fine-tune; it does not need a new teacher. It costs little or nothing measurable on plain prompts in E1, with eyes the one metric to watch.
 
 **Next:** add it to the bank and run the blind all-seed review against v4skd256m on base prompts. That checks plain quality on 744 prompts instead of E1's 187. Adopt it for the sheet only if base recognisability does not drop.
+
+## Blind all-seed review: size-control student (v4skd256mt) vs 1M student (v4skd256m)
+
+**Tried:** the same blind protocol as before (`bank_blind_sheets.py`, two blocks per row in random order, all 8 seeds, Claude graders with `REVIEWER_INSTRUCTIONS.md`, no model names). Covered all 744 base prompts (tag `base_t`, 62 sheets, 6 graders) and all 143 size-axis variants ("tiny X" / "giant X", tag `size_t`, 1 grader). For the size axis, "attr" means the seed is nameable *and* drawn at the prompt's size.
+
+**Base prompts** (`artifacts/metrics/bank_blind_base_t.json`): rec 0.590 → 0.599, diff +0.009 [-0.000, 0.018]; rows better 190 vs worse 166; picked best 24% vs 21%, ties 56%. **No regression on plain prompts.** The borderline E1 eyes drop does not show up as lower recognisability. (Absolute rec for v4skd256m is 0.590 here, against 0.621 in `base_m`. Grader calibration moves between rounds, so only within-round paired differences are compared.)
+
+**Size prompts** (`bank_blind_size_t.json`, split in `bank_blind_size_t_by_word.json`):
+
+| | rec | nameable and right size |
+|---|---|---|
+| tiny X, 1M student | 0.809 | 0.010 |
+| tiny X, size-control | 0.281 | 0.280 |
+| giant X, 1M student | 0.759 | 0.759 |
+| giant X, size-control | 0.766 | 0.766 |
+
+- "tiny X" goes from almost never small (1%) to small and nameable in 28% of seeds. Every nameable tiny sprite is drawn small.
+- The cost: about 7 of 10 tiny sprites are too small, at roughly 12×12 px, for a stranger to name.
+- "giant" does not separate the models: the grader counted any full-frame sprite as giant, and both models draw plain sprites full-frame.
+
+**Learned:** size control is real and costs nothing on plain prompts, but it trades recognisability for obedience on "tiny". That is the honest limit of a 24×24 canvas: a half-size sprite has about 144 pixels to work with. For the demo, "tiny" now does what it says.
+
+**Next:** the longer continuation (`v4s_kd256m_tiny_long`, 40k more steps, queued) tests whether more training makes the tiny sprites more nameable. Recommend v4skd256mt over v4skd256m for the sheet only after that, since it needs a fresh sheet export and A4.
