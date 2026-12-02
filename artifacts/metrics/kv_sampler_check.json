@@ -1,0 +1,12 @@
+{
+ "batch": 256,
+ "uncached_s": 8.23,
+ "kv_s": 0.59,
+ "speedup": 14.1,
+ "identical_sequences": 1.0,
+ "identical_tokens": 1.0,
+ "first_divergence_positions": [],
+ "what": "sample_guided_kv vs sample_guided: v4s_b + v4s_u48, guidance 0.75, tau 0.8, 256 training captions (Sampler3 seed 3), noise seed 0",
+ "device": "mps",
+ "time": "2026-12-01 23:40"
+}
