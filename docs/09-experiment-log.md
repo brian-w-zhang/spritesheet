@@ -861,3 +861,20 @@ Batch 256, T 64, step time in seconds:
 - **Setup:** a sixth grader re-graded 10 of the 62 base sheets (120 rows, 360 blocks), each sheet first graded by a different one of the original five.
 - **Numbers:** per-block `rec` Pearson r 0.916; identical count 48%, within ±1 of 8 88%, mean absolute difference 0.69 of 8. The new grader is uniformly about 0.03 stricter on every model (v3 0.370 → 0.341, dm192 0.620 → 0.588, dm256 0.650 → 0.625), so the model gaps reproduce almost exactly: dm256 − v3 +0.280 vs +0.284, dm192 − v3 +0.250 vs +0.247, dm256 − dm192 +0.030 vs +0.038. Where both graders separate two models on a row, they agree on the order 91–99% of the time.
 - **Learned:** individual counts are noisy by about one sprite, but the between-model comparisons do not depend on who graded. The base3 conclusions stand.
+
+### Blind all-seed review of 1,200 variant prompts [metrics/bank_blind_var3.json]
+- **Setup:** same as base3, on a random 1,200 of the 6,262 "<modifier> <object>" variant prompts (`--only variants --sample 1200 --tag var3`, 100 sheets, 28,800 sprites), five fresh graders on interleaved sheets. Extra rule: the modifier is the attribute, so `attr` is scored on 1,194 rows. All 100 review files checked against sheets.json (0 mismatches).
+- **Numbers** (share of all 8 seeds; `attr` = seeds showing both object and modifier):
+
+  | model | rec | rows ≥ 4/8 | rows 0/8 | attr | picked best |
+  |---|---|---|---|---|---|
+  | v3 | 0.389 [0.373, 0.405] | 37.9% | 10.2% | 0.199 | 6.1% |
+  | dm192 | 0.662 [0.646, 0.678] | 76.3% | 2.1% | 0.364 | 27.8% |
+  | dm256 | 0.695 [0.679, 0.711] | 78.4% | 1.7% | 0.385 | 41.4% |
+
+  Ties 24.7%. Paired: dm256 − v3 +0.306 [0.288, 0.324] (929 rows vs 142); dm192 − v3 +0.273 [0.255, 0.290]; **dm256 − dm192 +0.033 [0.020, 0.046]** (505 vs 344 rows).
+- **Check by eye:** sheet 047 against the key (pocket moon, baby dog, brass dog, crystal island) matches what I see; v3's "baby dog" is pink blobs (1/8), dm256's "brass dog" is 7 gold dogs.
+- **Learned:**
+  - The v4 gain holds on the long tail of compositional prompts and is slightly larger there (+0.31 vs +0.25 on base).
+  - With 1,200 rows the dm256 − dm192 gap becomes significant (+0.033); on base it was +0.012 with a CI touching 0, and the grader-overlap run measured +0.030–0.038 on its subset. So dm192 is a little worse, by about a quarter of a sprite per 8; the speed/quality trade is real but small.
+  - The modifier is the weak point for every model: given a recognisable object, it shows the modifier only about 55% of the time (0.385/0.695 for dm256, 0.51 for v3). Graders report colour and material modifiers are usually shown; state/size words (cracked, sealed, tiny, giant) rarely are at 24×24. This is the next quality target, not object recognisability.
