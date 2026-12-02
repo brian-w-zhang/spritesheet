@@ -856,3 +856,8 @@ Batch 256, T 64, step time in seconds:
 - **Learned:** the v4 students make a recognisable object in about 60% of *all* seeds, against 36% for v3, and leave far fewer prompts with nothing recognisable (3% vs 12.5%). The gain is not a best-of-8 effect. dm192 and dm256 are statistically indistinguishable here, which agrees with E1 (naming 0.671 vs 0.687, CI includes 0). So the faster dm192 (6.5 s vs 9.5 s warm) costs no measurable typical quality on this bank.
 - **Limits:** one grader per row, so grader-to-grader agreement is unmeasured (a second-grader overlap pass is next); attribute words were read differently by different graders (some count "wooden", others treat "wooden toy" as one noun), so `attr` is noisy; base prompts only.
 - **Next:** variant prompts (6,262, a large sample), plus a duplicate-grading overlap to measure agreement.
+
+### Grader agreement for the blind review [metrics/bank_blind_agreement_base3_dup.json, scripts/bank_blind_agreement.py]
+- **Setup:** a sixth grader re-graded 10 of the 62 base sheets (120 rows, 360 blocks), each sheet first graded by a different one of the original five.
+- **Numbers:** per-block `rec` Pearson r 0.916; identical count 48%, within ±1 of 8 88%, mean absolute difference 0.69 of 8. The new grader is uniformly about 0.03 stricter on every model (v3 0.370 → 0.341, dm192 0.620 → 0.588, dm256 0.650 → 0.625), so the model gaps reproduce almost exactly: dm256 − v3 +0.280 vs +0.284, dm192 − v3 +0.250 vs +0.247, dm256 − dm192 +0.030 vs +0.038. Where both graders separate two models on a row, they agree on the order 91–99% of the time.
+- **Learned:** individual counts are noisy by about one sprite, but the between-model comparisons do not depend on who graded. The base3 conclusions stand.

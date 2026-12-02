@@ -1,0 +1,44 @@
+{
+ "orig": "base3",
+ "dup": "base3_dup",
+ "rows": 120,
+ "blocks": 360,
+ "rec_exact": 0.4806,
+ "rec_within1": 0.8806,
+ "rec_mean_abs_diff_of8": 0.686,
+ "rec_pearson": 0.9164,
+ "mean_rec_orig_vs_dup": {
+  "v3": [
+   0.3698,
+   0.3406
+  ],
+  "v4skd192": [
+   0.6198,
+   0.5875
+  ],
+  "v4skd256": [
+   0.65,
+   0.625
+  ]
+ },
+ "pairs": {
+  "v4skd192-v3": {
+   "same_sign_when_both_nonzero": 0.9333,
+   "rows_both_nonzero": 90,
+   "diff_orig": 0.25,
+   "diff_dup": 0.2469
+  },
+  "v4skd256-v3": {
+   "same_sign_when_both_nonzero": 0.9888,
+   "rows_both_nonzero": 89,
+   "diff_orig": 0.2802,
+   "diff_dup": 0.2844
+  },
+  "v4skd256-v4skd192": {
+   "same_sign_when_both_nonzero": 0.9103,
+   "rows_both_nonzero": 78,
+   "diff_orig": 0.0302,
+   "diff_dup": 0.0375
+  }
+ }
+}
