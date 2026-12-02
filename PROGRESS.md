@@ -59,3 +59,11 @@ Started 2026-11-04 ~00:30 EST (overnight `/goal` run). Updated after every miles
   - **Bank site:** 7 models, deployed to the `spritesheet-bank` Vercel project (always pass `--project spritesheet-bank`; `.vercel/project.json` points at a stray `bank-site` project, not deleted, owner to decide).
   - **Running:** `v4s_kd192` (dm192 middle point) training; its E1 gen + judge are queued in `artifacts/queue/jobs.txt`.
   - **Open for the owner:** replace v3 on the demo sheet with the dm256 student? (not done; demo sheet unchanged).
+- 2026-12-02 · **Blind all-seed bank review; guidance chain costs nothing in time** (docs/09, from "Blind all-seed review of the whole base bank"):
+  - **Bank:** dm192 student added (7,006 prompts × 8 seeds, 24/24 spec-parity) and deployed to https://spritesheet-bank.vercel.app (8 models).
+  - **Blind review, every seed** (`scripts/bank_blind_sheets.py`; model-based graders, blind to model, `bank_blind_base3.json`, `bank_blind_var3.json`): share of seeds recognisable, all 744 base prompts: v3 0.364, dm192 0.603, dm256 0.615; 1,200 variant prompts: v3 0.389, dm192 0.662, dm256 0.695 (dm256 − dm192 +0.033 [0.020, 0.046]). Grader overlap r 0.92, gaps reproduce (`bank_blind_agreement_base3_dup.json`).
+  - **Weak point:** modifiers given a recognisable object: colour 0.91, material 0.70, state 0.54, size 0.18 (`bank_blind_var3_by_axis.json`).
+  - **Sheets:** no-guidance dm256 build A4 8/8 but warm 9.3–10.5 s, same as guided; dm192 6.3–6.6 s.
+  - **Running:** `v4s_kd256_1m` (1M KD samples) training; val NLL already 2.495 at 12.5k vs the 200k run's best 2.519. E1 + judge queued after it.
+  - **Owner decisions pending:** which build replaces v3 on the demo sheet (dm256 guided / dm256 g0 / dm192); the stray Vercel project "bank-site".
+  - **Not done:** human blind naming test; learner tour tab.
