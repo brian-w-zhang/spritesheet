@@ -818,3 +818,15 @@ Batch 256, T 64, step time in seconds:
 - **Observation:** the dm256 student's validation NLL plateaus at about 2.52 from step ~17k (artifacts/runs/logs/v4s_kd256.txt), and with 192 teacher rows per batch over 50k steps each of the 200k KD samples is reused about 48 times. Training loss (≈2.0–2.1) sits well below validation.
 - **Change:** a KV-cached version of the guided sampler. Same codes on 256/256 sequences as the old sampler, 3.7× faster at batch 256 [metrics/kv_sampler_check.json].
 - **Queued:** 1M fresh teacher samples (seed 12, otherwise the kd_v4s_b settings) → `v4s_kd256_1m` (identical recipe to v4s_kd256, only the KD file differs) → E1 g0.3 and g0 → judge. Comparison: paired bootstrap against v4skd256_g3.
+
+### v4s_kd192 on real Sheets: A4 and browser timing [metrics/parity_sheets_probe_v4skd192_mm.json, latency_browser_v4skd256_mm.json "v4skd192_mmult_onehot"]
+- **Push:** 1,137 s, 246 requests; render check matched. **A4:** 8/8 pixel-exact (artifacts/figures/probe_sheet_readback_v4skd192_mm.png).
+- **Browser** (same conditions as the dm256 re-time: GPU job paused but resident):
+
+  | student | formulas | warm prompt change | naming (E1) | clear |
+  |---|---|---|---|---|
+  | dm192 | 15,056 | 6.3–6.6 s (7.7, 8.5 s during a window resize) | 0.671 | 0.378 |
+  | dm256 | 17,576 | 9.4–9.6 s | 0.687 | 0.416 |
+
+  First change after opening: 28.8 s ("a cat"; the sheet was already showing "a frog", so this is less cold than the dm256 52.8 s).
+- **Learned:** about a third less waiting for −0.016 naming and −0.038 clear (neither CI excludes 0). dm192 is the speed/quality middle point; the choice for the demo sheet depends on what the presentation needs more.

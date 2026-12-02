@@ -58,5 +58,22 @@
   },
   "conditions": "2026-11-30 10:27, same as the attfold run: v4s_kd192 training paused with SIGSTOP but resident; same prompts in the same order"
  },
- "verdict_D61": "Same conditions: default 17,576-formula build warm 9.4-9.6 s vs folded 12,012-formula build 12.1-14.5 s. Fewer formulas, slower recalc. Untested hypothesis: SUM(e) is recomputed inside every ctx formula and the pad-row mask adds per-key work, while the separate Z cells were cheap. D-61 stays opt-in (off)."
+ "verdict_D61": "Same conditions: default 17,576-formula build warm 9.4-9.6 s vs folded 12,012-formula build 12.1-14.5 s. Fewer formulas, slower recalc. Untested hypothesis: SUM(e) is recomputed inside every ctx formula and the pad-row mask adds per-key work, while the separate Z cells were cheap. D-61 stays opt-in (off).",
+ "v4skd192_mmult_onehot": {
+  "build": "artifacts/model/v4s_kd192_sheet_mm (dm192, D-59 + D-60, att_fold off); push render check 'an owl' seed 6 matches reference: True",
+  "dm": 192,
+  "formulas": 15056,
+  "first_change_s": {
+   "a cat": 28.8
+  },
+  "warm_change_s": {
+   "a fox": 6.3,
+   "a golden crown": 6.5,
+   "a treasure chest": 6.6,
+   "an owl": 7.7,
+   "a blue slime": 8.5
+  },
+  "a4": "parity_sheets_probe_v4skd192_mm.json (8/8 pixel-exact)",
+  "conditions": "2026-12-01 23:21: KD generation job paused with SIGSTOP but resident (same as the dm256 re-time). First change is 'a cat', not 'a frog': the sheet already showed 'a frog' when opened (typed by an interrupted earlier attempt), so this first change may be less cold than the dm256 ones. The browser window was resized during the last two trials (an owl, a blue slime), so those two are less reliable."
+ }
 }
