@@ -67,3 +67,13 @@ Started 2026-11-04 ~00:30 EST (overnight `/goal` run). Updated after every miles
   - **Running:** `v4s_kd256_1m` (1M KD samples) training; val NLL already 2.495 at 12.5k vs the 200k run's best 2.519. E1 + judge queued after it.
   - **Owner decisions pending:** which build replaces v3 on the demo sheet (dm256 guided / dm256 g0 / dm192); the stray Vercel project "bank-site".
   - **Not done:** human blind naming test; learner tour tab.
+- 2026-12-02 (overnight) · **1M-sample student is the best sheet model; human naming test page built** (docs/09 from "1M teacher samples for the dm256 student"):
+  - **Model:** `v4s_kd256_1m` (dm256 student, same shape/formula count as dm256, trained on 1M KV-cached teacher samples). E1 vs the 200k student: clear +0.059 [0.016, 0.103], eyes +0.080 [0.014, 0.146], naming unchanged (`e1_paired_v4skd256_g3__v4skd256m_g3.json`).
+  - **Blind all-seed review vs the 200k student:** recognisable +0.043 [0.031, 0.055] on all 744 base prompts, +0.029 [0.014, 0.044] on 600 variants; modifiers unchanged (`bank_blind_base_m.json`, `bank_blind_var_m.json`).
+  - **Bank site:** 9 models, the 1M student first (24/24 spec parity), redeployed.
+  - **Probe sheet:** the 1M student's MMULT build is being pushed, A4 (`verify_v3p_sheet.py --sheet probe --guidance 0.3`) runs right after; log `artifacts/runs/logs/verify_v4s_kd256m_mm.txt`.
+  - **Size control:** `v4s_tiny` (D-58) shrinks "tiny X" to 0.30× area; all other models ignore size (`size_check_v4.json`). Queued: 1M student + p_tiny fine-tune, size check, E1.
+  - **Queued (GPU, serial):** dm192 on the 1M samples → E1 + judge; then the size fine-tune above.
+  - **Human naming test:** https://claude.ai/artifact/Q9418NPbLLWgu4c7i24k5p (private; owner shares it with interact access). 48 nameable bank prompts, models v3/dm192/dm256/dm256-1M rotated per viewer; answers in the artifact db, key in `artifacts/bank/naming/key.json` (local). Score with `scripts/make_naming_test.py --score`.
+  - **Tour tab:** done (D-63), on the probe sheet.
+  - **Owner decisions pending:** demo sheet build (now recommend the 1M student once A4 passes); share the naming test; stray Vercel project "bank-site".
