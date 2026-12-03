@@ -190,6 +190,17 @@
    "time": "2026-12-02 19:57",
    "mean_clip_text": 0.3353,
    "mean_clip_real": 0.9165
+  },
+  "v4skd256m2": {
+   "spec": "v4s_kd256_2m@g=0.3:t=0.8:u=v4s_u48",
+   "sprites": 56048,
+   "seconds": 2761.2,
+   "ms_per_sprite": 49.27,
+   "distinct_per_prompt_mean": 8.0,
+   "device": "cpu",
+   "time": "2026-12-03 09:53",
+   "mean_clip_text": 0.3347,
+   "mean_clip_real": 0.9144
   }
  }
 }
