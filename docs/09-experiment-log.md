@@ -1089,3 +1089,25 @@ Batch 256, T 64, step time in seconds:
 - No regression on 744 base prompts in the blind review (measured for the short fine-tune; the longer one is ≥ it on size prompts).
 - "tiny X" now draws small.
 - It replaces v3 only on the owner's decision.
+
+## Early-stopped teacher (v4s_b20): not a clearly better teacher
+
+**Tried:** retrain teacher v4s_b (dm256 L6, 5.3M) with a 20k-step cosine schedule instead of 50k. v4s_b's val NLL bottomed at 2.4657 (17.5k) and then rose to 2.635 at 50k.
+
+**Result:**
+- **Val NLL** (`artifacts/runs/logs/v4s_b20.txt`): 2.4585 at 12.5k, then 2.4707 at 20k. It still overfits, even as the learning rate decays.
+- **E1, g 0.75** (`e1_v4sb20.json`, paired `e1_paired_v4sb__v4sb20.json`):
+  - clear 0.404 → 0.448, +0.044 [0.003, 0.086];
+  - naming 0.702 → 0.693, -0.009 n.s.;
+  - eyes 0.212 → 0.170, -0.042 n.s.;
+  - CLIP R@5 0.625 → 0.597.
+
+**Learned:**
+- A better-stopped teacher is not a clearly better teacher.
+- The 1M students already beat both teachers on clarity and eyes (v4skd256m: clear 0.475, eyes 0.241). The KD samples act as a regulariser on a small real dataset, which the teacher alone overfits.
+- The lever that helped was sample quantity: 200k → 1M gave clear +0.059 and eyes +0.080.
+
+**Next:**
+- Generate 1M samples from v4s_b20, a different teacher with a different seed, so the set is more diverse.
+- Merge them with the existing 1M (`scripts/merge_kd.py`) and train the same dm256 student on 2M (`v4s_kd256_2m`). Queued.
+- Note: 1M KV-cached samples take about 40 min of compute (24 s per 10k). The earlier log's 128k s total included time the process was paused.
