@@ -1055,3 +1055,17 @@ Batch 256, T 64, step time in seconds:
 **Learned:** the longer run gets back the eyes score the short fine-tune had lost. On plain prompts it is statistically the same as the parent, and it keeps size control. More steps on the same 1M samples do not lower val NLL further, so the next quality gain needs more or better teacher data, not more steps.
 
 **Next:** bank add (queued), then a blind review of the tiny prompts against v4skd256mt, to see if the slightly larger tiny sprites are easier to name.
+
+## Blind size review: longer vs short size-control fine-tune
+
+**Tried:** the blind all-seed review on all 143 size prompts, v4skd256mtl vs v4skd256mt (tag `size_tl`, 1 grader).
+
+**Numbers** (`bank_blind_size_tl.json`, split in `bank_blind_size_tl_by_word.json`):
+- **Overall rec on size prompts:** +0.027 [0.011, 0.046] for the longer model; rows better 46 vs worse 25.
+- **"tiny X", nameable and small:** 0.340 → 0.365, +0.024 [-0.002, 0.050], n.s.
+- **"giant X":** 0.764 → 0.771.
+- The short model's tiny score is 0.34 here, against 0.28 in `size_t`: the same grader-drift caveat as before, so only within-round differences count.
+
+**Learned:** the longer model is at least as good on size prompts, slightly better overall, and equal to the 1M parent on plain prompts in E1. That makes v4s_kd256m_tiny_long the best candidate: it has everything the 1M student has, plus working "tiny".
+
+**Next:** export its MMULT sheet build to the probe sheet and run A4 parity. Recommend it for the demo sheet only if A4 passes.

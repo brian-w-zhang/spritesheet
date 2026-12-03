@@ -1,0 +1,35 @@
+{
+ "source": "artifacts/bank/blind/size_tl",
+ "by_word_model": {
+  "giant|v4skd256mt": {
+   "rows": 71,
+   "rec": 0.764,
+   "rec_and_size": 0.764
+  },
+  "giant|v4skd256mtl": {
+   "rows": 71,
+   "rec": 0.775,
+   "rec_and_size": 0.771
+  },
+  "tiny|v4skd256mt": {
+   "rows": 72,
+   "rec": 0.351,
+   "rec_and_size": 0.34
+  },
+  "tiny|v4skd256mtl": {
+   "rows": 72,
+   "rec": 0.394,
+   "rec_and_size": 0.365
+  }
+ },
+ "tiny_rec_and_size_diff_long_minus_short": {
+  "diff": 0.024,
+  "ci95": [
+   -0.002,
+   0.05
+  ],
+  "rows": 72,
+  "long_better": 22,
+  "short_better": 16
+ }
+}
