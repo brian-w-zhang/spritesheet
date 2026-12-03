@@ -1111,3 +1111,23 @@ Batch 256, T 64, step time in seconds:
 - Generate 1M samples from v4s_b20, a different teacher with a different seed, so the set is more diverse.
 - Merge them with the existing 1M (`scripts/merge_kd.py`) and train the same dm256 student on 2M (`v4s_kd256_2m`). Queued.
 - Note: 1M KV-cached samples take about 40 min of compute (24 s per 10k). The earlier log's 128k s total included time the process was paused.
+
+## 2M teacher samples for the dm256 student (v4s_kd256_2m)
+
+**Tried:** the same dm256 L4 student as v4s_kd256_1m, but distilled from 2M teacher samples: the existing 1M from v4s_b plus 1M new from the early-stopped teacher v4s_b20 (seed 13), merged with `scripts/merge_kd.py`. 50k steps, KD mix 0.75, the same as the 1M run.
+
+**Numbers:**
+- Final val NLL is 2.4420, against 2.4523 for the 1M run (`artifacts/runs/logs/v4s_kd256_2m.txt`, `v4s_kd256_1m.txt`).
+- E1, g=0.3 (`artifacts/metrics/e1_v4skd256m2_g3.json`, paired against the 1M student in `e1_paired_v4skd256m_g3__v4skd256m2_g3.json`):
+
+| | 1M | 2M | diff, 95% CI |
+|---|---|---|---|
+| naming | 0.690 | **0.723** | +0.033 [0.000, 0.068] |
+| clear | 0.475 | 0.468 | −0.007 [−0.047, 0.035] |
+| eyes | 0.241 | 0.174 | −0.066 [−0.132, 0.005] |
+
+The 0.723 naming score is the best E1 naming of any model so far; naming test is 0.521. Facing, CLIP and colour accuracy are flat to slightly up.
+
+**Learned:** more teacher data lowers val NLL and gives a borderline naming gain, but eyes drop again, and that drop is also borderline. The contact sheet (`artifacts/eval/e1/sheets/v4skd256m_g3_vs_v4skd256m2_g3_creatures.png`) looks similar to the 1M student by eye.
+
+**Next:** add it to the bank (key v4skd256m2) and run a blind all-seed base review against v4skd256m to decide.
