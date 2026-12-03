@@ -1131,3 +1131,20 @@ The 0.723 naming score is the best E1 naming of any model so far; naming test is
 **Learned:** more teacher data lowers val NLL and gives a borderline naming gain, but eyes drop again, and that drop is also borderline. The contact sheet (`artifacts/eval/e1/sheets/v4skd256m_g3_vs_v4skd256m2_g3_creatures.png`) looks similar to the 1M student by eye.
 
 **Next:** add it to the bank (key v4skd256m2) and run a blind all-seed base review against v4skd256m to decide.
+
+## Blind all-seed review: 2M-sample student vs 1M student
+
+**Tried:** a blind A/B review of v4skd256m2 vs v4skd256m on all 744 base bank prompts, 8 seeds each. There were 62 sheets with block order shuffled per row. Six grader agents followed `artifacts/bank/blind/REVIEWER_INSTRUCTIONS.md`, and every row was scored.
+
+**Numbers** (`artifacts/metrics/bank_blind_base_m2.json`):
+
+| | rec | rows with rec ≥ half | rows with rec 0 | picked best |
+|---|---|---|---|---|
+| 1M student | 0.643 | 73.5% | 2.0% | 31% |
+| 2M student | 0.651 | 74.6% | 2.6% | 33% |
+
+The paired difference is +0.009 [−0.005, 0.022]. The 2M student was better on 253 rows and worse on 247. 36% of rows were ties.
+
+**Learned:** doubling the teacher samples gives at most a small gain. The E1 naming gain (+0.033, borderline) shrinks to a non-significant +0.009 on the full bank, and the E1 eyes drop does not show up as lower recognisability. The 2M student is not worse, and it might be marginally better. That alone does not justify a new 1.5 h sheet push. More distillation data has hit diminishing returns at this student size.
+
+**Next:** the size fine-tune on the 2M student (v4s_kd256m2_tiny) is already queued. Compare it to v4s_kd256m_tiny_long on E1 and the size check. Swap the demo build only if it clearly wins.
