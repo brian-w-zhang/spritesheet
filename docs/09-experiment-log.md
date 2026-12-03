@@ -1080,7 +1080,7 @@ Batch 256, T 64, step time in seconds:
 **Result:**
 - The first A4 run stopped after 6/8 matches on a network `ConnectionError` during a read; the API was reachable again minutes later.
 - The full rerun matched **8/8** (`artifacts/metrics/parity_sheets_probe_v4skd256mtl_mm.json`, readback `artifacts/figures/probe_sheet_readback_v4skd256mtl_mm.png`). It reads as a red potion, frog, fox, mushroom, golden crown, owl, treasure chest and blue slime.
-- The API readback times are 86-918 s. These are poll-until-stable times through the Values API, which throttles; they are not browser latency. The browser warm time for this shape was measured at 9.7-10.2 s for the same-size 1M student, and the formula count is identical, so it was not re-measured: browser timing **NOT RUN** for this build.
+- The API readback times are 86-918 s. These are poll-until-stable times through the Values API, which throttles; they are not browser latency. The browser warm time for this shape was measured at 9.7-10.2 s for the same-size 1M student, and the formula count is identical, it was re-measured on 2026-12-03: first edit 32.3 s, warm 9.6-12.1 s ("a fox" 9.7, "a tiny mushroom" 12.1, "a red potion" 9.6, "a tiny house" 9.7; `latency_browser_v4skd256_mm.json` key `v4skd256mtl_mmult_onehot`). "tiny" prompts draw small on the real sheet.
 
 **Learned:** the size-control model is a drop-in replacement for the 1M student on the sheet: same shape, exact parity.
 

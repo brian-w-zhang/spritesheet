@@ -70,7 +70,7 @@ Started 2026-11-04 ~00:30 EST (overnight `/goal` run). Updated after every miles
 - 2026-12-02 (night) · **Size-control student is the best candidate and passes A4 on the probe sheet** (docs/09 from "Blind all-seed review: size-control student"):
   - **Blind review (all 744 base prompts):** v4skd256mt vs v4skd256m +0.009 [-0.000, 0.018], so no regression (`bank_blind_base_t.json`). On size prompts, "tiny X" is small and nameable in 28% of seeds vs 1% (`bank_blind_size_t_by_word.json`).
   - **Longer fine-tune `v4s_kd256m_tiny_long`:** eyes recovered; plain E1 equals the 1M parent (all n.s.); +0.027 [0.011, 0.046] rec on size prompts vs the short fine-tune (`bank_blind_size_tl.json`). Val NLL flat over 40k extra steps, so the student has plateaued on the 1M samples.
-  - **Probe sheet now holds `v4s_kd256mtl_sheet_mm`:** A4 8/8 (`parity_sheets_probe_v4skd256mtl_mm.json`). Browser timing NOT RUN (same shape as the 1M student: 9.7-10.2 s warm).
+  - **Probe sheet now holds `v4s_kd256mtl_sheet_mm`:** A4 8/8 (`parity_sheets_probe_v4skd256mtl_mm.json`). Browser: warm 9.6-12.1 s, first edit 32.3 s; "a tiny frog" draws small on the real sheet (`latency_browser_v4skd256_mm.json`).
   - **Bank site:** 12 models (added v4skd256mt, v4skd192m, v4skd256mtl).
   - **Owner decisions pending:** demo sheet build (recommend v4s_kd256mtl_sheet_mm); share the naming test; stray Vercel project "bank-site".
 - 2026-12-02 (afternoon) · **dm192 on 1M samples; size control on the best student** (docs/09 from "1M teacher samples for the dm192 student"):

@@ -115,5 +115,25 @@
   },
   "method": "in-page canvas poller on the sprite region (100 ms), time of last pixel change after Enter (includes the ~1 s between arming and the Enter key); GPU training process paused (SIGSTOP) but resident; frame 1246x952, innerWidth 1307, dpr 1.5",
   "date": "2026-12-02"
+ },
+ "v4skd256mtl_mmult_onehot": {
+  "model": "v4s_kd256mtl_sheet_mm",
+  "guidance": 0.3,
+  "shape": "same as v4s_kd256_sheet_mm (dm256 L4 + u48, MMULT one-hot build, Tour tab)",
+  "first_change_s": {
+   "prompt": "a tiny frog",
+   "from": "a blue slime (left by the A4 check)",
+   "s": 32.3,
+   "note": "first edit after reopening the sheet ~3 h after the A4 check"
+  },
+  "warm_s": {
+   "a fox": 9.7,
+   "a tiny mushroom": 12.1,
+   "a red potion": 9.6,
+   "a tiny house": 9.7
+  },
+  "method": "in-page canvas poller on the sprite region (100 ms), time of last pixel change after Enter (armed just before Enter); GPU training process paused (SIGSTOP) but resident; frame 1246x952, innerWidth 1307, dpr 1.5",
+  "by_eye": "'a tiny frog', 'a tiny mushroom', 'a tiny house' drawn small in the lower-middle of the frame on the real sheet",
+  "date": "2026-12-03"
  }
 }
