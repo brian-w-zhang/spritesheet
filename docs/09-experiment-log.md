@@ -1148,3 +1148,19 @@ The paired difference is +0.009 [−0.005, 0.022]. The 2M student was better on 
 **Learned:** doubling the teacher samples gives at most a small gain. The E1 naming gain (+0.033, borderline) shrinks to a non-significant +0.009 on the full bank, and the E1 eyes drop does not show up as lower recognisability. The 2M student is not worse, and it might be marginally better. That alone does not justify a new 1.5 h sheet push. More distillation data has hit diminishing returns at this student size.
 
 **Next:** the size fine-tune on the 2M student (v4s_kd256m2_tiny) is already queued. Compare it to v4s_kd256m_tiny_long on E1 and the size check. Swap the demo build only if it clearly wins.
+
+## Size control on the 2M student (v4s_kd256m2_tiny): no better than the current demo model
+
+**Tried:** the size-control fine-tune (`--p-tiny 0.4`, D-58) applied to the 2M-sample student, as a single 40k-step run on the 2M KD set. The current demo model, v4s_kd256m_tiny_long, got 15k + 40k steps on the 1M set.
+
+**Numbers:**
+- **Val NLL:** 2.4519 at 40k.
+- **Size check** (`artifacts/metrics/size_check_m2_tiny.json`): tiny/plain area 0.957 → **0.339** [0.302, 0.389], the same as the demo model's 0.339 [0.290, 0.407]. Giant/plain is unchanged at 1.18.
+- **E1 vs the demo model v4skd256mtl** (`e1_v4skd256m2t_g3.json`, `e1_paired_v4skd256mtl_g3__v4skd256m2t_g3.json`):
+  - naming 0.674 → 0.687, +0.013 [−0.020, 0.047], not significant
+  - clear 0.463 → 0.469, +0.007, not significant
+  - **eyes 0.236 → 0.165, −0.071 [−0.132, −0.009]**, worse
+  - facing −0.047, not significant
+- **E1 vs its own parent, the 2M student** (`e1_paired_v4skd256m2_g3__v4skd256m2t_g3.json`): naming −0.036 [−0.072, −0.001]. The size fine-tune costs naming here. It did not on the 1M student, where the long run recovered it.
+
+**Learned:** size control transfers fine, but this model is no better than the demo build on naming or clarity, and it is significantly worse on eyes. The 2M data's small naming edge does not survive the fine-tune. **The demo build stays v4s_kd256mtl_sheet_mm.** Taken together, the 2M KD set, the early-stopped teacher and this run show the distillation line has plateaued at dm256 L4, around 0.69–0.72 naming. Further gains will need a different lever: a stronger teacher, or targeted data for weak categories such as eyes and abstract prompts. More of the same KD samples will not get there.
