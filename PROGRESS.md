@@ -88,3 +88,12 @@ Started 2026-11-04 ~00:30 EST (overnight `/goal` run). Updated after every miles
   - **Human naming test:** https://claude.ai/artifact/Q9418NPbLLWgu4c7i24k5p (private; owner shares it with interact access). 48 nameable bank prompts, models v3/dm192/dm256/dm256-1M rotated per viewer; answers in the artifact db, key in `artifacts/bank/naming/key.json` (local). Score with `scripts/make_naming_test.py --score`.
   - **Tour tab:** done (D-63), on the probe sheet.
   - **Owner decisions pending:** demo sheet build (now recommend the 1M student once A4 passes); share the naming test; stray Vercel project "bank-site".
+- 2026-12-03 (morning) · **2M-sample student (v4s_kd256_2m):** distilled from 1M v4s_b + 1M v4s_b20 teacher samples (`scripts/merge_kd.py`).
+  - **Val NLL:** 2.4420 vs 2.4523 for the 1M student.
+  - **E1 naming:** 0.723, the best so far, +0.033 [0.000, 0.068] (borderline).
+  - **E1 eyes:** −0.066 (borderline).
+  - **Blind all-seed review** (744 prompts, `bank_blind_base_m2.json`): +0.009 rec [−0.005, 0.022], not significant.
+  - **Bank:** added as v4skd256m2; site redeployed.
+  - **Verdict:** more KD data has diminishing returns. The demo recommendation stays v4s_kd256mtl_sheet_mm.
+  - **Running:** size fine-tune on the 2M student (v4s_kd256m2_tiny), then size check and E1.
+  - **GitLab:** no new Whiplash peer reviews as of 2026-12-03.
