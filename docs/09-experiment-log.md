@@ -1041,3 +1041,17 @@ Batch 256, T 64, step time in seconds:
 **Learned:** size control is real and costs nothing on plain prompts, but it trades recognisability for obedience on "tiny". That is the honest limit of a 24×24 canvas: a half-size sprite has about 144 pixels to work with. For the demo, "tiny" now does what it says.
 
 **Next:** the longer continuation (`v4s_kd256m_tiny_long`, 40k more steps, queued) tests whether more training makes the tiny sprites more nameable. Recommend v4skd256mt over v4skd256m for the sheet only after that, since it needs a fresh sheet export and A4.
+
+## Longer size-control fine-tune (v4s_kd256m_tiny_long, +40k steps)
+
+**Tried:** continue v4s_kd256m_tiny for 40k more steps (lr 3e-4, p_tiny 0.4, 1M KD samples). Val NLL 2.4663 at 40k, the same as at the start of this run (`artifacts/runs/logs/v4s_kd256m_tiny_long.txt`). The student has plateaued on this data.
+
+**Size** (`size_check_tiny_long.json`): tiny/plain area 0.34 [0.29, 0.41], against 0.28 for the 15k-step model. "tiny" sprites are slightly larger; giant/plain is 1.18.
+
+**E1 g 0.3** (`e1_v4skd256mtl_g3.json`): naming 0.674, clear 0.463, eyes 0.236, CLIP R@5 0.591.
+- vs the 15k size model (`e1_paired_v4skd256mt_g3__v4skd256mtl_g3.json`): eyes +0.052 [-0.014, 0.118]; naming -0.027 [-0.062, 0.007]; both n.s.
+- vs the 1M parent without size control (`e1_paired_v4skd256m_g3__v4skd256mtl_g3.json`): every judge is within ±0.016 and n.s. (eyes -0.005).
+
+**Learned:** the longer run gets back the eyes score the short fine-tune had lost. On plain prompts it is statistically the same as the parent, and it keeps size control. More steps on the same 1M samples do not lower val NLL further, so the next quality gain needs more or better teacher data, not more steps.
+
+**Next:** bank add (queued), then a blind review of the tiny prompts against v4skd256mt, to see if the slightly larger tiny sprites are easier to name.
