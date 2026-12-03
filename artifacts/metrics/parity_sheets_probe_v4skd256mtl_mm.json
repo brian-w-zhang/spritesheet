@@ -1,0 +1,67 @@
+{
+ "model": "trained",
+ "sheet": "probe",
+ "guidance": 0.3,
+ "tau": 0.8,
+ "cases": [
+  {
+   "prompt": "a red potion",
+   "seed": 1,
+   "match": true,
+   "first_consistent_s": 126.5,
+   "stable_s": 129.0
+  },
+  {
+   "prompt": "a frog",
+   "seed": 3,
+   "match": true,
+   "first_consistent_s": 98.6,
+   "stable_s": 101.0
+  },
+  {
+   "prompt": "a fox",
+   "seed": 2,
+   "match": true,
+   "first_consistent_s": 85.9,
+   "stable_s": 88.1
+  },
+  {
+   "prompt": "a mushroom",
+   "seed": 1,
+   "match": true,
+   "first_consistent_s": 100.1,
+   "stable_s": 104.6
+  },
+  {
+   "prompt": "a golden crown",
+   "seed": 4,
+   "match": true,
+   "first_consistent_s": 98.8,
+   "stable_s": 102.6
+  },
+  {
+   "prompt": "an owl",
+   "seed": 6,
+   "match": true,
+   "first_consistent_s": 166.1,
+   "stable_s": 168.7
+  },
+  {
+   "prompt": "a treasure chest",
+   "seed": 1,
+   "match": true,
+   "first_consistent_s": 915.3,
+   "stable_s": 917.9
+  },
+  {
+   "prompt": "a blue slime",
+   "seed": 5,
+   "match": true,
+   "first_consistent_s": 111.8,
+   "stable_s": 114.2
+  }
+ ],
+ "all_match": true,
+ "n": 8,
+ "time": "2026-12-02 22:57"
+}

@@ -1069,3 +1069,23 @@ Batch 256, T 64, step time in seconds:
 **Learned:** the longer model is at least as good on size prompts, slightly better overall, and equal to the 1M parent on plain prompts in E1. That makes v4s_kd256m_tiny_long the best candidate: it has everything the 1M student has, plus working "tiny".
 
 **Next:** export its MMULT sheet build to the probe sheet and run A4 parity. Recommend it for the demo sheet only if A4 passes.
+
+## Size-control model on real Sheets: A4 8/8 (v4s_kd256mtl_sheet_mm)
+
+**Tried:**
+- Exported v4s_kd256m_tiny_long as an MMULT sheet build (`export_v3p.py`, g 0.3, tau 0.8).
+- Pushed it to the probe sheet with `push_sheets.py --inert`: 5,607 s, 270 requests, 86 MB.
+- Ran A4 with `verify_v3p_sheet.py --guidance 0.3`.
+
+**Result:**
+- The first A4 run stopped after 6/8 matches on a network `ConnectionError` during a read; the API was reachable again minutes later.
+- The full rerun matched **8/8** (`artifacts/metrics/parity_sheets_probe_v4skd256mtl_mm.json`, readback `artifacts/figures/probe_sheet_readback_v4skd256mtl_mm.png`). It reads as a red potion, frog, fox, mushroom, golden crown, owl, treasure chest and blue slime.
+- The API readback times are 86-918 s. These are poll-until-stable times through the Values API, which throttles; they are not browser latency. The browser warm time for this shape was measured at 9.7-10.2 s for the same-size 1M student, and the formula count is identical, so it was not re-measured: browser timing **NOT RUN** for this build.
+
+**Learned:** the size-control model is a drop-in replacement for the 1M student on the sheet: same shape, exact parity.
+
+**Recommendation for the demo sheet:** v4s_kd256mtl_sheet_mm.
+- Plain prompts are equal to the 1M student (E1, all judges n.s.).
+- No regression on 744 base prompts in the blind review (measured for the short fine-tune; the longer one is ≥ it on size prompts).
+- "tiny X" now draws small.
+- It replaces v3 only on the owner's decision.
