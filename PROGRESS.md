@@ -97,3 +97,18 @@ Started 2026-11-04 ~00:30 EST (overnight `/goal` run). Updated after every miles
   - **Verdict:** more KD data has diminishing returns. The demo recommendation stays v4s_kd256mtl_sheet_mm.
   - **Running:** size fine-tune on the 2M student (v4s_kd256m2_tiny), then size check and E1.
   - **GitLab:** no new Whiplash peer reviews as of 2026-12-03.
+- 2026-12-04 · **Studio explainer panels (D-65) on the probe sheet (Mosaic 7):**
+  - **What's on the Prompt tab, under the sprite:**
+    - filmstrip;
+    - certainty column chart;
+    - patch inspector: top-5 shapes, word attention per layer, and an attention heat map beside the partly drawn sprite;
+    - tab colour key.
+  - **Size:** +515 formulas (18,097 total).
+  - **Verified on real Sheets:** values match reference_p to ≤1.1e-14, grids are exact, and there are 0 error cells (`studio_sheet_probe.json`). The local tests pass.
+  - **Running:** re-push with the title-row layout fix (log `push_v4s_kd256mtl_studio2.txt`).
+  - **Next:**
+    - re-run `verify_studio_sheet.py` after the push;
+    - browser latency check on prompt changes;
+    - a 3-person "change red to blue and find where it noticed" test;
+    - Mural scene prototype (awaiting owner go-ahead).
+  - **Model names:** Mosaic 1–7 (D-64) on the bank site.
