@@ -154,16 +154,16 @@ Append-only. Format: `D-NN · date · decision · why · alternatives rejected`.
   - *What:* `emit_p.emit_tour` adds a Tour tab: one row per pipeline stage (prompt → words → word vectors → transformer → scores → palette → shapes → pixels), each naming the tab to open, with a live value for the current prompt. Examples are the word ids, the prompt word layer 1 attends to most, the share of attention that goes to the prompt in the last layer, the palette codes and some shape codes. On by default (cfg `tour: false` turns it off).
   - *Why:* MP2 critiques said the 59–85 tabs are hard to follow without a guide.
   - *Safety:* nothing reads the Tour tab, so model outputs and all parity gates are unchanged; it uses only core functions (INDEX, MATCH, MAX, SUM, INT, IF and `&`), and the lint reports 0 violations. `test_pixcell_p` passes; HyperFormula evaluates every live cell (dm192 build, "a red frog": words "a=16 red=11337 frog=5521", layer 1 top word "red").
-- **D-64 · 2026-12-03 · Public model names: the "Tessel" family.** Display names only. Internal keys, model directories and metrics files keep their old names, and the mapping lives in `scripts/export_bank_site.py` (`NAMES`). A whole number means a distinct strategy; Mini / Small / (none) / Large means width; ".1" means the same recipe on more data.
+- **D-64 · 2026-12-03 · Public model names: the "Mosaic" family for sprite models; "Mural" is reserved for the scene model.** Display names only. Internal keys, model directories and metrics files keep their old names, and the mapping lives in `scripts/export_bank_site.py` (`NAMES`). A whole number means a distinct strategy; Mini / Small / (none) / Large means width; ".1" means the same recipe on more data.
 
   | Name | Internal key | Strategy |
   |---|---|---|
-  | Tessel 1 | v1 (`v1_xl`) | one-pass conv decoder, 32×32 |
-  | Tessel 2 | v2 (`v2c_T4_b06`) | masked discrete diffusion, 32×32 |
-  | Tessel 3 | v3 (`v3p_a`) | patch transformer over 3×3 colour patches (MP2 demo) |
-  | Tessel 4 / 4 Large | v4s (`v4s_a`) / v4sb (`v4s_b`, the teacher) | palette + shape-slot tokens (D-57) |
-  | Tessel 5 Mini / Small / 5 | v4skd / v4skd192 / v4skd256 | distillation from 4 Large, 200k teacher samples |
-  | Tessel 6 Small / 6 / 6.1 | v4skd192m / v4skd256m / v4skd256m2 | distillation on 1M (6.1: 2M) KV-cached teacher samples (D-62) |
-  | Tessel 7 Preview / 7 | v4skd256mt / v4skd256mtl | Tessel 6 + size control (D-58); **Tessel 7 is the Sheets demo build** (`v4s_kd256mtl_sheet_mm`) |
+  | Mosaic 1 | v1 (`v1_xl`) | one-pass conv decoder, 32×32 |
+  | Mosaic 2 | v2 (`v2c_T4_b06`) | masked discrete diffusion, 32×32 |
+  | Mosaic 3 | v3 (`v3p_a`) | patch transformer over 3×3 colour patches (MP2 demo) |
+  | Mosaic 4 / 4 Large | v4s (`v4s_a`) / v4sb (`v4s_b`, the teacher) | palette + shape-slot tokens (D-57) |
+  | Mosaic 5 Mini / Small / 5 | v4skd / v4skd192 / v4skd256 | distillation from 4 Large, 200k teacher samples |
+  | Mosaic 6 Small / 6 / 6.1 | v4skd192m / v4skd256m / v4skd256m2 | distillation on 1M (6.1: 2M) KV-cached teacher samples (D-62) |
+  | Mosaic 7 Preview / 7 | v4skd256mt / v4skd256mtl | Mosaic 6 + size control (D-58); **Mosaic 7 is the Sheets demo build** (`v4s_kd256mtl_sheet_mm`) |
 
   **Why:** the internal keys (`v4skd256mtl`) were unreadable, and the bank site cut them off.

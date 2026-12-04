@@ -13,22 +13,22 @@ SRC = os.path.join(ROOT, "artifacts", "bank", "index.html")
 OUT = os.path.join(ROOT, "tools", "bank-site", "public", "data")
 
 
-# Display names (D-64). Internal keys stay as they are (metrics files use them); the site shows these.
+# Display names (D-64; Mosaic = sprite models, Mural = reserved for the scene model). Internal keys stay as they are (metrics files use them); the site shows these.
 # One generation = one distinct strategy; Mini/Small/(none)/Large = width; ".1" = same recipe, more data.
 NAMES = {
-    "v1": ("Tessel 1", 1, "One-pass conv decoder, 32x32 (MP2)"),
-    "v2": ("Tessel 2", 2, "Masked discrete diffusion, 32x32 (MP2)"),
-    "v3": ("Tessel 3", 3, "Patch transformer over 3x3 colour patches; the MP2 demo"),
-    "v4s": ("Tessel 4", 4, "Palette + shape-slot tokens (0.8M params)"),
-    "v4sb": ("Tessel 4 Large", 4, "Bigger slot-token model, 5.3M; the teacher for 5-7"),
-    "v4skd": ("Tessel 5 Mini", 5, "Distilled from 4 Large, 200k teacher samples, width 128"),
-    "v4skd192": ("Tessel 5 Small", 5, "Distilled, 200k teacher samples, width 192"),
-    "v4skd256": ("Tessel 5", 5, "Distilled, 200k teacher samples, width 256 (2.7M)"),
-    "v4skd192m": ("Tessel 6 Small", 6, "Distilled on 1M teacher samples, width 192"),
-    "v4skd256m": ("Tessel 6", 6, "Distilled on 1M teacher samples, width 256 (2.7M)"),
-    "v4skd256m2": ("Tessel 6.1", 6, "Tessel 6 on 2M teacher samples"),
-    "v4skd256mt": ("Tessel 7 Preview", 7, "Tessel 6 + size control ('tiny X' draws small), short fine-tune"),
-    "v4skd256mtl": ("Tessel 7", 7, "Tessel 6 + size control, full fine-tune; the current Sheets demo build"),
+    "v1": ("Mosaic 1", 1, "One-pass conv decoder, 32x32 (MP2)"),
+    "v2": ("Mosaic 2", 2, "Masked discrete diffusion, 32x32 (MP2)"),
+    "v3": ("Mosaic 3", 3, "Patch transformer over 3x3 colour patches; the MP2 demo"),
+    "v4s": ("Mosaic 4", 4, "Palette + shape-slot tokens (0.8M params)"),
+    "v4sb": ("Mosaic 4 Large", 4, "Bigger slot-token model, 5.3M; the teacher for Mosaic 5-7"),
+    "v4skd": ("Mosaic 5 Mini", 5, "Distilled from 4 Large, 200k teacher samples, width 128"),
+    "v4skd192": ("Mosaic 5 Small", 5, "Distilled, 200k teacher samples, width 192"),
+    "v4skd256": ("Mosaic 5", 5, "Distilled, 200k teacher samples, width 256 (2.7M)"),
+    "v4skd192m": ("Mosaic 6 Small", 6, "Distilled on 1M teacher samples, width 192"),
+    "v4skd256m": ("Mosaic 6", 6, "Distilled on 1M teacher samples, width 256 (2.7M)"),
+    "v4skd256m2": ("Mosaic 6.1", 6, "Mosaic 6 on 2M teacher samples"),
+    "v4skd256mt": ("Mosaic 7 Preview", 7, "Mosaic 6 + size control ('tiny X' draws small), short fine-tune"),
+    "v4skd256mtl": ("Mosaic 7", 7, "Mosaic 6 + size control, full fine-tune; the current Sheets demo build"),
 }
 
 

@@ -155,7 +155,7 @@ export default function Bank() {
             Every sprite here was drawn by one of our text-to-image models built to run as <strong>native Google Sheets
             formulas</strong>: the same model, the same seed, the same pixels as the sheet, computed in Python for speed.
             {nP && models ? <> <strong>{nP.toLocaleString()} prompts × 8 seeds × {Object.keys(models).length} models.</strong></> : null}
-            {" "}Agents reviewed every Tessel 1–3 row by eye; blue borders mark the seeds they rated good. Tessel 4–7 (MP3) were
+            {" "}Agents reviewed every Mosaic 1–3 row by eye; blue borders mark the seeds they rated good. Mosaic 4–7 (MP3) were
             compared in blind all-seed reviews instead (results in the repo).
           </p>
         </div>
@@ -167,7 +167,7 @@ export default function Bank() {
       </section>
       {models && <section className="gensec">
         <h2>The models</h2>
-        <p>Tessel is the model family. Each whole number is a new strategy; Mini / Small / Large is width; .1 is the same recipe on more data. Newest first.</p>
+        <p>Mosaic is the sprite-model family (a future scene model will be Mural). Each whole number is a new strategy; Mini / Small / Large is width; .1 is the same recipe on more data. Newest first.</p>
         <dl className="gens">{Object.keys(models).map((k) => (
           <div key={k}><dt>{models[k].label}</dt><dd>{models[k].desc}</dd></div>))}</dl>
       </section>}
