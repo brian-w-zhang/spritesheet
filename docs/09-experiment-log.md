@@ -1179,5 +1179,5 @@ The paired difference is +0.009 [−0.005, 0.022]. The 2M student was better on 
   - "a blue potion" s1 averages 48% p(picked). At patch 28 the seed picked the model's #13 choice at 1%, while the top choice had 29%: the Gumbel noise often overrides the model's preference, now visible to a viewer.
   - "potion" gets 12% of attention on average, versus 1–2% for "a" and "blue". The colour word mostly acts through the 4 palette tokens.
 - **Next:**
-  - Fixed clipped section titles (titles now on their own rows); re-push to probe is running.
+  - Fixed clipped section titles (titles now on their own rows); re-pushed and re-verified (pass) [figures/studio_probe_filmstrip.jpg, studio_probe_inspector.jpg].
   - Then a browser latency check on prompt changes, and a hallway test: "change red to blue and find where the model noticed".

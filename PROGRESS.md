@@ -105,7 +105,7 @@ Started 2026-11-04 ~00:30 EST (overnight `/goal` run). Updated after every miles
     - tab colour key.
   - **Size:** +515 formulas (18,097 total).
   - **Verified on real Sheets:** values match reference_p to ≤1.1e-14, grids are exact, and there are 0 error cells (`studio_sheet_probe.json`). The local tests pass.
-  - **Running:** re-push with the title-row layout fix (log `push_v4s_kd256mtl_studio2.txt`).
+  - **Re-pushed** with the title-row layout fix; `verify_studio_sheet.py` passes again (patch edit 3.1 s). Screenshots: `artifacts/figures/studio_probe_{filmstrip,inspector}.jpg`.
   - **Next:**
     - re-run `verify_studio_sheet.py` after the push;
     - browser latency check on prompt changes;
