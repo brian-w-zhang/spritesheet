@@ -167,3 +167,24 @@ Append-only. Format: `D-NN · date · decision · why · alternatives rejected`.
   | Mosaic 7 Preview / 7 | v4skd256mt / v4skd256mtl | Mosaic 6 + size control (D-58); **Mosaic 7 is the Sheets demo build** (`v4s_kd256mtl_sheet_mm`) |
 
   **Why:** the internal keys (`v4skd256mtl`) were unreadable, and the bank site cut them off.
+- **D-65 · 2026-12-04 · "Studio" explainer panels under the sprite (v4 slot builds, MMULT).**
+  - *What:* `pixcell/emit_studio.py` adds panels on the Prompt tab, below the display, plus a "Studio" helper tab:
+    - **Filmstrip:** the sprite after 8, 16, … 64 patches. Undrawn patches use the v2 "unknown" colour.
+    - **Certainty column chart:** p(picked shape) at each of the 64 steps, as a SPARKLINE.
+    - **Patch inspector** (editable "patch #" cell):
+      - the top-5 shapes it weighed, drawn in the sprite's colours, with their probabilities and which one was picked;
+      - the share of attention each prompt word got, per layer and as a bar;
+      - an 8×8 attention heat map to earlier patches, beside the sprite as it was at that step.
+    - **Tab colour key:** weights tabs blue, formula tabs green (Bycroft's LLM-viz convention).
+    - On by default; cfg `studio: false` turns it off.
+  - *Maths:* p = softmax(guided logits / tau) over the shape tokens. The logits are taken as the Score row minus its Gumbel row, which is exact up to one rounding.
+    - Attention is the head mean of E/Z per layer, read from the existing attention tabs with INDEX at the selected row.
+    - Whole-grid panels are one array formula each: IF over a constant patch-index grid, and an MMULT 0/1 upsampling for the heat map.
+  - *Why:* 9 of 12 MP2 critiques asked for a guided way to see why the sprite came out as it did ("change one word and trace which cells respond"). The Tour tab (D-63) is text only. The design mockup is in docs/09.
+  - *Safety:*
+    - The panels only read model cells, so the model's outputs and all parity gates are unchanged.
+    - Changing the patch # recalculates only the panels.
+    - Extra functions: LARGE and REPT, on the Prompt and Studio tabs only. SPARKLINE and its option literal are allowed only in the `StudioView*` block (lint).
+    - `test_studio_panels` checks every panel value against reference_p in HyperFormula (to 1e-9; grids exactly), for render on and off.
+    - LibreOffice shows no error cells except the Sheets-only SPARKLINE.
+    - The xlsx writer now keeps a spilled formula as an array formula even inside a coloured grid.

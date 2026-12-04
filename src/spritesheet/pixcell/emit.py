@@ -405,12 +405,16 @@ def render_spec(wb: Workbook) -> dict:
     conditional-format rule each (0 = background, 1..K = palette, v2 adds MASK = K+1 in the "unknown" colour);
     pixel_rows / pixel_cols: runs (first, last) of rows/columns to make square; label_rows: filmstrip captions."""
     d = wb.meta["display"]
-    grids = [(d["r0"], d["c0"], d["n"])] + [(f["r0"], f["c0"], f["n"]) for f in wb.meta.get("filmstrip", [])]
+    st = wb.meta.get("studio") or {}
+    st_grids = st.get("film", []) + st.get("cands", []) + ([st["partial"]] if st else [])
+    films = wb.meta.get("filmstrip", []) + st_grids
+    grids = [(d["r0"], d["c0"], d["n"])] + [(f["r0"], f["c0"], f["n"]) for f in films]
     classes = list(enumerate([DISPLAY_BG] + list(wb.meta.get("palette_hex", []))))
     if wb.meta.get("mask_class") is not None:
         classes.append((wb.meta["mask_class"], wb.meta["mask_colour"]))
-    rows = [r for r0, _, n in grids for r in range(r0, r0 + n)]
-    cols = [c for _, c0, n in grids for c in range(c0, c0 + n)]
-    gap_cols = [c for _, c0, n in grids for c in (c0 - 1,) if c0 - 1 > 2]   # the 1-column gap between thumbnails
+    sq = grids + ([(st["heat"]["r0"], st["heat"]["c0"], st["heat"]["n"])] if st else [])   # heat map: square, no class colours
+    rows = [r for r0, _, n in sq for r in range(r0, r0 + n)]
+    cols = [c for _, c0, n in sq for c in range(c0, c0 + n)]
+    gap_cols = [c for _, c0, n in sq for c in (c0 - 1,) if c0 - 1 > 2]   # the 1-column gap between thumbnails
     return {"grids": grids, "classes": classes, "pixel_rows": _runs(rows), "pixel_cols": _runs(cols + gap_cols),
-            "label_rows": [f["label_row"] for f in wb.meta.get("filmstrip", [])]}
+            "label_rows": [f["label_row"] for f in films]}

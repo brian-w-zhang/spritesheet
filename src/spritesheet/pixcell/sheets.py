@@ -220,7 +220,8 @@ def push(wb: Workbook, client: Client | None = None, log=print, key="v32", inert
         if name == "Prompt":
             d = wb.meta["display"]
             nr, nc = max(nr, d["r0"] + d["n"] + 1), max(nc, d["c0"] + d["n"] + 1)
-        adds.append({"addSheet": {"properties": {"title": name, "index": idx,
+        tc = _tab_colour(name, wb)
+        adds.append({"addSheet": {"properties": {"title": name, "index": idx, **({"tabColor": tc} if tc else {}),
                                                  "gridProperties": {"rowCount": max(nr, 1), "columnCount": max(nc, 1),
                                                                     "hideGridlines": name == "Prompt"}}}})
     rep = cl.batch_update(adds + [{"deleteSheet": {"sheetId": tmp_id}}])
@@ -244,6 +245,23 @@ def push(wb: Workbook, client: Client | None = None, log=print, key="v32", inert
             "inert": inert, "activate_s": t_activate,
             "upload_s": time.time() - t0, "requests": cl.requests, "retries": cl.retries,
             "bytes_sent": cl.bytes_sent, "format": fmt}
+
+
+WEIGHT_TAB = {"red": 0.29, "green": 0.48, "blue": 0.82}     # learned numbers (blue, as in Bycroft's LLM viz)
+COMPUTED_TAB = {"red": 0.25, "green": 0.61, "blue": 0.35}   # cells the model computes (green)
+
+
+def _tab_colour(name: str, wb: Workbook):
+    """Colour key on the tab strip (D-65): tabs holding only constants that came from training are blue, tabs whose
+    cells are formulas are green, the Prompt/Tour/About tabs stay uncoloured."""
+    if name in ("Prompt", "Tour", "About"):
+        return None
+    cells = wb.sheets[name].values()
+    if any(is_formula(v) for v in cells):
+        return COMPUTED_TAB
+    if name.startswith(("W_", "U_W_", "WordVec")):
+        return WEIGHT_TAB
+    return None
 
 
 def activate(wb: Workbook, cl: Client, ids=None, log=print, start=None, tries=12, row_tabs=()) -> float:
@@ -347,6 +365,25 @@ def format_prompt(cl: Client, wb: Workbook, gid: int, pixel=PIXEL) -> dict:
                 "condition": {"type": "NUMBER_EQ", "values": [{"userEnteredValue": str(k)}]},
                 "format": {"backgroundColor": rgb(hx)}}}}})
         reqs.append(dim("ROWS", pr["r0"], pr["r0"], pixel))
+    st = wb.meta.get("studio")
+    if st:   # D-65 Studio panels: heat map colours, sparkline row, bold titles, the editable patch # cell
+        h = st["heat"]
+        hg = grid(h["r0"], h["c0"], h["n"], h["n"])
+        reqs.append({"repeatCell": {"range": hg, "cell": hide, "fields": "userEnteredFormat.numberFormat"}})
+        reqs.append({"addConditionalFormatRule": {"index": 0, "rule": {"ranges": [hg], "booleanRule": {
+            "condition": {"type": "NUMBER_EQ", "values": [{"userEnteredValue": "-1"}]},
+            "format": {"backgroundColor": rgb("#1d1b20")}}}}})
+        reqs.append({"addConditionalFormatRule": {"index": 1, "rule": {"ranges": [hg], "gradientRule": {
+            "minpoint": {"color": rgb("#f4f1f6"), "type": "NUMBER", "value": "0"},
+            "maxpoint": {"color": rgb("#1f7a45"), "type": "MAX"}}}}})
+        reqs.append(dim("ROWS", st["cert_cell"][0], st["cert_cell"][0], 64))
+        for r in st["title_rows"]:
+            reqs.append({"repeatCell": {"range": grid(r, 2, 1, 1), "cell": {"userEnteredFormat": {
+                "textFormat": {"bold": True}}}, "fields": "userEnteredFormat.textFormat.bold"}})
+        sr, scol = st["sel_cell"]
+        reqs.append({"repeatCell": {"range": grid(sr, scol, 1, 1), "cell": {"userEnteredFormat": {
+            "backgroundColor": rgb("#fff6d6"), "horizontalAlignment": "LEFT"}},
+            "fields": "userEnteredFormat(backgroundColor,horizontalAlignment)"}})
     cl.batch_update(reqs)
     # read back the achieved sizes (display corner, and the last thumbnail's corner when there is a filmstrip)
     out = {"requested_px": pixel, "grids": len(sp["grids"]), "cf_rules": len(sp["classes"])}

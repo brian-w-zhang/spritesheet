@@ -123,3 +123,80 @@ def test_parity_mmult(kind, guidance, fold):
         for blk in ("b0.Q", "b0.V", "b0.E0", "b0.ctx", "b0.hid", "b0.x2", "Gum", "Score", "Codes", "Pixels"):
             assert blk in e["per_block"], (eng, blk)
     assert r["lint_violations"] == 0 and r["pass"]
+
+
+@pytest.mark.parametrize("render", [False, True])
+def test_studio_panels(render):
+    """D-65 Studio panels: p(picked), top-5, word and patch attention match reference_p (HyperFormula), no error cells
+    outside the Sheets-only SPARKLINE, lint clean, and the model blocks still match the spec."""
+    if not os.path.exists(os.path.join(ROOT, "tools", "node_modules", "hyperformula")):
+        pytest.skip("HyperFormula not installed (npm ci --prefix tools)")
+    from spritesheet import tokenizer as TK
+    from spritesheet.oracles import hyperformula as HF
+    from spritesheet.pixcell import lint
+    w, cfg, vocab, pal = _slot_model(1.0)
+    wb = emit_p.compile_p(w, cfg, vocab, pal, mmult=True, render=render)
+    info = wb.meta["studio"]
+    assert lint.lint(wb)["violations"] == []
+    S, Ks, L, T, H = cfg["slots"], cfg["Ks"], cfg["L"], cfg["T"], cfg["H"]
+    NP, Gd = T - S, int(round((T - S) ** 0.5))
+    sr, sc = info["sel_cell"]
+    cases = [("a red apple", 1, 3), ("Big blue CAT with a hat!!", 7, 16), ("zzzunknown", 2, 1)]
+    out = HF.run(wb, [{"prompt": p, "seed": s, "set": [("Prompt", sr, sc, float(q))], "read": ["Studio", "Prompt"]}
+                      for p, s, q in cases])
+    vi = TK.index_vocab(vocab)
+    for (p, s, q), r in zip(cases, out["runs"]):
+        g = r["values"]["Studio"]
+        ids = TK.encode(p, vi)
+        f = RP.forward(ids, s, w, cfg, keep=True)
+        lg = f["logits"] / cfg.get("tau", 1.0)
+        def probs(t):
+            x = np.where(np.arange(cfg["Kp"]) < Ks, lg[t], -np.inf)
+            e = np.exp(x - x.max())
+            return e / e.sum()
+        t = S + q - 1
+        pr = probs(t)
+        c = int(f["codes"][t])
+        assert g[0][0] == q and g[0][5] == c
+        assert abs(g[0][6] - pr[c]) < 1e-9
+        assert g[0][7] == int((pr > pr[c]).sum()) + 1
+        top = np.argsort(-pr, kind="stable")[:5]
+        assert [int(g[5 + k][1]) for k in range(5)] == top.tolist()
+        assert np.allclose([g[5 + k][2] for k in range(5)], pr[top], atol=1e-9)
+        cert = [g[11 + i][1] for i in range(NP)]
+        assert np.allclose(cert, [probs(S + i)[f["codes"][S + i]] for i in range(NP)], atol=1e-9)
+        parts = f["rows"][L - 1 + t]["parts"]
+        A = [np.mean([e / z for e, z in zip(pt["e"], pt["z"])], axis=0) for pt in parts]
+        r_w = 12 + NP + 1
+        for m in range(L):
+            for l in range(cfg["layers"]):
+                assert abs(g[r_w - 1 + m][l] - A[l][m]) < 1e-9, (p, m, l)
+        r_p = r_w + L + 1
+        for i in range(Gd):
+            for j in range(Gd):
+                k = L + S + i * Gd + j
+                want = np.mean([a[k] if k < len(a) else 0.0 for a in A])
+                assert abs(g[r_p - 1 + i][j] - want) < 1e-9
+        if render:   # whole-grid panels: filmstrip frames, the partial sprite and the upsampled heat map
+            pv, px, P_ = r["values"]["Prompt"], f["pixels"], cfg["P"]
+            n = px.shape[0]
+            qi = np.array([[(y // P_) * Gd + x // P_ + 1 for x in range(n)] for y in range(n)])
+            grab = lambda b: np.array([[pv[b["r0"] - 1 + y][b["c0"] - 1 + x] for x in range(n)] for y in range(n)], object)
+            mask = info["mask_class"]
+            for k, fb in enumerate(info["film"]):
+                upto = (k + 1) * NP // len(info["film"])
+                assert (grab(fb) == np.where(qi <= upto, px, mask)).all()
+            assert (grab(info["partial"]) == np.where(qi <= q, px, mask)).all()
+            hv = grab(info["heat"])
+            for y in range(n):
+                for x in range(n):
+                    k = int(qi[y, x])
+                    if k == q:
+                        assert hv[y, x] == -1
+                    elif k > q:
+                        assert hv[y, x] in ("", None)
+                    else:
+                        assert abs(hv[y, x] - g[r_p - 1 + (k - 1) // Gd][(k - 1) % Gd]) < 1e-12
+        bad = [(sh, i, j, v) for sh in ("Studio", "Prompt") for i, row in enumerate(r["values"][sh]) for j, v in
+               enumerate(row) if isinstance(v, str) and v.startswith("#") and not (sh == "Prompt" and (i + 1, j + 1) == info["cert_cell"])]
+        assert not bad, bad[:5]

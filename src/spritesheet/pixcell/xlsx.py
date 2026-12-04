@@ -57,16 +57,20 @@ def to_xlsx(wb: Workbook, path: str, overrides: dict | None = None) -> str:
             for c, v in row:
                 out.extend([None] * (c - last - 1))
                 last = c
-                if is_formula(v) and (ri, c) in hide:
-                    cell = WriteOnlyCell(ws, value=v)
-                    cell.number_format = ";;;"
-                    out.append(cell)
-                elif isinstance(v, Spill):
+                if isinstance(v, Spill):
                     from openpyxl.worksheet.formula import ArrayFormula
                     t = str(v)
                     if t.startswith("=ARRAYFORMULA(") and t.endswith(")"):   # Sheets-only wrapper; xlsx array formulas
                         t = "=" + t[len("=ARRAYFORMULA("):-1]                 # are array-aware already
-                    out.append(ArrayFormula(rng(ri, c, ri + v.rows - 1, c + v.cols - 1), t))
+                    af = ArrayFormula(rng(ri, c, ri + v.rows - 1, c + v.cols - 1), t)
+                    if (ri, c) in hide:   # a whole-grid panel formula (Studio, D-65) inside a coloured grid
+                        af = WriteOnlyCell(ws, value=af)
+                        af.number_format = ";;;"
+                    out.append(af)
+                elif is_formula(v) and (ri, c) in hide:
+                    cell = WriteOnlyCell(ws, value=v)
+                    cell.number_format = ";;;"
+                    out.append(cell)
                 elif is_formula(v):
                     out.append(v)
                 elif isinstance(v, str):

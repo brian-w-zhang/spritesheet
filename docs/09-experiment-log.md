@@ -1164,3 +1164,20 @@ The paired difference is +0.009 [−0.005, 0.022]. The 2M student was better on 
 - **E1 vs its own parent, the 2M student** (`e1_paired_v4skd256m2_g3__v4skd256m2t_g3.json`): naming −0.036 [−0.072, −0.001]. The size fine-tune costs naming here. It did not on the 1M student, where the long run recovered it.
 
 **Learned:** size control transfers fine, but this model is no better than the demo build on naming or clarity, and it is significantly worse on eyes. The 2M data's small naming edge does not survive the fine-tune. **The demo build stays v4s_kd256mtl_sheet_mm.** Taken together, the 2M KD set, the early-stopped teacher and this run show the distillation line has plateaued at dm256 L4, around 0.69–0.72 naming. Further gains will need a different lever: a stronger teacher, or targeted data for weak categories such as eyes and abstract prompts. More of the same KD samples will not get there.
+
+### Studio explainer panels under the sprite (D-65) [artifacts/metrics/studio_sheet_probe.json]
+- **Tried:** the Studio design (mockup from the MP2-critique review) built into Pixcell for Mosaic 7 (`v4s_kd256mtl_sheet_mm`). Panels on the Prompt tab, under the sprite:
+  - a filmstrip of the sprite after 8…64 patches;
+  - a column sparkline of p(picked shape) for all 64 steps;
+  - a patch inspector with an editable patch # cell, showing the top-5 shapes drawn in the sprite's colours with their probabilities, word attention per layer, and an 8×8 attention heat map beside the partly drawn sprite.
+  - It also adds tab colours: weights blue, formulas green.
+- **Cost:** about 4,250 extra formulas as per-cell references, then 515 after switching the filmstrip, partial sprite and heat map to one array formula per grid. The total build went from 17,582 to 18,097 formulas (+2.9%, local compile).
+- **Checks:**
+  - `test_studio_panels` (HyperFormula, small random slot model, render on and off) passes. The full Pixcell suite passes (31 tests). LibreOffice has no error cells apart from the Sheets-only SPARKLINE.
+  - **Real Sheets (probe):** 3 prompts × a chosen patch. The sprite matches the spec, top-5 shapes match, every probability and attention value matches to ≤1.1e-14, filmstrip and partial grids are exact, and there are 0 error cells. A patch # edit showed up in 1.3 s (API round trip). After the push, "a frog" s1 rendered and matched (latency 6.6 s) [studio_sheet_probe.json, logs/push_v4s_kd256mtl_studio.txt].
+- **Learned (from the panels themselves):**
+  - "a blue potion" s1 averages 48% p(picked). At patch 28 the seed picked the model's #13 choice at 1%, while the top choice had 29%: the Gumbel noise often overrides the model's preference, now visible to a viewer.
+  - "potion" gets 12% of attention on average, versus 1–2% for "a" and "blue". The colour word mostly acts through the 4 palette tokens.
+- **Next:**
+  - Fixed clipped section titles (titles now on their own rows); re-push to probe is running.
+  - Then a browser latency check on prompt changes, and a hallway test: "change red to blue and find where the model noticed".
