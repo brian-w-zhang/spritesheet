@@ -155,18 +155,22 @@ export default function Bank() {
             Every sprite here was drawn by one of our text-to-image models built to run as <strong>native Google Sheets
             formulas</strong>: the same model, the same seed, the same pixels as the sheet, computed in Python for speed.
             {nP && models ? <> <strong>{nP.toLocaleString()} prompts × 8 seeds × {Object.keys(models).length} models.</strong></> : null}
-            {" "}Agents reviewed every v1–v3 row by eye; blue borders mark the seeds they rated good. The v4 rows (MP3) are new
-            and not reviewed yet.
+            {" "}Agents reviewed every Tessel 1–3 row by eye; blue borders mark the seeds they rated good. Tessel 4–7 (MP3) were
+            compared in blind all-seed reviews instead (results in the repo).
           </p>
         </div>
         <div className="legend">
           <span><i className="sw" style={{ borderColor: "var(--sel)" }} /> reviewer rated this seed good</span>
           <span><i className="sw" style={{ borderColor: "#c9c5cf" }} /> best seed for the row (by the current sort)</span>
           <span><i className="sw" style={{ borderColor: "var(--star)" }} /> your star (click a sprite; saved in this browser)</span>
-          <span>v4 = patch transformer on per-sprite palette + shape tokens (v4 distilled wide: dm256 student of the teacher, 2.7M, best sheet model; v4 distilled: dm128 student; v4s: sheet size; v4 teacher: 5.3M)</span>
-          <span>v3 = patch transformer · v2 = masked diffusion · v1 = one-pass conv decoder</span>
         </div>
       </section>
+      {models && <section className="gensec">
+        <h2>The models</h2>
+        <p>Tessel is the model family. Each whole number is a new strategy; Mini / Small / Large is width; .1 is the same recipe on more data. Newest first.</p>
+        <dl className="gens">{Object.keys(models).map((k) => (
+          <div key={k}><dt>{models[k].label}</dt><dd>{models[k].desc}</dd></div>))}</dl>
+      </section>}
 
       <div className="controls"><div className="in">
         <label>View <select value={view} onChange={(e) => setView(e.target.value)}>
@@ -201,7 +205,7 @@ export default function Bank() {
               </div>
               <div className="sets">
                 {keys.map((k) => { const b = bestOf(k, i), r = rv(k, i); return (
-                  <div className="set" key={k}><span className="lab">{k}</span>
+                  <div className="set" key={k}><span className="lab" title={`${models[k].desc} · internal key ${models[k].key || k}`}>{models[k].label}</span>
                     {[...Array(S).keys()].map((s) => { const j = i * S + s; return (
                       <Sprite key={j} m={models[k]} j={j} cls={cls(k, j, j === b)} title={tip(k, j)} onToggle={() => toggle(`${k}|${j}`)} />); })}
                     {r && <span className="note"><span className={`v-${r.verdict}`}>{r.verdict}</span>{r.shortlist ? " · shortlist" : ""}{r.best_seed ? `, best seed ${r.best_seed}` : ""}<br />{r.note}</span>}
@@ -213,7 +217,7 @@ export default function Bank() {
             {items.slice(0, shown).map(([k, j]) => (
               <figure key={`${k}${j}`}>
                 <Sprite m={models[k]} j={j} cls={cls(k, j, false)} title={tip(k, j)} onToggle={() => toggle(`${k}|${j}`)} />
-                <figcaption>{k} · {meta.prompts[Math.floor(j / S)].prompt} · s{meta.seeds[j % S]}</figcaption>
+                <figcaption>{models[k].label} · {meta.prompts[Math.floor(j / S)].prompt} · s{meta.seeds[j % S]}</figcaption>
               </figure>))}
           </div>
         )}

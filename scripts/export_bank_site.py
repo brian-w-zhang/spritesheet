@@ -13,6 +13,25 @@ SRC = os.path.join(ROOT, "artifacts", "bank", "index.html")
 OUT = os.path.join(ROOT, "tools", "bank-site", "public", "data")
 
 
+# Display names (D-64). Internal keys stay as they are (metrics files use them); the site shows these.
+# One generation = one distinct strategy; Mini/Small/(none)/Large = width; ".1" = same recipe, more data.
+NAMES = {
+    "v1": ("Tessel 1", 1, "One-pass conv decoder, 32x32 (MP2)"),
+    "v2": ("Tessel 2", 2, "Masked discrete diffusion, 32x32 (MP2)"),
+    "v3": ("Tessel 3", 3, "Patch transformer over 3x3 colour patches; the MP2 demo"),
+    "v4s": ("Tessel 4", 4, "Palette + shape-slot tokens (0.8M params)"),
+    "v4sb": ("Tessel 4 Large", 4, "Bigger slot-token model, 5.3M; the teacher for 5-7"),
+    "v4skd": ("Tessel 5 Mini", 5, "Distilled from 4 Large, 200k teacher samples, width 128"),
+    "v4skd192": ("Tessel 5 Small", 5, "Distilled, 200k teacher samples, width 192"),
+    "v4skd256": ("Tessel 5", 5, "Distilled, 200k teacher samples, width 256 (2.7M)"),
+    "v4skd192m": ("Tessel 6 Small", 6, "Distilled on 1M teacher samples, width 192"),
+    "v4skd256m": ("Tessel 6", 6, "Distilled on 1M teacher samples, width 256 (2.7M)"),
+    "v4skd256m2": ("Tessel 6.1", 6, "Tessel 6 on 2M teacher samples"),
+    "v4skd256mt": ("Tessel 7 Preview", 7, "Tessel 6 + size control ('tiny X' draws small), short fine-tune"),
+    "v4skd256mtl": ("Tessel 7", 7, "Tessel 6 + size control, full fine-tune; the current Sheets demo build"),
+}
+
+
 def main():
     html = open(SRC).read()
     data = json.loads(re.search(r"const DATA = (\{.*?\});\n", html, re.S).group(1))
@@ -26,11 +45,14 @@ def main():
         if raw[:2] != b"\x1f\x8b":
             sys.exit(f"{k}: sprites are not gzip; regenerate the bank with scripts/gen_bank.py")
         open(os.path.join(OUT, f"sprites_{k}.gz"), "wb").write(raw)
-        meta["models"][k] = {"label": m["label"], "n": m["n"], "palette": m["palette"],
+        name, gen, desc = NAMES.get(k, (k, 0, m["label"]))
+        meta["models"][k] = {"label": name, "gen": gen, "desc": desc, "key": k, "n": m["n"], "palette": m["palette"],
                              "score": [round(x, 2) for x in m["score"]]}
     for k, rv in (data.get("review") or {}).items():
         meta["review"][k] = {i: {f: r.get(f) for f in ("best_seed", "verdict", "good_seeds", "note", "shortlist") if r.get(f) is not None}
                              for i, r in rv.items()}
+    order = list(NAMES)[::-1]   # newest generation first, as listed in NAMES (bottom = newest)
+    meta["models"] = dict(sorted(meta["models"].items(), key=lambda kv: order.index(kv[0]) if kv[0] in order else -1))
     json.dump(meta, open(os.path.join(OUT, "meta.json"), "w"), separators=(",", ":"))
     for f in sorted(os.listdir(OUT)):
         print(f, round(os.path.getsize(os.path.join(OUT, f)) / 1e6, 2), "MB")
