@@ -125,8 +125,8 @@ def test_parity_mmult(kind, guidance, fold):
     assert r["lint_violations"] == 0 and r["pass"]
 
 
-@pytest.mark.parametrize("render", [False, True])
-def test_studio_panels(render):
+@pytest.mark.parametrize("render,kind", [(False, "slots"), (True, "slots"), (True, "tiles")])
+def test_studio_panels(render, kind):
     """D-65 Studio panels: p(picked), top-5, word and patch attention match reference_p (HyperFormula), no error cells
     outside the Sheets-only SPARKLINE, lint clean, and the model blocks still match the spec."""
     if not os.path.exists(os.path.join(ROOT, "tools", "node_modules", "hyperformula")):
@@ -134,11 +134,11 @@ def test_studio_panels(render):
     from spritesheet import tokenizer as TK
     from spritesheet.oracles import hyperformula as HF
     from spritesheet.pixcell import lint
-    w, cfg, vocab, pal = _slot_model(1.0)
+    w, cfg, vocab, pal = _slot_model(1.0) if kind == "slots" else _model(2.0, 3)   # tiles: no palette tokens (Mural)
     wb = emit_p.compile_p(w, cfg, vocab, pal, mmult=True, render=render)
     info = wb.meta["studio"]
     assert lint.lint(wb)["violations"] == []
-    S, Ks, L, T, H = cfg["slots"], cfg["Ks"], cfg["L"], cfg["T"], cfg["H"]
+    S, Ks, L, T, H = cfg.get("slots", 0), cfg.get("Ks", cfg["Kp"]), cfg["L"], cfg["T"], cfg["H"]
     NP, Gd = T - S, int(round((T - S) ** 0.5))
     sr, sc = info["sel_cell"]
     cases = [("a red apple", 1, 3), ("Big blue CAT with a hat!!", 7, 16), ("zzzunknown", 2, 1)]

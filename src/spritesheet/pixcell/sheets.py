@@ -238,7 +238,7 @@ def push(wb: Workbook, client: Client | None = None, log=print, key="v32", inert
     t_activate = 0.0
     if inert:  # switch formulas on tab by tab, upstream first (workbook order), so each request computes one tab
         t_activate = activate(wb, cl, ids, log, row_tabs=row_tabs)
-    fmt = format_prompt(cl, wb, ids["Prompt"])
+    fmt = format_prompt(cl, wb, ids["Prompt"], pixel=wb.meta.get("pixel") or PIXEL)
     if "Tour" in ids:
         format_tour(cl, ids["Tour"])
     return {"tabs": len(ids), "value_requests": len(chunks), "tabs_s": t_tabs, "values_s": t_values,

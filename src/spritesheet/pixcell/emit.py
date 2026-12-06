@@ -11,7 +11,7 @@ import numpy as np
 
 from .. import tokenizer as T
 from ..reference import NEG, M31, LCG_A
-from .workbook import Block, Text, Workbook, a1, col_letter, ref, rng
+from .workbook import Spill, Block, Text, Workbook, a1, col_letter, ref, rng
 
 VERSION = "pixcell-0.1"
 BACKGROUND = "#f6f4ef"
@@ -252,8 +252,10 @@ def emit_output(wb: Workbook, px: Block, palette_hex, render: bool, PROMPT: str)
     for i, hx in enumerate([BACKGROUND] + list(palette_hex)):
         wb.set("Palette", 1 + i, 1, Text(hx))
     PAL = pal.range("Palette", absolute=True)
-    hx = wb.add_block("Hex", "Hex", 1, 1, N, N)
-    wb.fill(hx, lambda y, x: f"=INDEX({PAL},{px.ref(y, x, 'Pixels')}+1)")
+    big = wb.meta.get("mmult") and N > 32          # Mural scenes (96x96): skip the per-pixel Hex tab, spill the display
+    if not big:
+        hx = wb.add_block("Hex", "Hex", 1, 1, N, N)
+        wb.fill(hx, lambda y, x: f"=INDEX({PAL},{px.ref(y, x, 'Pixels')}+1)")
 
 
     # ---- render (Google Sheets only)
@@ -262,7 +264,10 @@ def emit_output(wb: Workbook, px: Block, palette_hex, render: bool, PROMPT: str)
     if render:
         # Display = class ids; the Sheets writer colours them with one conditional-format rule per class and hides
         # the digits (number format ;;;), so the 32x32 block reads as one seamless image. Portable formulas only.
-        wb.fill(disp, lambda y, x: "=" + px.ref(y, x, "Pixels"))
+        if big:
+            wb.set(P, disp.r0, disp.c0, Spill(f"=ARRAYFORMULA({px.range('Pixels')})", N, N))
+        else:
+            wb.fill(disp, lambda y, x: "=" + px.ref(y, x, "Pixels"))
     wb.meta["palette_hex"] = list(palette_hex)
     return disp
 

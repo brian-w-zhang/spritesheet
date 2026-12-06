@@ -120,6 +120,8 @@ def compile_p(w, cfg, vocab_words, palette_hex, default_prompt="a red frog", def
     assert len(palette_hex) == cfg["K"] and vocab_words[0] == "<pad>"
     wb = Workbook()
     wb.meta.update({"config": dict(cfg), "model": "v3p", "render": render, "N": NPX, "V": len(vocab_words), "mmult": mmult})
+    if cfg.get("pixel"):
+        wb.meta["pixel"] = int(cfg["pixel"])        # display cell size in Sheets (Mural's 96x96 scene uses 6 px)
     tk = emit_tokens(wb, w, cfg, vocab_words, default_prompt, default_seed, show_style=False)
     SEED = tk["SEED"]
 
@@ -271,6 +273,8 @@ def emit_tour(wb: Workbook, w, cfg, L: int, T: int, S: int, N: int, g: float):
     outputs (and every parity check) are unchanged; it uses only the core function subset."""
     tr = "Tour"
     layers, H = cfg["layers"], cfg["H"]
+    scene = cfg.get("family") == "mural"
+    thing = "scene" if scene else "sprite"
     n_par = int(sum(np.asarray(v).size for v in w.values()))
     n_form = sum(1 for cells in wb.sheets.values() for v in cells.values() if is_formula(v))
     # the row that picks the first shape token, and one in the middle of the picture; prompt keys only (cols 1..L)
@@ -296,7 +300,7 @@ def emit_tour(wb: Workbook, w, cfg, L: int, T: int, S: int, N: int, g: float):
          "=Inputs!$A$1"),
         ("4. Transformer", f"{layers} blocks, one set of tabs each: [Blk1_QKV] queries/keys/values, [Blk1_Att] "
                            f"attention ({H} heads: how much each row looks at earlier rows), [Blk1_Ctx] the mix, "
-                           "[Blk1_MLP] a small per-row network. Rows only read rows above them, so the sprite is drawn "
+                           f"[Blk1_MLP] a small per-row network. Rows only read rows above them, so the {thing} is drawn "
                            "one token at a time, top to bottom.", None),
         ("4a. Attention", "Layer 1: the prompt word the first shape token looks at most", top_word(1, t1)),
         ("4b. Attention", f"Layer {layers}: the same, for a token in the middle of the sprite", top_word(layers, t2)),
@@ -307,11 +311,16 @@ def emit_tour(wb: Workbook, w, cfg, L: int, T: int, S: int, N: int, g: float):
         ("6. Palette", f"The first {S} tokens choose the sprite's {S} colours (numbers = palette entries; slot 0 is transparent). [Out] column E.",
          "=" + '&" "&'.join(f"Out!$E${2 + i}" for i in range(S)) if S else None),
         ("7. Shapes", f"The next {T - S} tokens each pick a {cfg['P']}x{cfg['P']} patch shape from the dictionary [W_D] (0 = empty); "
-                     "eight from the middle row of the sprite shown.", codes(max(S, t2 - 4), min(T, t2 + 4))),
-        ("8. Pixels", "[Pixels] looks up each patch shape and its colour slot; [Prompt] draws the result.", None),
+                     "eight from the middle row of the sprite shown.", codes(max(S, t2 - 4), min(T, t2 + 4))) if not scene else
+        ("7. Tiles", f"The {T} tokens each pick one of {cfg['Kp']} {cfg['P']}x{cfg['P']} pixel-art tiles from [W_D] "
+                     f"(sky, ground, water, trees, houses, castle parts...), filling a {int(round(T ** 0.5))}x{int(round(T ** 0.5))} grid; "
+                     "eight from the middle row shown.", codes(t2 - 4, t2 + 4)),
+        ("8. Pixels", "[Pixels] looks up each patch shape and its colour slot; [Prompt] draws the result." if S else
+         "[Pixels] looks up each token's pixels in [W_D]; [Prompt] draws the result.", None),
         ("check", "Every formula is checked against a Python reference (src/spritesheet/reference_p.py): the sprite "
                   "read back from this sheet matches it pixel for pixel.", None),
     ]
+    rows = [x for x in rows if S or x[0] != "6. Palette"]
     for r, (a, b, c) in enumerate(rows, start=1):
         wb.set(tr, r, 1, Text(a))
         wb.set(tr, r, 2, Text(b))

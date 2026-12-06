@@ -24,24 +24,29 @@ DEFAULT_PATCH = 28
 
 
 def studio_supported(wb: Workbook, cfg) -> bool:
-    return bool(cfg.get("slots")) and "Gum" in wb.blocks and "b0.Z" in wb.blocks
+    return "Gum" in wb.blocks and "b0.Z" in wb.blocks
 
 
 def emit_studio(wb: Workbook, cfg, L: int, T: int, S: int, render: bool, r_top: int, c0: int = 3) -> dict:
     """Emit the Studio helper tab and the Prompt panels starting at row r_top. Returns layout info (also in
     wb.meta["studio"]) for the Sheets formatter."""
     P, St = "Prompt", "Studio"
-    Kp, Ks, layers, H, Pp = cfg["Kp"], cfg["Ks"], cfg["layers"], cfg["H"], cfg["P"]
+    Kp, layers, H, Pp = cfg["Kp"], cfg["layers"], cfg["H"], cfg["P"]
     Gd = int(round((T - S) ** 0.5))
     NP = Gd * Gd                      # number of shape patches (64)
     NPX = Gd * Pp
     N = L + T - 1
     K = cfg["K"]
     MASK = K + 1
-    Sc, Gm, Cd, Pal, Px = (wb.blocks[k] for k in ("Score", "Gum", "Codes", "Pal", "Pixels"))
+    Sc, Gm, Cd, Px = (wb.blocks[k] for k in ("Score", "Gum", "Codes", "Pixels"))
+    Pal = wb.blocks.get("Pal")                 # slot models: shape slot -> colour; tile models draw classes directly
+    scene = cfg.get("family") == "mural"
+    thing, unit = ("scene", "tile") if scene else ("sprite", "patch")
+    shape_w = "tile" if scene else "shape"
+    up = UP if Pp <= 4 else 1
     Db = wb.blocks["W_D"]
     DR = Db.range("W_D", absolute=True)
-    PALR = Pal.range("Out", absolute=True)
+    PALR = Pal.range("Out", absolute=True) if Pal is not None else None
     code = lambda t: Cd.ref(t, 0, "Out", absolute=True)
 
     # ------------------------------------------------------------------ layout (Prompt rows)
@@ -51,7 +56,7 @@ def emit_studio(wb: Workbook, cfg, L: int, T: int, S: int, render: bool, r_top: 
     r_insp = r_cert + 4
     SEL_IN = f"Prompt!$B${r_insp + 1}"
     r_cand = r_insp + 4                       # caption row (title one row above); shapes below
-    r_words = r_cand + Pp * UP + 3
+    r_words = r_cand + Pp * (UP if Pp <= 4 else 1) + 3
     r_heat = r_words + L + 3                   # caption row (title one row above); grids below
 
     # ------------------------------------------------------------------ Studio helper tab
@@ -125,7 +130,8 @@ def emit_studio(wb: Workbook, cfg, L: int, T: int, S: int, render: bool, r_top: 
     def label(r, c, s):
         wb.set(P, r, c, Text(s))
     label(r_top, 2, "How it drew this")
-    label(r_top + 1, 2, f"It writes the sprite patch by patch, left to right, top to bottom: {S} colour picks, then {NP} shapes.")
+    label(r_top + 1, 2, f"It writes the sprite patch by patch, left to right, top to bottom: {S} colour picks, then {NP} shapes."
+          if S else f"It paints the {thing} {unit} by {unit}, left to right, top to bottom: {NP} {unit}s, each picked from {Kp}.")
     film = []
     per = NP // FRAMES
     for f in range(FRAMES):
@@ -133,38 +139,40 @@ def emit_studio(wb: Workbook, cfg, L: int, T: int, S: int, render: bool, r_top: 
         lab = r_film + band * (NPX + 1)
         r0, cc = lab + 1, c0 + col * (NPX + 1)
         upto = (f + 1) * per
-        label(lab, cc, f"after {upto} patches")
+        label(lab, cc, f"after {upto} {unit}es" if unit == "patch" else f"after {upto} {unit}s")
         fb = wb.add_block(f"StudioFilm{f + 1}", P, r0, cc, NPX, NPX)
         if render:
             wb.set(P, r0, cc, Spill(f"=ARRAYFORMULA(IF({QR}<={upto},{PXR},{MASK}))", NPX, NPX))
         film.append({"r0": r0, "c0": cc, "n": NPX, "label_row": lab})
 
-    label(r_cert, 2, "How sure it was at each patch (taller = surer)")
+    label(r_cert, 2, f"How sure it was at each {unit} (taller = surer)")
     cert_cell = (r_cert + 1, 2)
     if render:
         wb.add_block("StudioView.cert", P, r_cert + 1, 2, 1, 1)
         wb.set(P, r_cert + 1, 2, f'=SPARKLINE({CERT.col_range(1, St, absolute=True)},'
                                  '{"charttype","column";"ymin",0;"ymax",1;"color","#3f8f5c"})')
     cs = CERT.col_range(1, St, absolute=True)
-    wb.set(P, r_cert + 2, 2, f'="average "&INT(100*SUM({cs})/{NP}+0.5)&"%; least sure at patch "'
+    wb.set(P, r_cert + 2, 2, f'="average "&INT(100*SUM({cs})/{NP}+0.5)&"%; least sure at {unit} "'
                              f'&MATCH(MIN({cs}),{cs},0)&" ("&INT(100*MIN({cs})+0.5)&"%)"')
 
-    label(r_insp, 2, "Look inside one patch: type a patch number (1 = top-left, 8 = top-right, 64 = bottom-right)")
-    label(r_insp + 1, 1, "patch #")
-    wb.set(P, r_insp + 1, 2, float(DEFAULT_PATCH))
-    wb.set(P, r_insp + 2, 2, f'="It picked shape "&Studio!$F$1&" with "&INT(100*Studio!$G$1+0.5)&"% probability, '
+    label(r_insp, 2, f"Look inside one {unit}: type a {unit} number (1 = top-left, {Gd} = top-right, {NP} = bottom-right)")
+    label(r_insp + 1, 1, f"{unit} #")
+    wb.set(P, r_insp + 1, 2, float(DEFAULT_PATCH if S else (2 * Gd // 3) * Gd + Gd // 3 + 1))
+    wb.set(P, r_insp + 2, 2, f'="It picked {shape_w} "&Studio!$F$1&" with "&INT(100*Studio!$G$1+0.5)&"% probability, '
                              f'its #"&Studio!$H$1&" choice (the seed\'s random noise decides between close options)"')
-    label(r_cand - 1, 2, f"The {CAND} shapes it weighed most, drawn in this sprite's colours")
+    label(r_cand - 1, 2, f"The {CAND} shapes it weighed most, drawn in this sprite's colours" if Pal is not None
+          else f"The {CAND} {unit}s it weighed most")
     cands = []
     for k in range(CAND):
-        cc = c0 + k * (Pp * UP + 3)
+        cc = c0 + k * (Pp * up + 3)
         wb.set(P, r_cand, cc, f'=INT(100*Studio!$C${6 + k}+0.5)&"%"')
-        cb = wb.add_block(f"StudioCand{k + 1}", P, r_cand + 1, cc, Pp * UP, Pp * UP)
+        cb = wb.add_block(f"StudioCand{k + 1}", P, r_cand + 1, cc, Pp * up, Pp * up)
         if render:
-            wb.fill(cb, lambda y, x, k=k: f"=INDEX({PALR},INDEX({DR},Studio!$B${6 + k}+1,"
-                                          f"{(y // UP) * Pp + x // UP + 1})+1,1)")
-        wb.set(P, r_cand + 1 + Pp * UP, cc, f'=IF(Studio!$B${6 + k}=Studio!$F$1,"picked","")')
-        cands.append({"r0": r_cand + 1, "c0": cc, "n": Pp * UP, "label_row": r_cand})
+            px_of = lambda y, x, k=k: f"INDEX({DR},Studio!$B${6 + k}+1,{(y // up) * Pp + x // up + 1})"
+            wb.fill(cb, (lambda y, x, k=k: f"=INDEX({PALR},{px_of(y, x)}+1,1)") if PALR else
+                    (lambda y, x, k=k: f"={px_of(y, x)}"))
+        wb.set(P, r_cand + 1 + Pp * up, cc, f'=IF(Studio!$B${6 + k}=Studio!$F$1,"picked","")')
+        cands.append({"r0": r_cand + 1, "c0": cc, "n": Pp * up, "label_row": r_cand})
 
     label(r_words, 2, "How much it listened to each word (share of attention, average of all layers and heads)")
     for m in range(L):
@@ -177,10 +185,10 @@ def emit_studio(wb: Workbook, cfg, L: int, T: int, S: int, render: bool, r_top: 
                                 for l in range(layers))
         wb.set(P, r, c0, f'=IF({on},{per_l},"")')
 
-    label(r_heat - 1, 2, "Where it looked in the picture so far (darker green = more attention; black = this patch)")
+    label(r_heat - 1, 2, f"Where it looked in the picture so far (darker green = more attention; black = this {unit})")
     rs, cs0, ch0 = r_heat + 1, c0, c0 + NPX + 1
-    label(r_heat, cs0, "the sprite up to this patch")
-    label(r_heat, ch0, "attention to earlier patches")
+    label(r_heat, cs0, f"the {thing} up to this {unit}")
+    label(r_heat, ch0, f"attention to earlier {unit}es" if unit == "patch" else f"attention to earlier {unit}s")
     part = wb.add_block("StudioPartial", P, rs, cs0, NPX, NPX)
     heat = wb.add_block("StudioHeat", P, rs, ch0, NPX, NPX)
     if render:
