@@ -1229,3 +1229,18 @@ The paired difference is +0.009 [−0.005, 0.022]. The 2M student was better on 
 - **Browser timing** (canvas poller, laptop idle, seed 2): first edit after opening 20.6 s; warm edits 8.0, 7.2, 6.6 s. The scene appears in one update. The last scene ("a village in the snow") read back equal to the reference.
 - **Learned:** Mural costs about the same per edit as Mosaic 7 (9–10 s warm) despite a 96×96 display and 144 patches, because the model is smaller (dm 128, 4 layers). The deck's Mural redraw KPI is now 7 s (median warm).
 - **Next:** none needed for MP3; SE 490 ideas (bigger scenes, animation) stay in the deck's "next" slide.
+
+### Bank atlas, raven, Mural 2 gallery review (2026-12-06) [tools/bank-site/components/Atlas.jsx; metrics/bank_added_prompts.json, mural_site_detect.json]
+- **Atlas** (https://spritesheet-bank.vercel.app/atlas): the whole bank on one zoomable, spreadsheet-styled sheet.
+  - Each prompt is a block: 8 seeds across, one row per model, oldest on top. Sections are packed into a roughly 16:9 map of districts.
+  - The sprites stay palette-index matrices: each model's gz becomes one R8UI texture, and a shader looks up colours and box-filters when zoomed out.
+  - All 13 models together is 731,808 sprites. Zooming runs at a median 8.3 ms/frame (p90 8.7) in Chrome on the M4.
+  - A name box searches prompts or cell refs; there are section tabs, a minimap, and an inspector showing the same prompt and seed across models.
+- **Raven:** `scripts/bank_add_prompts.py` adds prompts to every bank model. Each model first regenerates one stored sprite and must match it exactly (13/13 did), then draws the new prompt × 8 seeds, scored on the bank's CLIP scale. By eye, Mosaic 1–3 give blobs, and Mosaic 6–7 give black birds, several on perches.
+- **Mural 2 gallery review:** 199 prompts × 8 seeds × Mural 1/2, in the atlas. Mural 2 is reliable (time, ground, water and subject right, structures intact) but plain:
+  - about 60% of each scene is sky and the horizon never moves;
+  - the subject is one small structure;
+  - counts are ignored ("a busy harbour with many boats" gives one boat);
+  - words outside the generator's vocabulary are dropped ("dragon", "city", "waterfall").
+
+  These are generator limits, which led to D-67.

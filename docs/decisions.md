@@ -201,3 +201,14 @@ Append-only. Format: `D-NN · date · decision · why · alternatives rejected`.
   - *Safety:*
     - Studio and Tour wording adapts to tiles (`family: mural`).
     - Local parity: `scripts/parity_local_p.py`. `tests/test_mural.py` checks the generator and detector.
+- **D-67 · 2026-12-06 · Mural 3: a richer scene generator (hills, counts, two subjects, castle size), same tiles and tokens.**
+  - *What:* `mural/scene.py` adds:
+    - hills: a raised plateau of 1–2 rows that the subject stands on ("on a hill");
+    - counts for houses, boats and tents ("two boats", "three houses", "a few tents");
+    - castle widths of 3–5 tied to size words ("a small castle", "a big castle"; big castles have taller towers);
+    - a second subject joined by "and", "next to" or "beside";
+    - a horizon at rows 7–9 (was 8–9).
+
+    Captions drop whole trailing phrases to stay within 12 words. `detect.attrs_of` reads back counts, castle widths, hills and what stands on them; `adherence` scores count, size, hill and subject2 only when the caption names them. `eval_mural.py` adds 10 fixed probes (PROBE3).
+  - *Why:* a gallery review of Mural 2 found its scenes reliable but plain: about 60% sky, the same horizon, one small subject, and counts and second subjects ignored. Everything here uses the existing 115 tile tokens and vocabulary, so Mural 3 is a fine-tune of Mural 2 and the sheet layout is unchanged.
+  - *Check:* the generator scores 0.9997 adherence (hill 0.99, everything else 1.0) on 3,000 scenes against 0.31 for shuffled captions, with 0 broken structures. The first detector chose the ground level by majority vote and failed when a hill covered half the land (hill 0.62); it now uses the lowest surface.

@@ -29,7 +29,7 @@ def eval_set(n, seed):
 
 def adherence(caps, attrs, grids):
     """Share of NAMED attributes the generated grid shows (time, ground, water, mountains, subject)."""
-    hit = {k: [0, 0] for k in ("time", "ground", "water", "mountains", "subject", "trees")}
+    hit = {k: [0, 0] for k in ("time", "ground", "water", "mountains", "subject", "trees", "count", "size", "hill", "subject2")}
     for c, a, g in zip(caps, attrs, grids):
         d = detect.attrs_of(np.asarray(g).reshape(S.G, S.G))
         w = set(c.split())
@@ -54,6 +54,21 @@ def adherence(caps, attrs, grids):
         if a["subject"] != "none":
             hit["subject"][1] += 1
             hit["subject"][0] += a["subject"] in d["subjects"] or (a["subject"] == "village" and "house" in d["subjects"] and "houses" not in w)
+        # Mural 3 attributes (only scored when the caption names them)
+        if a.get("count_named"):
+            k = {"village": "houses", "boat": "boats", "tent": "tents"}[a["subject"]]
+            hit["count"][1] += 1
+            hit["count"][0] += d[k] >= 3 if a["count_named"] == -3 else d[k] == a["count_named"]
+        if a.get("size_named"):
+            hit["size"][1] += 1
+            hit["size"][0] += any((x == 3) if a["size_named"] == "small" else (x >= 5) for x in d["castle_widths"])
+        if a.get("hill_named") and w & {"hill", "hilltop"}:
+            hit["hill"][1] += 1
+            hit["hill"][0] += ("house" if a["subject"] == "village" else a["subject"]) in d["on_hill"]
+        if a.get("subject2_named"):
+            hit["subject2"][1] += 1
+            hit["subject2"][0] += a["subject2"] in d["subjects"] or (a["subject2"] == "village" and d["houses"] >= 2) \
+                or (a["subject2"] == "house" and d["houses"] >= 1)
     per = {k: round(v[0] / v[1], 4) if v[1] else None for k, v in hit.items()}
     tot = sum(v[0] for v in hit.values()) / max(1, sum(v[1] for v in hit.values()))
     return {"overall": round(tot, 4), **per, "n_named": {k: v[1] for k, v in hit.items()}}

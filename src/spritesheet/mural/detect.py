@@ -42,8 +42,45 @@ def attrs_of(grid):
         subj.add("forest")
     peak = any(at(r, c + 1) in ("mtnR", "mtnPkR") and "mtnM" in (at(r + 1, c), at(r + 1, c + 1))
                for r, c in cells("mtnL") + cells("mtnPkL"))
+    # Mural 3 read-backs: counts, castle widths, hills and what stands on them
+    house_cols = [c for r, c in cells("roofL") if at(r, c + 1) == "roofR" and at(r + 1, c) in ("wallDoor", "wallWin")
+                  and at(r + 1, c + 1) in ("wallDoor", "wallWin")]
+    boats = sum(1 for r, c in cells("boat") if at(r + 1, c) == "water")
+    tent_cols = [c for r, c in cells("tent") if at(r, c + 1) == "fire" and ground_ok(r + 1, c) and ground_ok(r + 1, c + 1)]
+    castles = []                       # widths of intact castles: tower .. battlements over a gate .. tower
+    for r, c in cells("towerTop"):
+        if at(r + 1, c) != "tower":
+            continue
+        rb = r + 1
+        while at(rb, c) == "tower":
+            rb += 1
+        k = c + 1
+        while at(rb - 1, k) in ("stone", "gate"):
+            k += 1
+        if k > c + 1 and at(rb - 1, k) == "tower" and any(at(rb - 1, x) == "gate" for x in range(c + 1, k)):
+            castles.append(k - c + 1)
+    surf = {}
+    for c in range(W):
+        for r in range(H):
+            if n[r][c] in ("grass", "snow", "sand", "water"):
+                surf[c] = r
+                break
+    land_rows = [r for c, r in surf.items() if n[r][c] != "water"]
+    base = max(land_rows) if land_rows else H          # hills only raise the ground, so the lowest surface is the base
+    raised = {c for c, r in surf.items() if r < base and n[r][c] != "water"}
+    on_hill = set()
+    if len(raised) >= 2:
+        if any(c in raised and c + 1 in raised for c in house_cols):
+            on_hill.add("house")
+        if any(c in raised for c in tent_cols):
+            on_hill.add("tent")
+        if any(c in raised for r, c in cells("towerTop")):
+            on_hill.add("castle")
+        if any(c in raised for r, c in cells("lhTop")):
+            on_hill.add("lighthouse")
     return {"time": time, "ground": ground, "water": water, "mountains": peak, "trees": trees,
-            "subjects": subj}
+            "subjects": subj, "houses": houses, "boats": boats, "tents": len(tent_cols), "castle_widths": sorted(castles),
+            "hill": len(raised) >= 2, "on_hill": on_hill}
 
 
 PAIRS = [("roofL", "roofR", 0, 1), ("treeTop", "treeBot", 1, 0), ("pineTop", "pineBot", 1, 0),
