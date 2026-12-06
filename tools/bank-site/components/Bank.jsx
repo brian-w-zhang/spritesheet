@@ -147,7 +147,8 @@ export default function Bank() {
   return (
     <>
       <div className="bar"><span className="ref">Bank!A1</span><span className="fx">fx</span>
-        <span className="f">=GENERATE(prompt, seed)   ← the same sprites the Google Sheets draw, computed headless</span></div>
+        <span className="f">=GENERATE(prompt, seed)   ← the same sprites the Google Sheets draw, computed headless</span>
+        <a className="atlas-link" href="atlas/">Open the atlas: everything on one zoomable sheet →</a></div>
       <section className="intro">
         <div>
           <h1>SpriteSheet generation bank</h1>
