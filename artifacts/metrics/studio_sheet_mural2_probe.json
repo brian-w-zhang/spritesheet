@@ -1,0 +1,46 @@
+{
+ "model": "artifacts/model/mural2",
+ "sheet": "probe",
+ "cases": [
+  {
+   "prompt": "a cabin in the forest",
+   "seed": 1,
+   "patch": 40,
+   "sprite_match": true,
+   "top5_match": true,
+   "max_abs_err": 5.551115123125783e-15,
+   "grids_match": true,
+   "error_cells": 0,
+   "studio_lag_s": 1.5,
+   "sprite_s": 64.9
+  },
+  {
+   "prompt": "a castle by the lake at night",
+   "seed": 1,
+   "patch": 100,
+   "sprite_match": true,
+   "top5_match": true,
+   "max_abs_err": 2.1094237467877974e-15,
+   "grids_match": true,
+   "error_cells": 0,
+   "studio_lag_s": 1.8,
+   "sprite_s": 67.9
+  },
+  {
+   "prompt": "a tent under the stars",
+   "seed": 2,
+   "patch": 75,
+   "sprite_match": true,
+   "top5_match": true,
+   "max_abs_err": 1.9984014443252818e-15,
+   "grids_match": true,
+   "error_cells": 0,
+   "studio_lag_s": 1.6,
+   "sprite_s": 23.9
+  }
+ ],
+ "patch_edit_s": 2.2,
+ "pass": true,
+ "time": "2026-12-06 03:53",
+ "note": "Cases 1-2 from the full run (log artifacts/runs/logs/verify_mural2_studio.txt). In that run the API poll for case 3 timed out after 1800 s; afterwards the sheet held the correct pixels (equal to reference_p), and case 3 was re-run alone (its sprite_s is then not a redraw time). API timings include read latency and are not user-facing redraw times."
+}

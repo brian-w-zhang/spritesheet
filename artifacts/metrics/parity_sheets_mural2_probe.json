@@ -1,0 +1,40 @@
+{
+ "model": "artifacts/model/mural2 (mural2_sheet build)",
+ "sheet": "probe",
+ "guidance": 0.0,
+ "tau": 0.8,
+ "cases": [
+  {
+   "prompt": "a red potion",
+   "seed": 1,
+   "match": true,
+   "first_consistent_s": 71.3,
+   "stable_s": 74.2
+  },
+  {
+   "prompt": "a frog",
+   "seed": 3,
+   "match": true,
+   "first_consistent_s": 66.3,
+   "stable_s": 69.0
+  },
+  {
+   "prompt": "a fox",
+   "seed": 2,
+   "match": true,
+   "first_consistent_s": 62.3,
+   "stable_s": 64.8
+  },
+  {
+   "prompt": "a mushroom",
+   "seed": 1,
+   "match": true,
+   "first_consistent_s": 63.4,
+   "stable_s": 65.9
+  }
+ ],
+ "all_match": true,
+ "n": 4,
+ "time": "2026-12-06 03:13",
+ "note": "Mural 2 on the probe sheet, A4 read-back vs reference_p. The verifier's default prompts are sprite prompts; Mural draws a scene for any caption, so they still test pixel parity. Timings are API polls (include ~15-20 s read latency), not browser redraw times."
+}

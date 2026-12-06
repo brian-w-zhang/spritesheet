@@ -1,0 +1,21 @@
+{
+ "what": "Mural 2 prompt change -> scene redrawn, timed in Chrome with an in-page canvas poller (100 ms) over the scene on the Prompt tab; seed 2 unchanged. 'first change' = first edit after opening the sheet. Same method as latency_browser_v4skd256_mm.json. t0 is marked just before the Enter key is sent, so times may be ~0.3 s high.",
+ "conditions": "2026-12-06 03:56, MacBook M4 16 GB, no training job running; probe sheet",
+ "build": "artifacts/model/mural2_sheet (MMULT, render=True, Studio)",
+ "formulas": 26409,
+ "first_change_s": {
+  "a cabin in the forest": 20.6
+ },
+ "warm_change_s": {
+  "a castle by the lake at night": 8.0,
+  "a lighthouse by the sea at sunset": 7.2,
+  "a village in the snow": 6.6
+ },
+ "scene_updates_at_once": true,
+ "final_scene_matches_reference": {
+  "prompt": "a village in the snow",
+  "seed": 2,
+  "match": true
+ },
+ "a4": "parity_sheets_mural2_probe.json (4/4 pixel-exact); Studio: studio_sheet_mural2_probe.json"
+}

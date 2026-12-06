@@ -86,5 +86,11 @@ if __name__ == "__main__":
                       "broken": e["model_scores"]["broken_per_scene"], "captions": e["n_captions"], "seeds": e["seeds"],
                       "compositions_mural2": e["compositions_subject_and_3plus_trees_8_seeds"],
                       "compositions_mural1": M("mural1_eval_gen2.json")["compositions_subject_and_3plus_trees_8_seeds"]}
+        if os.path.exists(os.path.join(ROOT, "artifacts", "metrics", "latency_browser_mural2.json")):
+            lb = M("latency_browser_mural2.json")
+            d["mural"]["redraw_warm_s"] = sorted(lb["warm_change_s"].values())
+            d["mural"]["redraw_first_s"] = list(lb["first_change_s"].values())[0]
+            d["mural"]["sheets_a4"] = M("parity_sheets_mural2_probe.json")["all_match"]
+            d["mural"]["sheets_studio"] = M("studio_sheet_mural2_probe.json")["pass"]
     json.dump(d, open(os.path.join(OUT, "data.json"), "w"), indent=1)
     print(json.dumps(d, indent=1)[:1500])

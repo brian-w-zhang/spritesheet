@@ -16,6 +16,7 @@ from spritesheet.pixcell import gates as G, sheets  # noqa: E402
 from spritesheet.pixcell.workbook import rng  # noqa: E402
 
 CASES = [("a frog", 1, 28), ("a golden crown", 2, 10), ("a blue potion", 1, 50)]
+CASES_MURAL = [("a cabin in the forest", 1, 40), ("a castle by the lake at night", 1, 100), ("a tent under the stars", 2, 75)]
 
 
 def main():
@@ -30,14 +31,15 @@ def main():
     wb = G.compile_any(w, cfg, vocab, pal, render=True)
     info = wb.meta["studio"]
     cl = sheets.Client(a.sheet)
-    S, Ks, L, Tn, layers = cfg["slots"], cfg["Ks"], cfg["L"], cfg["T"], cfg["layers"]
+    # Mural (D-66) has no slot tokens and samples from all Kp tile tokens
+    S, Ks, L, Tn, layers = cfg.get("slots", 0), cfg.get("Ks", cfg["Kp"]), cfg["L"], cfg["T"], cfg["layers"]
     NP, Gd, P_ = Tn - S, int(round((Tn - S) ** 0.5)), cfg["P"]
     vix = T.index_vocab(vocab)
     sr, sc = info["sel_cell"]
     nr, nc = wb.dims("Studio")
     pr_, pc_ = wb.dims("Prompt")
     res = []
-    for prompt, seed, q in CASES:
+    for prompt, seed, q in (CASES_MURAL if cfg.get("family") == "mural" else CASES):
         cl.values_batch_update([{"range": f"'Prompt'!{rng(sr, sc, sr, sc)}", "values": [[q]]}], "RAW")
         got = sheets.set_prompt_and_read(prompt, seed, cl, wb, timeout=1800)
         t0 = time.time()

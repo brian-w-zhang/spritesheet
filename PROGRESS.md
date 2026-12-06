@@ -131,7 +131,7 @@ Started 2026-11-04 ~00:30 EST (overnight `/goal` run). Updated after every miles
   - **Demo sheet `v3`** (Mosaic 7 + Studio): A4 8/8 pixel-exact (`parity_sheets_demo_mosaic7.json`). Studio panels match to ≤1.1e-14, 0 error cells, patch edit 1.5 s (`studio_sheet_v3.json`). The deck's Studio screenshot comes from this sheet.
   - **Mural 1:** 30k steps; adherence 0.997 vs 0.34 chance, 0 broken. Local parity passes on both engines (`parity_local_mural1_sheet.json`). Pixcell fix: the large display spill now uses `+0` for HyperFormula.
   - **Mural 2:** the generator now names trees beside other subjects; fine-tuned 10k steps. Subject + forest compositions went from 0–12% to 100% (8 seeds × 6 prompts); adherence 0.996. Local parity passes. The deck uses mural2.
-  - **Running:** push mural2 → probe sheet, then A4 (`verify_mural2_probe.txt`, copied to `parity_sheets_mural2_probe.json`) and Studio. The mural1 push was stopped mid-activation in favour of mural2, so the probe sheet's mural1 build was never verified.
+  - **Mural 2 on Google Sheets (probe sheet):** A4 4/4 pixel-exact (`parity_sheets_mural2_probe.json`); Studio 3/3 pass, max err 5.6e-15 (`studio_sheet_mural2_probe.json`); Chrome redraw 6.6–8.0 s warm, 20.6 s first edit (`latency_browser_mural2.json`). Deck Mural KPI filled (7 s). The mural1 sheet build was never verified (push stopped in favour of mural2). The probe sheet now holds mural2, not a sprite model.
   - **Still open for the team:**
     - learner test (`docs/11-learner-test.md`) and the human naming test (5+ viewers);
     - the deck's yellow cells;

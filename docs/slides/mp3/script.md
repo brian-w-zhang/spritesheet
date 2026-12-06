@@ -24,7 +24,7 @@ MP2's demo took over six minutes on its first prompt change. Now the first takes
 The most common critique was that a newcomer needs a path through 84 tabs. Under the sprite there is now a filmstrip of the drawing, how sure the model was at each step, and an inspector: pick any patch to see the shapes it weighed, which words it listened to, and where it looked. It's still pure formulas, and it matches our reference on real Sheets.
 
 **8 · Mural (3:35–4:05)**
-Our sprites are too small to build scenes from, so we made Mural, a second model whose tokens are tiles. We drew the tiles ourselves in code and wrote a generator that makes captioned scenes, so the training data is synthetic and entirely ours. The same compiler puts it in a sheet: type "a castle by the lake at night" and it paints it.
+Our sprites are too small to build scenes from, so we made Mural, a second model whose tokens are tiles. We drew the tiles ourselves in code and wrote a generator that makes captioned scenes, so the training data is synthetic and entirely ours. The same compiler puts it in a sheet: type "a castle by the lake at night" and about seven seconds later it paints it, pixel for pixel what our Python reference draws.
 
 **9 · Critiques (4:05–4:25)**
 We accepted most critiques: all-seed evaluation, profiling before optimising, a guided path, judges beyond CLIP, and a near-duplicate check. We rejected one: speed on other engines doesn't matter, because Google Sheets is the product.

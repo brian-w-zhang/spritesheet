@@ -112,6 +112,14 @@
    "a small house in a pine forest in the snow": 0.0,
    "a village in the forest": 0.0,
    "a cottage in the woods at sunset": 0.125
-  }
+  },
+  "redraw_warm_s": [
+   6.6,
+   7.2,
+   8.0
+  ],
+  "redraw_first_s": 20.6,
+  "sheets_a4": true,
+  "sheets_studio": true
  }
 }

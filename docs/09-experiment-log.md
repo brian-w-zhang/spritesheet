@@ -1221,3 +1221,11 @@ The paired difference is +0.009 [−0.005, 0.022]. The 2M student was better on 
 - **Pixcell:** mural2 local parity: 3 prompts × 2 seeds, 71 blocks, 0 failures on both engines; the only error cell is the Sheets-only SPARKLINE [parity_local_mural2_sheet.json].
 - **Learned:** for Mural the generator is the curriculum. Every gap so far was a caption gap, and a short fine-tune closed it.
 - **Next:** push mural2 to the probe sheet (mural1 is being verified there) and use it for the deck.
+
+### Mural 2 on real Google Sheets (probe sheet) [metrics/parity_sheets_mural2_probe.json, studio_sheet_mural2_probe.json, latency_browser_mural2.json]
+- **Tried:** pushed the mural2 build (26,409 formulas, MMULT, Studio) to the probe sheet (inert push + tab activation, 6,155 s, 367 requests), then ran the A4 read-back, the Studio panel check and a Chrome timing.
+- **A4:** 4/4 prompts pixel-exact against `reference_p`.
+- **Studio:** 3/3 (prompt, seed, patch) cases pass: top-5 match, max abs error 5.6e-15, filmstrip and partial grids exact, 0 error cells; a patch-number edit shows in 2.2 s. `verify_studio_sheet.py` now handles models without palette slots (Mural) and uses scene prompts for them. In the first run the API poll for case 3 timed out after 1,800 s although the sheet later held the right pixels; case 3 was re-run alone and passed. The API stall is not understood (NOT investigated further).
+- **Browser timing** (canvas poller, laptop idle, seed 2): first edit after opening 20.6 s; warm edits 8.0, 7.2, 6.6 s. The scene appears in one update. The last scene ("a village in the snow") read back equal to the reference.
+- **Learned:** Mural costs about the same per edit as Mosaic 7 (9–10 s warm) despite a 96×96 display and 144 patches, because the model is smaller (dm 128, 4 layers). The deck's Mural redraw KPI is now 7 s (median warm).
+- **Next:** none needed for MP3; SE 490 ideas (bigger scenes, animation) stay in the deck's "next" slide.
