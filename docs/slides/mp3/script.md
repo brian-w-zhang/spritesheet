@@ -6,7 +6,7 @@ Timings are a guide. Slide numbers match `index.html`. Every number below appear
 SpriteSheet is a text-to-image model that runs entirely as Google Sheets formulas: no scripts, no add-ons, no API calls. In MP2 it worked, but slowly, and its sprites were often blobs. This term we made it draw better, redraw over ten times faster, explain itself, and paint whole scenes.
 
 **2 · What we promised (0:25–0:55)**
-Our abstract set four tests. Naming and retrieval on held-out prompts: met. Under a minute per prompt: met, at about ten seconds. Pixel-exact parity with our Python reference on every engine: met. A learner can use the guided tab: built, and the learner test is our last step.
+Our abstract set four tests. Naming and retrieval on held-out prompts: much better, but facing direction didn't improve and our judges so far are AI, so we call it partly met. Under a minute per prompt: met, at about ten seconds. Pixel-exact parity with our Python reference on every engine: met. A learner can use the guided tab: built, and the learner test is our last step.
 
 **3 · Better sprites (0:55–1:30)**
 Critics said MP2 showed the best of eight seeds. So here is no picking at all: the first ten prompts in our bank, seed one. The top row is last term's model, the bottom row is this term's. Potion, crown, cat, frog, fox: you can now tell what they are. Underneath are all eight seeds of "red frog" for both models.
