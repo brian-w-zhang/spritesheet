@@ -1198,3 +1198,26 @@ The paired difference is +0.009 [−0.005, 0.022]. The 2M student was better on 
   - push to the probe sheet and verify (A4 + Studio);
   - add house+trees and other cross-subject combinations to the generator, retrain and test them as held-out compositions;
   - animation driven by a frame cell (SE 490).
+
+### Mural 2: naming trees beside other subjects (D-66 follow-up) [artifacts/metrics/mural1_eval_gen2.json, mural2_eval.json]
+- **Problem:** mural1 drew "a cabin in the forest" as a forest with no cabin. The generator drew trees beside houses half the time but never named them, so "forest" only ever meant the forest subject.
+- **Tried:**
+  - The generator now names trees beside any subject: "in the forest", "in the woods" (4–6 trees), "with trees" (1–3), and cactuses in the desert. It rejects scenes whose named trees did not fit.
+  - The scorer checks tree adherence.
+  - The eval adds 6 fixed composition prompts × 8 seeds, which pass when the scene has the subject and 3+ intact trees.
+  - Fine-tuned from mural1 for 10k steps (lr 3e-4, 37 min).
+- **Numbers (new eval set, 500 captions × 4 seeds):**
+
+  | | mural1 | mural2 |
+  |---|---|---|
+  | adherence | 0.976 | **0.996** |
+  | trees, when named | 0.733 | 0.932 |
+  | subject | 0.964 | 0.999 |
+  | chance (shuffled captions) | 0.35 | 0.35 |
+  | compositions | 0 / 0 / 0.875 / 0 / 0 / 0.125 | **1.0 on all 6** |
+  | broken | 0.003 | 0 |
+
+- **Caveat:** after the generator change these compositions are in-distribution, so this shows the model learns whatever the data covers, not that it generalises beyond it.
+- **Pixcell:** mural2 local parity: 3 prompts × 2 seeds, 71 blocks, 0 failures on both engines; the only error cell is the Sheets-only SPARKLINE [parity_local_mural2_sheet.json].
+- **Learned:** for Mural the generator is the curriculum. Every gap so far was a caption gap, and a short fine-tune closed it.
+- **Next:** push mural2 to the probe sheet (mural1 is being verified there) and use it for the deck.

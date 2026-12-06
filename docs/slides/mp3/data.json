@@ -92,10 +92,26 @@
   "pass": true
  },
  "mural": {
-  "adherence": 0.9965,
-  "chance": 0.3396,
+  "adherence": 0.9958,
+  "chance": 0.3517,
   "broken": 0.0,
   "captions": 500,
-  "seeds": 4
+  "seeds": 4,
+  "compositions_mural2": {
+   "a cabin in the forest": 1.0,
+   "a castle in the woods": 1.0,
+   "a tent in the forest at night": 1.0,
+   "a small house in a pine forest in the snow": 1.0,
+   "a village in the forest": 1.0,
+   "a cottage in the woods at sunset": 1.0
+  },
+  "compositions_mural1": {
+   "a cabin in the forest": 0.0,
+   "a castle in the woods": 0.0,
+   "a tent in the forest at night": 0.875,
+   "a small house in a pine forest in the snow": 0.0,
+   "a village in the forest": 0.0,
+   "a cottage in the woods at sunset": 0.125
+  }
  }
 }

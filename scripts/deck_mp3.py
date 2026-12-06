@@ -80,9 +80,11 @@ def numbers():
 if __name__ == "__main__":
     os.makedirs(IMG, exist_ok=True)
     d = {"lineup_prompts": sprites(), "mural_training_steps": mural_training(), **numbers()}
-    if os.path.exists(os.path.join(ROOT, "artifacts", "metrics", "mural1_eval.json")):
-        e = M("mural1_eval.json")
+    if os.path.exists(os.path.join(ROOT, "artifacts", "metrics", "mural2_eval.json")):
+        e = M("mural2_eval.json")
         d["mural"] = {"adherence": e["model_scores"]["overall"], "chance": e["shuffled_captions_seed1"]["overall"],
-                      "broken": e["model_scores"]["broken_per_scene"], "captions": e["n_captions"], "seeds": e["seeds"]}
+                      "broken": e["model_scores"]["broken_per_scene"], "captions": e["n_captions"], "seeds": e["seeds"],
+                      "compositions_mural2": e["compositions_subject_and_3plus_trees_8_seeds"],
+                      "compositions_mural1": M("mural1_eval_gen2.json")["compositions_subject_and_3plus_trees_8_seeds"]}
     json.dump(d, open(os.path.join(OUT, "data.json"), "w"), indent=1)
     print(json.dumps(d, indent=1)[:1500])

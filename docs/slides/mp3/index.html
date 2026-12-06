@@ -207,10 +207,10 @@
     <div class="grid2" style="grid-template-columns:1.3fr 1fr;align-items:start">
       <div style="display:flex;flex-direction:column;gap:14px">
         <img class="pix shot" id="mural-grid" src="img/mural_samples.png" style="width:100%" alt="Mural samples">
-        <p class="small" id="mural-caption">Seed 1, no picking: castle at night · village in the snow · lighthouse by the sea at sunset · tent under the stars · boat on a lake · desert with mountains · <b class="red">cabin in the forest (no cabin: our generator never pairs the two)</b> · houses by the lake at dusk</p>
+        <p class="small" id="mural-caption">Seed 1, no picking: castle at night · village in the snow · lighthouse by the sea at sunset · tent under the stars · boat on a lake · desert with mountains · <b>cabin in the forest</b> · houses by the lake at dusk</p>
         <div style="display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center">
           <img class="pix" src="img/mural_training.png" style="height:110px" alt="training steps">
-          <p class="small">"a castle at night" at training step 1, 5,000 and 30,000 (2.5 h on a MacBook M4).</p>
+          <p class="small">"a castle at night" at training step 1, 5,000 and 30,000 (2.5 h on a MacBook M4).<br><b>Found and fixed:</b> our generator never captioned trees beside a house, so the first model drew "a cabin in the forest" as forest only (0 of 8 seeds). Naming the trees plus a 10k-step fine-tune: 8 of 8, on all 6 such prompts.</p>
         </div>
       </div>
       <div style="display:flex;flex-direction:column;gap:16px">
@@ -221,7 +221,7 @@
           <li><b>Same model and compiler</b>: Pixcell compiles it as is; only the 96×96 display became one array formula.</li>
         </ul>
         <div class="kpis" style="grid-template-columns:1fr 1fr 1fr" id="mural-kpis">
-          <div class="kpi"><div class="v" id="mk1">99.7%</div><div class="l">of named attributes drawn (chance: 34%), 500 held-out captions × 4 seeds</div></div>
+          <div class="kpi"><div class="v" id="mk1">99.6%</div><div class="l">of named attributes drawn (chance: 35%), 500 held-out captions × 4 seeds</div></div>
           <div class="kpi"><div class="v" id="mk2">26,409</div><div class="l">formulas, 0.59M parameters</div></div>
           <div class="kpi"><div class="v" id="mk3">–</div><div class="l">to redraw in Sheets</div></div>
         </div>
