@@ -42,7 +42,7 @@ def attrs_of(grid):
         subj.add("forest")
     peak = any(at(r, c + 1) in ("mtnR", "mtnPkR") and "mtnM" in (at(r + 1, c), at(r + 1, c + 1))
                for r, c in cells("mtnL") + cells("mtnPkL"))
-    return {"time": time, "ground": ground, "water": water, "mountains": peak,
+    return {"time": time, "ground": ground, "water": water, "mountains": peak, "trees": trees,
             "subjects": subj}
 
 

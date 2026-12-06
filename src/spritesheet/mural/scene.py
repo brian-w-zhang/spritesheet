@@ -43,7 +43,8 @@ def sample_attrs(rng):
     mountains = bool(rng.random() < 0.4)
     clouds = time == "day" and rng.random() < 0.7
     return {"time": time, "ground": ground, "subject": subject, "water": water, "mountains": mountains,
-            "clouds": clouds, "trees": bool(rng.random() < 0.5), "fence": bool(rng.random() < 0.25),
+            "clouds": clouds, "trees": bool(rng.random() < 0.5), "many_trees": bool(rng.random() < 0.5),
+            "fence": bool(rng.random() < 0.25),
             "flowers": ground == "grass" and rng.random() < 0.35}
 
 
@@ -65,6 +66,12 @@ def caption(rng, a):
     if a["water"] == "sea" and rng.random() < 0.85:
         parts.append(_pick(rng, ["by the sea", "on the coast", "by the ocean", "on the beach"]) if a["subject"] != "boat"
                      else _pick(rng, ["on the sea", "at sea", "on the ocean"]))
+    if a["trees"] and a["subject"] not in ("forest", "boat") and rng.random() < 0.6:
+        many = a.get("many_trees")
+        parts.append(_pick(rng, ["in the forest", "in the woods", "in a pine forest"] if many else
+                                ["with trees", "among the trees", "with a few trees"]) if a["ground"] != "sand" else
+                     _pick(rng, ["with cactuses", "among the cactuses"]))
+        a["trees_named"] = True
     if a["mountains"] and rng.random() < 0.8:
         parts.append(_pick(rng, ["in the mountains", "with mountains", "near the mountains", "below the mountains"]))
     if ground_w:
@@ -188,7 +195,7 @@ def build_grid(rng, a):
     a["placed"] = (sub == "none" or len(used) > n0 or (sub == "boat" and bool(wcols))) and (sub != "village" or houses >= 2)
     trees = a["trees"] or sub == "forest"
     if trees:
-        n = int(rng.integers(5, 9)) if sub == "forest" else int(rng.integers(1, 4))
+        n = int(rng.integers(5, 9)) if sub == "forest" else int(rng.integers(4, 7)) if a["many_trees"] else int(rng.integers(1, 4))
         for _ in range(n):
             c = spot(1)
             if c is None:
@@ -200,6 +207,7 @@ def build_grid(rng, a):
                 place([(c, ["pineBot", "snowPineTop" if a["ground"] == "snow" else "pineTop"])])
             else:
                 place([(c, ["treeBot", "treeTop"])])
+    a["trees_placed"] = trees_placed
     if sub == "forest":
         a["placed"] = trees_placed >= 3
     extras = []
@@ -224,4 +232,7 @@ def scene(rng):
         a = sample_attrs(rng)
         g = build_grid(rng, a)
         if a["placed"]:
-            return caption(rng, a), a, g
+            c = caption(rng, a)
+            if a.get("trees_named") and a["trees_placed"] < (3 if a["many_trees"] else 1):
+                continue                       # the caption names trees the scene could not fit
+            return c, a, g

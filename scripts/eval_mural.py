@@ -26,6 +26,10 @@ from spritesheet.mural.train_mural import adherence, eval_set, SNAP  # noqa: E40
 FIG = ["a castle at night", "a village in the snow", "a lighthouse by the sea at sunset", "a tent under the stars",
        "a boat on a lake", "a desert with mountains", "a cabin in the forest", "houses by the lake at dusk"]
 HERO = "a castle by the lake at night"
+# subject + forest compositions (the first Mural generator never captioned trees beside another subject)
+COMPOSE = [("a cabin in the forest", "house"), ("a castle in the woods", "castle"), ("a tent in the forest at night", "tent"),
+           ("a small house in a pine forest in the snow", "house"), ("a village in the forest", "village"),
+           ("a cottage in the woods at sunset", "house")]
 
 
 def load(d):
@@ -62,6 +66,7 @@ def main():
     ap.add_argument("--seeds", type=int, default=4)
     ap.add_argument("--tau", type=float, default=None)
     ap.add_argument("--figure", action="store_true")
+    ap.add_argument("--tag", default="", help="suffix for the metrics file name")
     a = ap.parse_args()
     net, cfg, vocab = load(a.model)
     tau = a.tau or cfg.get("tau") or 0.8
@@ -73,12 +78,20 @@ def main():
     model["per_seed_overall"] = [r["overall"] for r in rows]
     shift = caps[1:] + caps[:1]
     shuffled = score(caps, attrs, draw(net, vocab, shift, 1, tau, Tn, Kp))
+    comp = {}
+    for p, subj in COMPOSE:
+        ok = []
+        for sd in range(1, 9):
+            d = detect.attrs_of(draw(net, vocab, [p], sd, tau, Tn, Kp)[0].reshape(S.G, S.G))
+            ok.append(bool((subj in d["subjects"] or (subj == "house" and "village" in d["subjects"])) and d["trees"] >= 3))
+        comp[p] = round(sum(ok) / len(ok), 3)
     name = os.path.basename(a.model.rstrip("/"))
     res = {"model": name, "n_captions": a.n, "seeds": a.seeds, "tau": tau, "eval_seed": 777,
            "model_scores": model, "n_named": rows[0]["n_named"],
            "generator": score(caps, attrs, gen), "shuffled_captions_seed1": shuffled,
+           "compositions_subject_and_3plus_trees_8_seeds": comp,
            "note": "adherence is read back from the tile grid by mural.detect; shuffled = chance level"}
-    out = os.path.join(ROOT, "artifacts", "metrics", f"{name}_eval.json")
+    out = os.path.join(ROOT, "artifacts", "metrics", f"{name}_eval{a.tag}.json")
     json.dump(res, open(out, "w"), indent=1)
     print(json.dumps(res, indent=1))
     if a.figure:

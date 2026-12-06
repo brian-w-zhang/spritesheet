@@ -29,7 +29,7 @@ def eval_set(n, seed):
 
 def adherence(caps, attrs, grids):
     """Share of NAMED attributes the generated grid shows (time, ground, water, mountains, subject)."""
-    hit = {k: [0, 0] for k in ("time", "ground", "water", "mountains", "subject")}
+    hit = {k: [0, 0] for k in ("time", "ground", "water", "mountains", "subject", "trees")}
     for c, a, g in zip(caps, attrs, grids):
         d = detect.attrs_of(np.asarray(g).reshape(S.G, S.G))
         w = set(c.split())
@@ -48,6 +48,9 @@ def adherence(caps, attrs, grids):
         if "mountains" in w:
             hit["mountains"][1] += 1
             hit["mountains"][0] += d["mountains"]
+        if a.get("trees_named") and w & {"forest", "woods", "trees", "cactuses"} and a["subject"] != "forest":
+            hit["trees"][1] += 1
+            hit["trees"][0] += d["trees"] >= (3 if a["many_trees"] else 1)
         if a["subject"] != "none":
             hit["subject"][1] += 1
             hit["subject"][0] += a["subject"] in d["subjects"] or (a["subject"] == "village" and "house" in d["subjects"] and "houses" not in w)
@@ -66,6 +69,7 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--tau", type=float, default=0.8)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--init", default=None, help="model dir to fine-tune from (same cfg)")
     a = ap.parse_args()
     torch.manual_seed(a.seed)
     dev = os.environ.get("SPRITESHEET_DEVICE") or ("mps" if torch.backends.mps.is_available() else "cpu")
@@ -75,6 +79,8 @@ def main():
     cfg = {"model": "v3p", "slots": 0, "N": S.G * TL.P, "L": T.L, "T": Tn, "Kp": Kp, "P": TL.P, "K": len(TL.PALETTE),
            "d": int(wv.shape[1]), "family": "mural", **json.loads(a.cfg)}
     net = (UPatchGPT(cfg) if a.uncond else PatchGPT(cfg, wv)).to(dev)
+    if a.init:
+        net.load_state_dict(torch.load(os.path.join(a.init, "model.pt"), map_location="cpu"))
     net.emb_noise = 0.0 if a.uncond else 0.1
     fwd = (lambda ids, codes: net.logits(codes)) if a.uncond else (lambda ids, codes: net.logits(ids, codes))
     rng = np.random.default_rng(a.seed + 100)
