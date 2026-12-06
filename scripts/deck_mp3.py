@@ -42,6 +42,18 @@ def sprites():
     return [str(prompts[i]) for i in sel]
 
 
+def mural_training(run="mural1", steps=(1, 5000, 30000)):
+    """First snapshot prompt ("a castle at night", fixed noise) at three training steps, from the run's snapshots."""
+    d = os.path.join(ROOT, "artifacts", "runs", run, "snapshots")
+    if not os.path.exists(os.path.join(d, f"step_{steps[-1]:06d}.png")):
+        return None
+    tiles = [np.asarray(Image.open(os.path.join(d, f"step_{s:06d}.png")).convert("RGB"))[:200, :200] for s in steps]
+    gap = np.full((200, 16, 3), 255, np.uint8)
+    img = np.concatenate([x for t in tiles for x in (t, gap)][:-1], 1)
+    Image.fromarray(img).save(os.path.join(IMG, "mural_training.png"))
+    return list(steps)
+
+
 def numbers():
     e3, e7 = M("e1_v3.json"), M("e1_v4skd256mtl_g3.json")
     b = M("bank_blind_base3.json")
@@ -67,6 +79,10 @@ def numbers():
 
 if __name__ == "__main__":
     os.makedirs(IMG, exist_ok=True)
-    d = {"lineup_prompts": sprites(), **numbers()}
+    d = {"lineup_prompts": sprites(), "mural_training_steps": mural_training(), **numbers()}
+    if os.path.exists(os.path.join(ROOT, "artifacts", "metrics", "mural1_eval.json")):
+        e = M("mural1_eval.json")
+        d["mural"] = {"adherence": e["model_scores"]["overall"], "chance": e["shuffled_captions_seed1"]["overall"],
+                      "broken": e["model_scores"]["broken_per_scene"], "captions": e["n_captions"], "seeds": e["seeds"]}
     json.dump(d, open(os.path.join(OUT, "data.json"), "w"), indent=1)
     print(json.dumps(d, indent=1)[:1500])

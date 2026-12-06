@@ -1,0 +1,65 @@
+{
+ "model": "mural1",
+ "n_captions": 500,
+ "seeds": 4,
+ "tau": 0.8,
+ "eval_seed": 777,
+ "model_scores": {
+  "overall": 0.9965,
+  "time": 1.0,
+  "ground": 1.0,
+  "water": 1.0,
+  "mountains": 1.0,
+  "subject": 0.9881,
+  "broken_per_scene": 0.0,
+  "broken_share": 0.0,
+  "per_seed_overall": [
+   0.9964,
+   0.9956,
+   0.9993,
+   0.9949
+  ]
+ },
+ "n_named": {
+  "time": 329,
+  "ground": 284,
+  "water": 256,
+  "mountains": 105,
+  "subject": 401
+ },
+ "generator": {
+  "overall": 1.0,
+  "time": 1.0,
+  "ground": 1.0,
+  "water": 1.0,
+  "mountains": 1.0,
+  "subject": 1.0,
+  "n_named": {
+   "time": 329,
+   "ground": 284,
+   "water": 256,
+   "mountains": 105,
+   "subject": 401
+  },
+  "broken_per_scene": 0.0,
+  "broken_share": 0.0
+ },
+ "shuffled_captions_seed1": {
+  "overall": 0.3396,
+  "time": 0.3617,
+  "ground": 0.3486,
+  "water": 0.6797,
+  "mountains": 0.2381,
+  "subject": 0.1247,
+  "n_named": {
+   "time": 329,
+   "ground": 284,
+   "water": 256,
+   "mountains": 105,
+   "subject": 401
+  },
+  "broken_per_scene": 0.0,
+  "broken_share": 0.0
+ },
+ "note": "adherence is read back from the tile grid by mural.detect; shuffled = chance level"
+}

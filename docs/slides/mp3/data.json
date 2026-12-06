@@ -11,6 +11,11 @@
   "fox",
   "owl"
  ],
+ "mural_training_steps": [
+  1,
+  5000,
+  30000
+ ],
  "naming": {
   "m3": {
    "creatures": 0.5776,
@@ -85,5 +90,12 @@
  "studio": {
   "max_err": 1.0658141036401503e-14,
   "pass": true
+ },
+ "mural": {
+  "adherence": 0.9965,
+  "chance": 0.3396,
+  "broken": 0.0,
+  "captions": 500,
+  "seeds": 4
  }
 }

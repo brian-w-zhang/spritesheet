@@ -188,3 +188,16 @@ Append-only. Format: `D-NN · date · decision · why · alternatives rejected`.
     - `test_studio_panels` checks every panel value against reference_p in HyperFormula (to 1e-9; grids exactly), for render on and off.
     - LibreOffice shows no error cells except the Sheets-only SPARKLINE.
     - The xlsx writer now keeps a spilled formula as an array formula even inside a coloured grid.
+- **D-66 · 2026-12-06 · Mural: a second model family that paints scenes from tiles, on the same model and compiler.**
+  - *What:* `src/spritesheet/mural/`.
+    - **Tiles:** 46 original 8×8 tiles drawn in code (`tiles.py`), each in day, sunset and night palettes where needed, giving 115 tile tokens and 100 colours.
+    - **Data:** a procedural generator (`scene.py`) samples attributes (time, ground, water, mountains, subject, extras), draws a 12×12-tile scene (96×96 px) and writes a matching caption.
+    - **Model:** the same PatchGPT (non-slot path) trained on fresh scenes every batch (`train_mural.py`).
+    - **Sheet:** Pixcell compiles it unchanged, except that builds over 32 px skip the per-pixel Hex tab and spill the display as one array formula; display cells are 6 px (`cfg["pixel"]`).
+  - *Why:* our 24×24 sprites are too small to compose into scenes, and the abstract promised Pixcell compiling a second model family. Drawing the tiles and generating the data ourselves gives a clean chain of title (IP slide) and unlimited captioned data.
+  - *Scoring:* `mural.detect.attrs_of` reads attributes back from the tile grid. Structures count only when intact (roof on walls, tower top on tower, boat on water, mountain peak with body), so random tiles score near chance.
+    - The generator rejects villages under 2 houses and forests under 3 trees, so every caption it writes is drawn.
+    - `scripts/eval_mural.py` reports the generator (upper bound) and the model drawing shuffled captions (chance) beside the model.
+  - *Safety:*
+    - Studio and Tour wording adapts to tiles (`family: mural`).
+    - Local parity: `scripts/parity_local_p.py`. `tests/test_mural.py` checks the generator and detector.

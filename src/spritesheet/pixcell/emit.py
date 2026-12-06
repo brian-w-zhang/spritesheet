@@ -265,7 +265,8 @@ def emit_output(wb: Workbook, px: Block, palette_hex, render: bool, PROMPT: str)
         # Display = class ids; the Sheets writer colours them with one conditional-format rule per class and hides
         # the digits (number format ;;;), so the 32x32 block reads as one seamless image. Portable formulas only.
         if big:
-            wb.set(P, disp.r0, disp.c0, Spill(f"=ARRAYFORMULA({px.range('Pixels')})", N, N))
+            # "+0": HyperFormula spills a computed array but not a bare range reference (Sheets accepts both)
+            wb.set(P, disp.r0, disp.c0, Spill(f"=ARRAYFORMULA({px.range('Pixels')}+0)", N, N))
         else:
             wb.fill(disp, lambda y, x: "=" + px.ref(y, x, "Pixels"))
     wb.meta["palette_hex"] = list(palette_hex)

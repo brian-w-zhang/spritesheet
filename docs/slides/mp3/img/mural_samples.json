@@ -1,0 +1,15 @@
+{
+ "prompts": [
+  "a castle at night",
+  "a village in the snow",
+  "a lighthouse by the sea at sunset",
+  "a tent under the stars",
+  "a boat on a lake",
+  "a desert with mountains",
+  "a cabin in the forest",
+  "houses by the lake at dusk"
+ ],
+ "hero": "a castle by the lake at night",
+ "seed": 1,
+ "tau": 0.8
+}
