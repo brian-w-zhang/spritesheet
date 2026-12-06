@@ -148,7 +148,7 @@ export default function Bank() {
     <>
       <div className="bar"><span className="ref">Bank!A1</span><span className="fx">fx</span>
         <span className="f">=GENERATE(prompt, seed)   ← the same sprites the Google Sheets draw, computed headless</span>
-        <a className="atlas-link" href="atlas/">Open the atlas: everything on one zoomable sheet →</a></div>
+        <a className="atlas-link" href="/atlas">Open the atlas: everything on one zoomable sheet →</a></div>
       <section className="intro">
         <div>
           <h1>SpriteSheet generation bank</h1>
@@ -168,7 +168,7 @@ export default function Bank() {
       </section>
       {models && <section className="gensec">
         <h2>The models</h2>
-        <p>Mosaic is the sprite-model family (a future scene model will be Mural). Each whole number is a new strategy; Mini / Small / Large is width; .1 is the same recipe on more data. Newest first.</p>
+        <p>Mosaic is the sprite-model family; Mural, our scene model, is in <a href="/atlas">the atlas</a>. Each whole number is a new strategy; Mini / Small / Large is width; .1 is the same recipe on more data. Newest first.</p>
         <dl className="gens">{Object.keys(models).map((k) => (
           <div key={k}><dt>{models[k].label}</dt><dd>{models[k].desc}</dd></div>))}</dl>
       </section>}
@@ -225,7 +225,7 @@ export default function Bank() {
         <div ref={sentinel} style={{ height: 1 }} />
       </main>
       <footer>
-        Team Whiplash · SE 390 MP2 · University of Waterloo. Models, compiler and this bank:{" "}
+        Team Whiplash · SE 390 · University of Waterloo. Models, compiler and this bank:{" "}
         <a href="https://github.com/brian-w-zhang/spritesheet">github.com/brian-w-zhang/spritesheet</a>. Training data is
         licensed and is not shown here; every image on this page is our models' output.
       </footer>

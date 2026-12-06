@@ -31,6 +31,18 @@ COMPOSE = [("a cabin in the forest", "house"), ("a castle in the woods", "castle
            ("a small house in a pine forest in the snow", "house"), ("a village in the forest", "village"),
            ("a cottage in the woods at sunset", "house")]
 
+# Mural 3 probes (D-67): (prompt, test on detect.attrs_of output)
+PROBE3 = [("a castle on a hill", lambda d: "castle" in d["on_hill"]),
+          ("a house on a hill at sunset", lambda d: "house" in d["on_hill"]),
+          ("two boats on the lake", lambda d: d["boats"] == 2),
+          ("three houses in the snow", lambda d: d["houses"] == 3),
+          ("two tents under the stars", lambda d: d["tents"] == 2),
+          ("a big castle at night", lambda d: any(w >= 5 for w in d["castle_widths"])),
+          ("a small castle in the desert", lambda d: 3 in d["castle_widths"]),
+          ("a lighthouse and a boat by the sea", lambda d: {"lighthouse", "boat"} <= d["subjects"]),
+          ("a castle and a village", lambda d: "castle" in d["subjects"] and d["houses"] >= 2),
+          ("a cabin next to a tent in the forest", lambda d: d["houses"] >= 1 and d["tents"] >= 1)]
+
 
 def load(d):
     cfg = json.load(open(os.path.join(d, "config.json")))
@@ -85,11 +97,16 @@ def main():
             d = detect.attrs_of(draw(net, vocab, [p], sd, tau, Tn, Kp)[0].reshape(S.G, S.G))
             ok.append(bool((subj in d["subjects"] or (subj == "house" and "village" in d["subjects"])) and d["trees"] >= 3))
         comp[p] = round(sum(ok) / len(ok), 3)
+    probe3 = {}
+    for p, test in PROBE3:
+        ok = [bool(test(detect.attrs_of(draw(net, vocab, [p], sd, tau, Tn, Kp)[0].reshape(S.G, S.G)))) for sd in range(1, 9)]
+        probe3[p] = round(sum(ok) / len(ok), 3)
     name = os.path.basename(a.model.rstrip("/"))
     res = {"model": name, "n_captions": a.n, "seeds": a.seeds, "tau": tau, "eval_seed": 777,
            "model_scores": model, "n_named": rows[0]["n_named"],
            "generator": score(caps, attrs, gen), "shuffled_captions_seed1": shuffled,
            "compositions_subject_and_3plus_trees_8_seeds": comp,
+           "mural3_probes_8_seeds": probe3, "mural3_probes_mean": round(float(np.mean(list(probe3.values()))), 3),
            "note": "adherence is read back from the tile grid by mural.detect; shuffled = chance level"}
     out = os.path.join(ROOT, "artifacts", "metrics", f"{name}_eval{a.tag}.json")
     json.dump(res, open(out, "w"), indent=1)
