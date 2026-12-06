@@ -112,3 +112,18 @@ Started 2026-11-04 ~00:30 EST (overnight `/goal` run). Updated after every miles
     - a 3-person "change red to blue and find where it noticed" test;
     - Mural scene prototype (awaiting owner go-ahead).
   - **Model names:** Mosaic 1–7 (D-64) on the bank site.
+- 2026-12-05 · **MP3 push (deadline Dec 7):**
+  - **Deck draft:** `docs/slides/mp3/` (12 slides, spreadsheet chrome, light theme). `scripts/deck_mp3.py` writes `data.json` from metrics and builds the lineups from the stored bank: the first 10 bank prompts at seed 1, unpicked. Yellow cells mark what the team must fill in (team process, own AI experience, licence decision, learner and human tests). Narration is in `script.md` (~5 min). Built only from new files; the owner's uncommitted `docs/slides/*` edits are untouched.
+  - **Scorecard:**
+    - Criterion 1 is PARTLY met: naming and R@5 are up and size works, but facing did not improve and the judges are AI.
+    - Criteria 2 and 3 are met.
+    - Criterion 4 is PARTLY met: built, but the learner test is NOT RUN. The protocol is in `docs/11-learner-test.md`.
+  - **Human naming pilot:** 1 viewer × 48 sprites (`naming_human.json`), too small for any claim. Needs 5+ viewers.
+  - **Mural:**
+    - `detect.attrs_of` now counts only intact structures; random tiles land at about chance.
+    - The generator rejects villages under 2 houses and forests under 3 trees (0 misses and 0 broken in 600 scenes).
+    - Added `tests/test_mural.py` and `scripts/eval_mural.py`, which reports generator and shuffled-caption baselines.
+    - The `mural1` run (30k steps) is training. Its step-5000 snapshot already shows the named time, ground, water and subjects, but "a cabin in the forest" has no cabin yet.
+  - **Running:**
+    - Mosaic 7 + Studio push to the demo sheet (`v3`), then A4 and Studio verification (logs `verify_demo_*.txt`).
+    - After training: `eval_mural.py --figure`, then export, push to probe, verify and record D-66.
