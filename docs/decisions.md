@@ -190,7 +190,7 @@ Append-only. Format: `D-NN · date · decision · why · alternatives rejected`.
     - The xlsx writer now keeps a spilled formula as an array formula even inside a coloured grid.
 - **D-66 · 2026-12-06 · Mural: a second model family that paints scenes from tiles, on the same model and compiler.**
   - *What:* `src/spritesheet/mural/`.
-    - **Tiles:** 46 original 8×8 tiles drawn in code (`tiles.py`), each in day, sunset and night palettes where needed, giving 115 tile tokens and 100 colours.
+    - **Tiles:** 45 original 8×8 tiles drawn in code (`tiles.py`), each in day, sunset and night palettes where needed, giving 115 tile tokens and 100 colours.
     - **Data:** a procedural generator (`scene.py`) samples attributes (time, ground, water, mountains, subject, extras), draws a 12×12-tile scene (96×96 px) and writes a matching caption.
     - **Model:** the same PatchGPT (non-slot path) trained on fresh scenes every batch (`train_mural.py`).
     - **Sheet:** Pixcell compiles it unchanged, except that builds over 32 px skip the per-pixel Hex tab and spill the display as one array formula; display cells are 6 px (`cfg["pixel"]`).

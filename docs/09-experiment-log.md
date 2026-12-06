@@ -1181,3 +1181,20 @@ The paired difference is +0.009 [−0.005, 0.022]. The 2M student was better on 
 - **Next:**
   - Fixed clipped section titles (titles now on their own rows); re-pushed and re-verified (pass) [figures/studio_probe_filmstrip.jpg, studio_probe_inspector.jpg].
   - Then a browser latency check on prompt changes, and a hallway test: "change red to blue and find where the model noticed".
+
+### Mural: text-to-scene from tile tokens (D-66) [artifacts/metrics/mural1_eval.json, parity_local_mural1_sheet.json]
+- **Tried:** the PatchGPT architecture (dm128, 4 layers, 4 heads, 0.59M parameters) over 12×12 tile tokens (115 = 45 original tiles × theme variants), trained 30k steps × 128 fresh procedurally generated captioned scenes (2.5 h on the M4, `artifacts/runs/mural1/`). Final val NLL 0.143, token accuracy 0.953.
+- **Scorer audit first:** on random weights the first detector gave 62% "adherence", because single stray tiles counted as a castle or mountains. It now requires intact structures, and random tiles score about chance (0 of 2 subjects, ~6% of grids). The generator also failed its own captions 37 times in 400 (villages with one house, forests under 3 trees); it now rejects those (0 misses, 0 broken in 600) [`tests/test_mural.py`].
+- **Numbers (500 held-out captions × 4 seeds, eval seed 777):**
+  - adherence 0.9965 (per seed 0.995–0.999)
+  - time, ground, water and mountains all 1.000; subject 0.988
+  - 0 broken structures
+  - generator upper bound 1.000; the model drawing shuffled captions (chance) 0.340
+- **Caveat:** held-out captions come from the same generator grammar, so this is in-distribution adherence. A combination the grammar never makes fails: "a cabin in the forest" draws a forest with no cabin (the generator's subject is one or the other).
+- **Pixcell:** compiled unchanged; 26,409 formulas, 1.69M cells, 60 tabs. Local parity: 3 prompts × 2 seeds, all 71 blocks match reference_p in HyperFormula and LibreOffice. The only error cell is the Sheets-only SPARKLINE.
+  - A fix was needed: HyperFormula does not spill `=ARRAYFORMULA(Pixels!A1:CR96)` (a bare range), but it does spill `…+0`.
+- **Learned:** with a generator in the loop, the model learns the scene grammar almost perfectly in 30k steps, and the data defines what it can do. Compositional gaps come from the generator, not the model.
+- **Next:**
+  - push to the probe sheet and verify (A4 + Studio);
+  - add house+trees and other cross-subject combinations to the generator, retrain and test them as held-out compositions;
+  - animation driven by a frame cell (SE 490).

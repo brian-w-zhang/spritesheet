@@ -205,20 +205,24 @@
   <div class="body">
     <h2>Mural: whole scenes from text, <span>in the same compiler, in one sheet.</span></h2>
     <div class="grid2" style="grid-template-columns:1.3fr 1fr;align-items:start">
-      <div>
+      <div style="display:flex;flex-direction:column;gap:14px">
         <img class="pix shot" id="mural-grid" src="img/mural_samples.png" style="width:100%" alt="Mural samples">
-        <p class="small" id="mural-caption" style="margin-top:8px">Mural's output at seed 1 for 8 fixed prompts.</p>
+        <p class="small" id="mural-caption">Seed 1, no picking: castle at night · village in the snow · lighthouse by the sea at sunset · tent under the stars · boat on a lake · desert with mountains · <b class="red">cabin in the forest (no cabin: our generator never pairs the two)</b> · houses by the lake at dusk</p>
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center">
+          <img class="pix" src="img/mural_training.png" style="height:110px" alt="training steps">
+          <p class="small">"a castle at night" at training step 1, 5,000 and 30,000 (2.5 h on a MacBook M4).</p>
+        </div>
       </div>
       <div style="display:flex;flex-direction:column;gap:16px">
         <p>Our sprites are too small to compose into scenes, so we made a model whose tokens are <b>tiles</b>: a 12×12 grid of 8×8 pixel-art tiles, 96×96 pixels in all.</p>
         <ul class="plain">
-          <li><b>Our own art</b>: 46 tiles drawn in code, each in day, sunset and night palettes (115 tokens).</li>
+          <li><b>Our own art</b>: 45 tiles drawn in code, recoloured for day, sunset and night where needed (115 tokens).</li>
           <li><b>Synthetic data</b>: a scene generator writes a picture and a caption together, millions of times.</li>
           <li><b>Same model and compiler</b>: Pixcell compiles it with no changes.</li>
         </ul>
         <div class="kpis" style="grid-template-columns:1fr 1fr 1fr" id="mural-kpis">
-          <div class="kpi"><div class="v" id="mk1">–</div><div class="l">of named attributes appear in the scene</div></div>
-          <div class="kpi"><div class="v" id="mk2">–</div><div class="l">formulas</div></div>
+          <div class="kpi"><div class="v" id="mk1">99.7%</div><div class="l">of named attributes drawn (chance: 34%), 500 held-out captions × 4 seeds</div></div>
+          <div class="kpi"><div class="v" id="mk2">26,409</div><div class="l">formulas, 0.59M parameters</div></div>
           <div class="kpi"><div class="v" id="mk3">–</div><div class="l">to redraw in Sheets</div></div>
         </div>
       </div>
