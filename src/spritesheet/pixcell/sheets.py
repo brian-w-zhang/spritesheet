@@ -380,6 +380,13 @@ def format_prompt(cl: Client, wb: Workbook, gid: int, pixel=PIXEL) -> dict:
         for r in st["title_rows"]:
             reqs.append({"repeatCell": {"range": grid(r, 2, 1, 1), "cell": {"userEnteredFormat": {
                 "textFormat": {"bold": True}}}, "fields": "userEnteredFormat.textFormat.bold"}})
+        if "word_rows" in st:   # attention bars in the "computed" green
+            w0, nw = st["word_rows"]
+            reqs.append({"repeatCell": {"range": grid(w0, 2, nw, 1), "cell": {"userEnteredFormat": {
+                "textFormat": {"foregroundColor": rgb("#2e7d4f")}}}, "fields": "userEnteredFormat.textFormat.foregroundColor"}})
+            reqs.append({"repeatCell": {"range": grid(w0, 1, nw, 1), "cell": {"userEnteredFormat": {
+                "horizontalAlignment": "RIGHT", "textFormat": {"bold": True}}},
+                "fields": "userEnteredFormat(horizontalAlignment,textFormat.bold)"}})
         sr, scol = st["sel_cell"]
         reqs.append({"repeatCell": {"range": grid(sr, scol, 1, 1), "cell": {"userEnteredFormat": {
             "backgroundColor": rgb("#fff6d6"), "horizontalAlignment": "LEFT"}},
