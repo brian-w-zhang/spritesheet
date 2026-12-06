@@ -181,10 +181,10 @@
 <section class="slide" data-tab="Studio" data-cell="Studio!B20" data-f="=1/SUMPRODUCT(EXP(Score!A13:AOG13-Score!A82:AOG82-A20))">
   <div class="body">
     <h2>Under the sprite, the sheet now explains itself. <span>It's still all formulas.</span></h2>
-    <div class="grid2" style="grid-template-columns:1.35fr 1fr;align-items:start">
-      <div style="display:grid;gap:14px">
-        <img class="shot" src="img/studio_film.jpg" style="width:100%;height:300px;object-fit:cover;object-position:top" alt="Studio filmstrip">
-        <img class="shot" src="img/studio_inspector.jpg" style="width:100%;height:330px;object-fit:cover;object-position:0 38%" alt="Studio inspector">
+    <div class="grid2" style="grid-template-columns:1.75fr 1fr;align-items:start;gap:36px">
+      <div style="display:grid;gap:10px">
+        <img class="shot" src="img/studio_film.jpg" style="width:100%;height:165px;object-fit:cover;object-position:top" alt="Studio filmstrip">
+        <img class="shot" src="img/studio_inspector.jpg" style="width:100%;height:455px;object-fit:contain;object-position:left top;background:#fff" alt="Studio inspector">
       </div>
       <div style="display:flex;flex-direction:column;gap:16px">
         <ul class="plain">
@@ -218,7 +218,7 @@
         <ul class="plain">
           <li><b>Our own art</b>: 45 tiles drawn in code, recoloured for day, sunset and night where needed (115 tokens).</li>
           <li><b>Synthetic data</b>: a scene generator writes a picture and a caption together, millions of times.</li>
-          <li><b>Same model and compiler</b>: Pixcell compiles it with no changes.</li>
+          <li><b>Same model and compiler</b>: Pixcell compiles it as is; only the 96×96 display became one array formula.</li>
         </ul>
         <div class="kpis" style="grid-template-columns:1fr 1fr 1fr" id="mural-kpis">
           <div class="kpi"><div class="v" id="mk1">99.7%</div><div class="l">of named attributes drawn (chance: 34%), 500 held-out captions × 4 seeds</div></div>
