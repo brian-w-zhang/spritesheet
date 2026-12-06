@@ -435,13 +435,9 @@ export default function Atlas() {
     const S = st.current, t = (text || "").trim().toLowerCase(); if (!t) return false;
     const ref = parseRef(t);
     if (ref) { view(ref[0] - 10, ref[1] - 6, 20, 12); S.pick = { cx: ref[0], cy: ref[1], size: 1 }; return true; }
-    for (const s of S.L.secs) {
-      const names = s.idx.map((i) => (s.kind === "mural" ? mural.prompts[i] : meta.prompts[i].prompt).toLowerCase());
-      let k = names.indexOf(t); if (k < 0) k = names.findIndex((n) => n.startsWith(t)); if (k < 0) continue;
-      goBlock(s, k); return true;
-    }
-    for (const s of S.L.secs) { const k = s.idx.findIndex((i) => (s.kind === "mural" ? mural.prompts[i] : meta.prompts[i].prompt).toLowerCase().includes(t));
-      if (k >= 0) { goBlock(s, k); return true; } }
+    const nameOf = (s, i) => (s.kind === "mural" ? mural.prompts[i] : meta.prompts[i].prompt).toLowerCase();
+    for (const test of [(n) => n === t, (n) => n.startsWith(t + " ") || n.startsWith(t), (n) => n.includes(t)])
+      for (const s of S.L.secs) { const k = s.idx.findIndex((i) => test(nameOf(s, i))); if (k >= 0) { goBlock(s, k); return true; } }
     const s = S.L.secs.find((s) => s.title.toLowerCase().includes(t));
     if (s) { view(s.x0, s.y0, s.x1 - s.x0, s.y1 - s.y0); return true; }
     return false;
@@ -451,9 +447,10 @@ export default function Atlas() {
     if (q == null || !meta) return [];
     const t = q.trim().toLowerCase(); if (t.length < 2) return [];
     const out = [];
-    if (mural) for (const p of mural.prompts) if (p.includes(t) && out.length < 4) out.push({ text: p, kind: "Mural scene" });
-    for (const p of meta.prompts) { if (out.length >= 10) break; if (p.prompt.includes(t)) out.push({ text: p.prompt, kind: catTitle(p.category) }); }
-    return out;
+    if (mural) for (const p of mural.prompts) if (p.includes(t)) out.push({ text: p, kind: "Mural scene" });
+    for (const p of meta.prompts) if (p.prompt.includes(t)) out.push({ text: p.prompt, kind: catTitle(p.category) });
+    const rank = (x) => (x.text === t ? 0 : x.text.startsWith(t) ? 1 : 2) * 1000 + x.text.length;
+    return out.sort((a, b) => rank(a) - rank(b)).slice(0, 10);
   })();
 
   // ---- input: scroll pans, pinch / ctrl / cmd + scroll zooms, drag pans
