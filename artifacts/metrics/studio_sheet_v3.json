@@ -1,0 +1,46 @@
+{
+ "model": "trained",
+ "sheet": "v3",
+ "cases": [
+  {
+   "prompt": "a frog",
+   "seed": 1,
+   "patch": 28,
+   "sprite_match": true,
+   "top5_match": true,
+   "max_abs_err": 1.0658141036401503e-14,
+   "grids_match": true,
+   "error_cells": 0,
+   "studio_lag_s": 1.4,
+   "sprite_s": 91.7
+  },
+  {
+   "prompt": "a golden crown",
+   "seed": 2,
+   "patch": 10,
+   "sprite_match": true,
+   "top5_match": true,
+   "max_abs_err": 6.772360450213455e-15,
+   "grids_match": true,
+   "error_cells": 0,
+   "studio_lag_s": 1.4,
+   "sprite_s": 88.5
+  },
+  {
+   "prompt": "a blue potion",
+   "seed": 1,
+   "patch": 50,
+   "sprite_match": true,
+   "top5_match": true,
+   "max_abs_err": 7.327471962526033e-15,
+   "grids_match": true,
+   "error_cells": 0,
+   "studio_lag_s": 1.7,
+   "sprite_s": 89.9
+  }
+ ],
+ "patch_edit_s": 1.5,
+ "pass": true,
+ "time": "2026-12-05 22:40",
+ "note": "API timings include read latency; error_cells excludes nothing (SPARKLINE works in Sheets)"
+}
