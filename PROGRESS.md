@@ -127,3 +127,12 @@ Started 2026-11-04 ~00:30 EST (overnight `/goal` run). Updated after every miles
   - **Running:**
     - Mosaic 7 + Studio push to the demo sheet (`v3`), then A4 and Studio verification (logs `verify_demo_*.txt`).
     - After training: `eval_mural.py --figure`, then export, push to probe, verify and record D-66.
+- 2026-12-06 · **Demo sheet verified; Mural trained and fixed:**
+  - **Demo sheet `v3`** (Mosaic 7 + Studio): A4 8/8 pixel-exact (`parity_sheets_demo_mosaic7.json`). Studio panels match to ≤1.1e-14, 0 error cells, patch edit 1.5 s (`studio_sheet_v3.json`). The deck's Studio screenshot comes from this sheet.
+  - **Mural 1:** 30k steps; adherence 0.997 vs 0.34 chance, 0 broken. Local parity passes on both engines (`parity_local_mural1_sheet.json`). Pixcell fix: the large display spill now uses `+0` for HyperFormula.
+  - **Mural 2:** the generator now names trees beside other subjects; fine-tuned 10k steps. Subject + forest compositions went from 0–12% to 100% (8 seeds × 6 prompts); adherence 0.996. Local parity passes. The deck uses mural2.
+  - **Running:** push mural2 → probe sheet, then A4 (`verify_mural2_probe.txt`, copied to `parity_sheets_mural2_probe.json`) and Studio. The mural1 push was stopped mid-activation in favour of mural2, so the probe sheet's mural1 build was never verified.
+  - **Still open for the team:**
+    - learner test (`docs/11-learner-test.md`) and the human naming test (5+ viewers);
+    - the deck's yellow cells;
+    - recording the video.

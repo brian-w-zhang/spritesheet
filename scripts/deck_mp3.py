@@ -59,7 +59,7 @@ def numbers():
     b = M("bank_blind_base3.json")
     lat = M("latency_browser_v4skd256_mm.json")["v4skd256mtl_mmult_onehot"]
     lat3 = M("latency_browser_v4mm_vs_v3.json")["v3_demo_sheet"]
-    st = M("studio_sheet_probe.json")
+    st = M("studio_sheet_v3.json")
     return {
         "naming": {"m3": e3["vlm"]["naming_acc"], "m7": e7["vlm"]["naming_acc"]},
         "clear": [e3["vlm"]["clear_share"], e7["vlm"]["clear_share"]],
