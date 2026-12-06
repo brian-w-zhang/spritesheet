@@ -1184,7 +1184,7 @@ The paired difference is +0.009 [−0.005, 0.022]. The 2M student was better on 
 
 ### Mural: text-to-scene from tile tokens (D-66) [artifacts/metrics/mural1_eval.json, parity_local_mural1_sheet.json]
 - **Tried:** the PatchGPT architecture (dm128, 4 layers, 4 heads, 0.59M parameters) over 12×12 tile tokens (115 = 45 original tiles × theme variants), trained 30k steps × 128 fresh procedurally generated captioned scenes (2.5 h on the M4, `artifacts/runs/mural1/`). Final val NLL 0.143, token accuracy 0.953.
-- **Scorer audit first:** on random weights the first detector gave 62% "adherence", because single stray tiles counted as a castle or mountains. It now requires intact structures, and random tiles score about chance (0 of 2 subjects, ~6% of grids). The generator also failed its own captions 37 times in 400 (villages with one house, forests under 3 trees); it now rejects those (0 misses, 0 broken in 600) [`tests/test_mural.py`].
+- **Scorer audit first:** on random weights the first detector gave 62% "adherence", because single stray tiles counted as a castle or mountains. It now requires intact structures, and about 6% of random tile grids show any intact structure. The generator also failed its own captions 37 times in 400 (villages with one house, forests under 3 trees); it now rejects those (0 misses, 0 broken in 600) [`tests/test_mural.py`].
 - **Numbers (500 held-out captions × 4 seeds, eval seed 777):**
   - adherence 0.9965 (per seed 0.995–0.999)
   - time, ground, water and mountains all 1.000; subject 0.988
