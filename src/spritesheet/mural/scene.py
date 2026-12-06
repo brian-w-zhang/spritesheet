@@ -154,11 +154,13 @@ def build_grid(rng, a):
 
     sub = a["subject"]
     n0 = len(used)
+    houses = trees_placed = 0
     if sub in ("house", "village"):
         for _ in range(1 if sub == "house" else int(rng.integers(2, 4))):
             c = spot(2)
             if c is None:
                 break
+            houses += 1
             place([(c, ["wallDoor" if rng.random() < 0.5 else "wallWin", "roofL"]),
                    (c + 1, ["wallWin", "roofR"])])
     elif sub == "castle":
@@ -183,7 +185,7 @@ def build_grid(rng, a):
         ok = [c for c in sorted(wcols) if g[hor - 1, c] in sky_ids]
         c = _pick(rng, ok or sorted(wcols))
         g[hor - 1, c] = tid("boat", t)
-    a["placed"] = sub == "none" or len(used) > n0 or (sub == "boat" and bool(wcols))
+    a["placed"] = (sub == "none" or len(used) > n0 or (sub == "boat" and bool(wcols))) and (sub != "village" or houses >= 2)
     trees = a["trees"] or sub == "forest"
     if trees:
         n = int(rng.integers(5, 9)) if sub == "forest" else int(rng.integers(1, 4))
@@ -191,12 +193,15 @@ def build_grid(rng, a):
             c = spot(1)
             if c is None:
                 break
+            trees_placed += 1
             if a["ground"] == "sand":
                 place([(c, ["cactusBot", "cactusTop"])])
             elif a["ground"] == "snow" or sub == "forest" and rng.random() < 0.5:
                 place([(c, ["pineBot", "snowPineTop" if a["ground"] == "snow" else "pineTop"])])
             else:
                 place([(c, ["treeBot", "treeTop"])])
+    if sub == "forest":
+        a["placed"] = trees_placed >= 3
     extras = []
     if a["fence"] and a["ground"] != "sand":
         extras += ["fence"] * int(rng.integers(1, 3))
@@ -214,9 +219,9 @@ def build_grid(rng, a):
 
 
 def scene(rng):
-    """Rejection-samples until the named subject fits (a forest needs at least 3 trees)."""
+    """Rejection-samples until the named subject is drawn (a village needs 2+ houses, a forest 3+ trees)."""
     while True:
         a = sample_attrs(rng)
         g = build_grid(rng, a)
-        if a["placed"] or a["subject"] == "forest":
+        if a["placed"]:
             return caption(rng, a), a, g

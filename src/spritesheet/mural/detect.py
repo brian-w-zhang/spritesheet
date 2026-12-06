@@ -8,28 +8,41 @@ THEME = [n.split("@")[1] for n in NAMES]
 
 
 def attrs_of(grid):
+    """Attributes the drawing really shows. Structures count only when intact (a roof on its walls, a tower top on
+    its tower, a boat on water ...), so random tiles don't score: a stray tile is not a castle."""
     g = np.asarray(grid)
-    names = [[BASE[x] for x in row] for row in g]
-    flat = [n for row in names for n in row]
+    H, W = g.shape
+    n = [[BASE[x] for x in row] for row in g]
+    flat = [x for row in n for x in row]
+    at = lambda r, c: n[r][c] if 0 <= r < H and 0 <= c < W else None
+    cells = lambda name: [(r, c) for r in range(H) for c in range(W) if n[r][c] == name]
     themes = [THEME[x] for x in g[:2].ravel()]
-    time = "night" if "night" in themes else ("sunset" if themes.count("sunset") > themes.count("day") else "day")
-    bottom = names[-1]
-    ground = max(("grass", "snow", "sand"), key=lambda k: sum(1 for n in bottom if n == ("dirt" if k == "grass" else k)))
-    water = "waterD" in bottom
+    time = max(("day", "sunset", "night"), key=themes.count)
+    bottom = n[-1]
+    ground = max(("grass", "snow", "sand"), key=lambda k: sum(1 for x in bottom if x == ("dirt" if k == "grass" else k)))
+    water = bottom.count("waterD") >= 3 and "water" in flat
     subj = set()
-    if "roofL" in flat or "wallWin" in flat:
-        subj.add("village" if flat.count("roofL") >= 2 else "house")
-    if "towerTop" in flat or "gate" in flat:
+    houses = sum(1 for r, c in cells("roofL") if at(r, c + 1) == "roofR" and at(r + 1, c) in ("wallDoor", "wallWin")
+                 and at(r + 1, c + 1) in ("wallDoor", "wallWin"))
+    if houses:
+        subj.add("village" if houses >= 2 else "house")
+    towers = sum(1 for r, c in cells("towerTop") if at(r + 1, c) == "tower")
+    if towers >= 1 and any(at(r - 1, c) == "battle" for r, c in cells("gate")):
         subj.add("castle")
-    if "tent" in flat:
+    ground_ok = lambda r, c: at(r, c) in ("grass", "snow", "sand")
+    if any(at(r, c + 1) == "fire" and ground_ok(r + 1, c) and ground_ok(r + 1, c + 1) for r, c in cells("tent")):
         subj.add("tent")
-    if "lhTop" in flat or "lhBot" in flat:
+    if any(at(r + 1, c) == "lhBot" and ground_ok(r + 2, c) for r, c in cells("lhTop")):
         subj.add("lighthouse")
-    if "boat" in flat:
+    if any(at(r + 1, c) == "water" for r, c in cells("boat")):
         subj.add("boat")
-    if sum(flat.count(k) for k in ("treeTop", "pineTop", "snowPineTop", "cactusTop")) >= 3:
+    trees = sum(1 for top, bot in (("treeTop", "treeBot"), ("pineTop", "pineBot"), ("snowPineTop", "pineBot"),
+                                   ("cactusTop", "cactusBot")) for r, c in cells(top) if at(r + 1, c) == bot)
+    if trees >= 3:
         subj.add("forest")
-    return {"time": time, "ground": ground, "water": water, "mountains": any(n.startswith("mtn") for n in flat),
+    peak = any(at(r, c + 1) in ("mtnR", "mtnPkR") and "mtnM" in (at(r + 1, c), at(r + 1, c + 1))
+               for r, c in cells("mtnL") + cells("mtnPkL"))
+    return {"time": time, "ground": ground, "water": water, "mountains": peak,
             "subjects": subj}
 
 
