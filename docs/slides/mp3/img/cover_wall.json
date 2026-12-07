@@ -1,0 +1,966 @@
+{
+ "model": "v4skd256mtl",
+ "layout": "20 cols x 8 rows, row-major",
+ "cells": [
+  {
+   "prompt": "red apple",
+   "seed": 4,
+   "seed_index": 3,
+   "category": "00_demo"
+  },
+  {
+   "prompt": "seagrass bed",
+   "seed": 4,
+   "seed_index": 3,
+   "category": "v_object"
+  },
+  {
+   "prompt": "oak tree",
+   "seed": 1,
+   "seed_index": 0,
+   "category": "v_plant"
+  },
+  {
+   "prompt": "armored jellyfish",
+   "seed": 8,
+   "seed_index": 7,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "brown bear",
+   "seed": 5,
+   "seed_index": 4,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "wooden shield",
+   "seed": 6,
+   "seed_index": 5,
+   "category": "v_object"
+  },
+  {
+   "prompt": "bronze coin",
+   "seed": 6,
+   "seed_index": 5,
+   "category": "v_object"
+  },
+  {
+   "prompt": "flowering tulip",
+   "seed": 1,
+   "seed_index": 0,
+   "category": "v_plant"
+  },
+  {
+   "prompt": "slime",
+   "seed": 2,
+   "seed_index": 1,
+   "category": "00_demo"
+  },
+  {
+   "prompt": "red potion",
+   "seed": 5,
+   "seed_index": 4,
+   "category": "00_demo"
+  },
+  {
+   "prompt": "stone golem",
+   "seed": 8,
+   "seed_index": 7,
+   "category": "02_fantasy_creatures"
+  },
+  {
+   "prompt": "brass elephant",
+   "seed": 6,
+   "seed_index": 5,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "jellyfish umbrella",
+   "seed": 4,
+   "seed_index": 3,
+   "category": "v_object"
+  },
+  {
+   "prompt": "saguaro cactus",
+   "seed": 7,
+   "seed_index": 6,
+   "category": "v_plant"
+  },
+  {
+   "prompt": "floating duck",
+   "seed": 2,
+   "seed_index": 1,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "wash bottle",
+   "seed": 3,
+   "seed_index": 2,
+   "category": "v_object"
+  },
+  {
+   "prompt": "purple potion",
+   "seed": 3,
+   "seed_index": 2,
+   "category": "v_object"
+  },
+  {
+   "prompt": "gold spider",
+   "seed": 1,
+   "seed_index": 0,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "wooden sword",
+   "seed": 5,
+   "seed_index": 4,
+   "category": "v_object"
+  },
+  {
+   "prompt": "red octopus",
+   "seed": 7,
+   "seed_index": 6,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "candle ghost",
+   "seed": 1,
+   "seed_index": 0,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "giant pear",
+   "seed": 6,
+   "seed_index": 5,
+   "category": "v_food"
+  },
+  {
+   "prompt": "happy goose",
+   "seed": 5,
+   "seed_index": 4,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "dried pear",
+   "seed": 5,
+   "seed_index": 4,
+   "category": "v_food"
+  },
+  {
+   "prompt": "leafy vine",
+   "seed": 2,
+   "seed_index": 1,
+   "category": "v_plant"
+  },
+  {
+   "prompt": "leaning sunflower",
+   "seed": 3,
+   "seed_index": 2,
+   "category": "v_plant"
+  },
+  {
+   "prompt": "soft penguin",
+   "seed": 1,
+   "seed_index": 0,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "slime king",
+   "seed": 2,
+   "seed_index": 1,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "red cat",
+   "seed": 5,
+   "seed_index": 4,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "bread loaf",
+   "seed": 6,
+   "seed_index": 5,
+   "category": "05_food_and_drink"
+  },
+  {
+   "prompt": "crystal ball",
+   "seed": 7,
+   "seed_index": 6,
+   "category": "08_treasure_magic_and_relics"
+  },
+  {
+   "prompt": "wagon wheel",
+   "seed": 4,
+   "seed_index": 3,
+   "category": "13_vehicles_and_transport"
+  },
+  {
+   "prompt": "giant donut",
+   "seed": 3,
+   "seed_index": 2,
+   "category": "v_food"
+  },
+  {
+   "prompt": "giant sunflower",
+   "seed": 6,
+   "seed_index": 5,
+   "category": "v_plant"
+  },
+  {
+   "prompt": "guild frog",
+   "seed": 7,
+   "seed_index": 6,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "grape vine",
+   "seed": 2,
+   "seed_index": 1,
+   "category": "v_plant"
+  },
+  {
+   "prompt": "blue crab",
+   "seed": 6,
+   "seed_index": 5,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "grain basket",
+   "seed": 4,
+   "seed_index": 3,
+   "category": "v_object"
+  },
+  {
+   "prompt": "can lantern",
+   "seed": 4,
+   "seed_index": 3,
+   "category": "v_object"
+  },
+  {
+   "prompt": "clay bowl",
+   "seed": 7,
+   "seed_index": 6,
+   "category": "v_object"
+  },
+  {
+   "prompt": "crystal snowflake",
+   "seed": 3,
+   "seed_index": 2,
+   "category": "v_nature"
+  },
+  {
+   "prompt": "purple fish",
+   "seed": 6,
+   "seed_index": 5,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "standing bear",
+   "seed": 8,
+   "seed_index": 7,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "broken heart",
+   "seed": 5,
+   "seed_index": 4,
+   "category": "v_object"
+  },
+  {
+   "prompt": "green apple",
+   "seed": 4,
+   "seed_index": 3,
+   "category": "v_food"
+  },
+  {
+   "prompt": "golden crown",
+   "seed": 1,
+   "seed_index": 0,
+   "category": "00_demo"
+  },
+  {
+   "prompt": "blue cat",
+   "seed": 4,
+   "seed_index": 3,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "flower tulip",
+   "seed": 8,
+   "seed_index": 7,
+   "category": "v_plant"
+  },
+  {
+   "prompt": "chocolate coin",
+   "seed": 8,
+   "seed_index": 7,
+   "category": "v_object"
+  },
+  {
+   "prompt": "tin teapot",
+   "seed": 4,
+   "seed_index": 3,
+   "category": "v_object"
+  },
+  {
+   "prompt": "wooden axe",
+   "seed": 3,
+   "seed_index": 2,
+   "category": "v_object"
+  },
+  {
+   "prompt": "blue teapot",
+   "seed": 2,
+   "seed_index": 1,
+   "category": "v_object"
+  },
+  {
+   "prompt": "green cactus",
+   "seed": 4,
+   "seed_index": 3,
+   "category": "v_plant"
+  },
+  {
+   "prompt": "wax mushroom",
+   "seed": 6,
+   "seed_index": 5,
+   "category": "v_plant"
+  },
+  {
+   "prompt": "mushroom cap",
+   "seed": 8,
+   "seed_index": 7,
+   "category": "04_plants_and_fungi"
+  },
+  {
+   "prompt": "mossy rock",
+   "seed": 5,
+   "seed_index": 4,
+   "category": "v_nature"
+  },
+  {
+   "prompt": "cotton wizard",
+   "seed": 7,
+   "seed_index": 6,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "tied grape",
+   "seed": 4,
+   "seed_index": 3,
+   "category": "v_food"
+  },
+  {
+   "prompt": "wizard hat",
+   "seed": 4,
+   "seed_index": 3,
+   "category": "v_object"
+  },
+  {
+   "prompt": "golden key",
+   "seed": 1,
+   "seed_index": 0,
+   "category": "v_object"
+  },
+  {
+   "prompt": "frost flower",
+   "seed": 1,
+   "seed_index": 0,
+   "category": "v_plant"
+  },
+  {
+   "prompt": "lava volcano",
+   "seed": 6,
+   "seed_index": 5,
+   "category": "v_nature"
+  },
+  {
+   "prompt": "bronze bell",
+   "seed": 4,
+   "seed_index": 3,
+   "category": "v_object"
+  },
+  {
+   "prompt": "rain cloud",
+   "seed": 6,
+   "seed_index": 5,
+   "category": "v_nature"
+  },
+  {
+   "prompt": "moth",
+   "seed": 6,
+   "seed_index": 5,
+   "category": "01_animals"
+  },
+  {
+   "prompt": "scale lizard",
+   "seed": 5,
+   "seed_index": 4,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "wooden heart",
+   "seed": 5,
+   "seed_index": 4,
+   "category": "v_object"
+  },
+  {
+   "prompt": "torch flame",
+   "seed": 7,
+   "seed_index": 6,
+   "category": "v_nature"
+  },
+  {
+   "prompt": "daisy flower",
+   "seed": 4,
+   "seed_index": 3,
+   "category": "v_plant"
+  },
+  {
+   "prompt": "folded grape",
+   "seed": 7,
+   "seed_index": 6,
+   "category": "v_food"
+  },
+  {
+   "prompt": "happy turtle",
+   "seed": 1,
+   "seed_index": 0,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "ice penguin",
+   "seed": 7,
+   "seed_index": 6,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "crystal star",
+   "seed": 4,
+   "seed_index": 3,
+   "category": "v_object"
+  },
+  {
+   "prompt": "green sword",
+   "seed": 7,
+   "seed_index": 6,
+   "category": "v_object"
+  },
+  {
+   "prompt": "brass wand",
+   "seed": 8,
+   "seed_index": 7,
+   "category": "v_object"
+  },
+  {
+   "prompt": "eelgrass bed",
+   "seed": 6,
+   "seed_index": 5,
+   "category": "v_object"
+  },
+  {
+   "prompt": "glazed donut",
+   "seed": 5,
+   "seed_index": 4,
+   "category": "v_food"
+  },
+  {
+   "prompt": "ice potion",
+   "seed": 6,
+   "seed_index": 5,
+   "category": "v_object"
+  },
+  {
+   "prompt": "cactus",
+   "seed": 5,
+   "seed_index": 4,
+   "category": "04_plants_and_fungi"
+  },
+  {
+   "prompt": "golden slime",
+   "seed": 7,
+   "seed_index": 6,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "jellyfish bell",
+   "seed": 8,
+   "seed_index": 7,
+   "category": "v_object"
+  },
+  {
+   "prompt": "bandaged rabbit",
+   "seed": 8,
+   "seed_index": 7,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "geode",
+   "seed": 4,
+   "seed_index": 3,
+   "category": "08_treasure_magic_and_relics"
+  },
+  {
+   "prompt": "ice crystal",
+   "seed": 3,
+   "seed_index": 2,
+   "category": "16_nature_and_landscapes"
+  },
+  {
+   "prompt": "stool",
+   "seed": 1,
+   "seed_index": 0,
+   "category": "15_household_furniture_and_everyday"
+  },
+  {
+   "prompt": "turtle shell",
+   "seed": 7,
+   "seed_index": 6,
+   "category": "01_animals"
+  },
+  {
+   "prompt": "purple orb",
+   "seed": 3,
+   "seed_index": 2,
+   "category": "v_object"
+  },
+  {
+   "prompt": "purple beetle",
+   "seed": 6,
+   "seed_index": 5,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "turquoise gem",
+   "seed": 3,
+   "seed_index": 2,
+   "category": "v_object"
+  },
+  {
+   "prompt": "melted cheese",
+   "seed": 4,
+   "seed_index": 3,
+   "category": "05_food_and_drink"
+  },
+  {
+   "prompt": "golden king",
+   "seed": 8,
+   "seed_index": 7,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "blue-ringed octopus",
+   "seed": 7,
+   "seed_index": 6,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "blueberry bush",
+   "seed": 5,
+   "seed_index": 4,
+   "category": "v_plant"
+  },
+  {
+   "prompt": "glass duck",
+   "seed": 8,
+   "seed_index": 7,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "purple dagger",
+   "seed": 5,
+   "seed_index": 4,
+   "category": "v_object"
+  },
+  {
+   "prompt": "wooden barrel",
+   "seed": 8,
+   "seed_index": 7,
+   "category": "v_object"
+  },
+  {
+   "prompt": "green zombie",
+   "seed": 3,
+   "seed_index": 2,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "ice sword",
+   "seed": 8,
+   "seed_index": 7,
+   "category": "v_object"
+  },
+  {
+   "prompt": "ripe apple",
+   "seed": 8,
+   "seed_index": 7,
+   "category": "v_food"
+  },
+  {
+   "prompt": "green frog",
+   "seed": 3,
+   "seed_index": 2,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "copper egg",
+   "seed": 7,
+   "seed_index": 6,
+   "category": "v_object"
+  },
+  {
+   "prompt": "honey jar",
+   "seed": 2,
+   "seed_index": 1,
+   "category": "v_object"
+  },
+  {
+   "prompt": "horned demon",
+   "seed": 3,
+   "seed_index": 2,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "two wizard",
+   "seed": 6,
+   "seed_index": 5,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "giant carrot",
+   "seed": 4,
+   "seed_index": 3,
+   "category": "v_food"
+  },
+  {
+   "prompt": "copper pie",
+   "seed": 4,
+   "seed_index": 3,
+   "category": "v_food"
+  },
+  {
+   "prompt": "pickle jar",
+   "seed": 3,
+   "seed_index": 2,
+   "category": "v_object"
+  },
+  {
+   "prompt": "cloth donut",
+   "seed": 5,
+   "seed_index": 4,
+   "category": "v_food"
+  },
+  {
+   "prompt": "wax sun",
+   "seed": 4,
+   "seed_index": 3,
+   "category": "v_nature"
+  },
+  {
+   "prompt": "horned helmet",
+   "seed": 1,
+   "seed_index": 0,
+   "category": "v_object"
+  },
+  {
+   "prompt": "chopped carrot",
+   "seed": 8,
+   "seed_index": 7,
+   "category": "v_food"
+  },
+  {
+   "prompt": "blue slime",
+   "seed": 3,
+   "seed_index": 2,
+   "category": "00_demo"
+  },
+  {
+   "prompt": "lavender bush",
+   "seed": 6,
+   "seed_index": 5,
+   "category": "v_plant"
+  },
+  {
+   "prompt": "trophy cup",
+   "seed": 7,
+   "seed_index": 6,
+   "category": "v_object"
+  },
+  {
+   "prompt": "softshell turtle",
+   "seed": 8,
+   "seed_index": 7,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "rusted anchor",
+   "seed": 8,
+   "seed_index": 7,
+   "category": "v_object"
+  },
+  {
+   "prompt": "fire flame",
+   "seed": 8,
+   "seed_index": 7,
+   "category": "v_nature"
+  },
+  {
+   "prompt": "walnut shell",
+   "seed": 3,
+   "seed_index": 2,
+   "category": "05_food_and_drink"
+  },
+  {
+   "prompt": "ice dragon",
+   "seed": 1,
+   "seed_index": 0,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "green shark",
+   "seed": 2,
+   "seed_index": 1,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "frog",
+   "seed": 5,
+   "seed_index": 4,
+   "category": "00_demo"
+  },
+  {
+   "prompt": "lizard",
+   "seed": 7,
+   "seed_index": 6,
+   "category": "01_animals"
+  },
+  {
+   "prompt": "longhorn beetle",
+   "seed": 5,
+   "seed_index": 4,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "purple whale",
+   "seed": 1,
+   "seed_index": 0,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "crystal octopus",
+   "seed": 6,
+   "seed_index": 5,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "red mushroom",
+   "seed": 3,
+   "seed_index": 2,
+   "category": "v_plant"
+  },
+  {
+   "prompt": "frozen orb",
+   "seed": 2,
+   "seed_index": 1,
+   "category": "v_object"
+  },
+  {
+   "prompt": "copper bowl",
+   "seed": 4,
+   "seed_index": 3,
+   "category": "v_object"
+  },
+  {
+   "prompt": "aloe leaf",
+   "seed": 4,
+   "seed_index": 3,
+   "category": "v_plant"
+  },
+  {
+   "prompt": "beeswax candle",
+   "seed": 8,
+   "seed_index": 7,
+   "category": "v_object"
+  },
+  {
+   "prompt": "ice shield",
+   "seed": 6,
+   "seed_index": 5,
+   "category": "v_object"
+  },
+  {
+   "prompt": "syrup bottle",
+   "seed": 5,
+   "seed_index": 4,
+   "category": "v_object"
+  },
+  {
+   "prompt": "jellyfish",
+   "seed": 7,
+   "seed_index": 6,
+   "category": "01_animals"
+  },
+  {
+   "prompt": "brass lantern",
+   "seed": 6,
+   "seed_index": 5,
+   "category": "v_object"
+  },
+  {
+   "prompt": "icy mountain",
+   "seed": 1,
+   "seed_index": 0,
+   "category": "v_nature"
+  },
+  {
+   "prompt": "moss pig",
+   "seed": 8,
+   "seed_index": 7,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "burning volcano",
+   "seed": 2,
+   "seed_index": 1,
+   "category": "v_nature"
+  },
+  {
+   "prompt": "lettuce leaf",
+   "seed": 7,
+   "seed_index": 6,
+   "category": "v_plant"
+  },
+  {
+   "prompt": "spider crab",
+   "seed": 3,
+   "seed_index": 2,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "crown king",
+   "seed": 8,
+   "seed_index": 7,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "thistle crown",
+   "seed": 2,
+   "seed_index": 1,
+   "category": "v_object"
+  },
+  {
+   "prompt": "wave",
+   "seed": 6,
+   "seed_index": 5,
+   "category": "18_effects_and_celestial"
+  },
+  {
+   "prompt": "bare tree",
+   "seed": 3,
+   "seed_index": 2,
+   "category": "v_plant"
+  },
+  {
+   "prompt": "happy mushroom",
+   "seed": 1,
+   "seed_index": 0,
+   "category": "v_plant"
+  },
+  {
+   "prompt": "crystal geode",
+   "seed": 7,
+   "seed_index": 6,
+   "category": "08_treasure_magic_and_relics"
+  },
+  {
+   "prompt": "bronze key",
+   "seed": 6,
+   "seed_index": 5,
+   "category": "v_object"
+  },
+  {
+   "prompt": "flame",
+   "seed": 5,
+   "seed_index": 4,
+   "category": "18_effects_and_celestial"
+  },
+  {
+   "prompt": "crab",
+   "seed": 1,
+   "seed_index": 0,
+   "category": "01_animals"
+  },
+  {
+   "prompt": "ice golem",
+   "seed": 2,
+   "seed_index": 1,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "giant trophy",
+   "seed": 5,
+   "seed_index": 4,
+   "category": "v_object"
+  },
+  {
+   "prompt": "purple spider",
+   "seed": 4,
+   "seed_index": 3,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "purple cup",
+   "seed": 7,
+   "seed_index": 6,
+   "category": "v_object"
+  },
+  {
+   "prompt": "brass candle",
+   "seed": 5,
+   "seed_index": 4,
+   "category": "v_object"
+  },
+  {
+   "prompt": "purple jellyfish",
+   "seed": 6,
+   "seed_index": 5,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "gold dagger",
+   "seed": 5,
+   "seed_index": 4,
+   "category": "v_object"
+  },
+  {
+   "prompt": "dried strawberry",
+   "seed": 6,
+   "seed_index": 5,
+   "category": "v_food"
+  },
+  {
+   "prompt": "black cat",
+   "seed": 1,
+   "seed_index": 0,
+   "category": "00_demo"
+  },
+  {
+   "prompt": "blue trophy",
+   "seed": 1,
+   "seed_index": 0,
+   "category": "v_object"
+  },
+  {
+   "prompt": "ice egg",
+   "seed": 4,
+   "seed_index": 3,
+   "category": "v_object"
+  },
+  {
+   "prompt": "ice shark",
+   "seed": 8,
+   "seed_index": 7,
+   "category": "v_creature"
+  }
+ ]
+}

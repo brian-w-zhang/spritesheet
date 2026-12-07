@@ -1,0 +1,151 @@
+{
+ "model": "v4skd256mtl",
+ "label": "Mosaic 7",
+ "layout": "8 cols x 3 rows, row-major",
+ "cells": [
+  {
+   "prompt": "red potion",
+   "seed": 5,
+   "seed_index": 4,
+   "category": "00_demo"
+  },
+  {
+   "prompt": "golden crown",
+   "seed": 1,
+   "seed_index": 0,
+   "category": "00_demo"
+  },
+  {
+   "prompt": "crystal ball",
+   "seed": 7,
+   "seed_index": 6,
+   "category": "08_treasure_magic_and_relics"
+  },
+  {
+   "prompt": "wizard hat",
+   "seed": 4,
+   "seed_index": 3,
+   "category": "v_object"
+  },
+  {
+   "prompt": "golden key",
+   "seed": 1,
+   "seed_index": 0,
+   "category": "v_object"
+  },
+  {
+   "prompt": "green sword",
+   "seed": 7,
+   "seed_index": 6,
+   "category": "v_object"
+  },
+  {
+   "prompt": "wooden shield",
+   "seed": 6,
+   "seed_index": 5,
+   "category": "v_object"
+  },
+  {
+   "prompt": "horned helmet",
+   "seed": 1,
+   "seed_index": 0,
+   "category": "v_object"
+  },
+  {
+   "prompt": "blue slime",
+   "seed": 3,
+   "seed_index": 2,
+   "category": "00_demo"
+  },
+  {
+   "prompt": "crab",
+   "seed": 1,
+   "seed_index": 0,
+   "category": "01_animals"
+  },
+  {
+   "prompt": "blue-ringed octopus",
+   "seed": 7,
+   "seed_index": 6,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "jellyfish",
+   "seed": 7,
+   "seed_index": 6,
+   "category": "01_animals"
+  },
+  {
+   "prompt": "black cat",
+   "seed": 1,
+   "seed_index": 0,
+   "category": "00_demo"
+  },
+  {
+   "prompt": "frog",
+   "seed": 5,
+   "seed_index": 4,
+   "category": "00_demo"
+  },
+  {
+   "prompt": "purple spider",
+   "seed": 4,
+   "seed_index": 3,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "crown king",
+   "seed": 8,
+   "seed_index": 7,
+   "category": "v_creature"
+  },
+  {
+   "prompt": "red apple",
+   "seed": 4,
+   "seed_index": 3,
+   "category": "00_demo"
+  },
+  {
+   "prompt": "happy mushroom",
+   "seed": 1,
+   "seed_index": 0,
+   "category": "v_plant"
+  },
+  {
+   "prompt": "dried strawberry",
+   "seed": 6,
+   "seed_index": 5,
+   "category": "v_food"
+  },
+  {
+   "prompt": "glazed donut",
+   "seed": 5,
+   "seed_index": 4,
+   "category": "v_food"
+  },
+  {
+   "prompt": "flowering tulip",
+   "seed": 1,
+   "seed_index": 0,
+   "category": "v_plant"
+  },
+  {
+   "prompt": "cactus",
+   "seed": 5,
+   "seed_index": 4,
+   "category": "04_plants_and_fungi"
+  },
+  {
+   "prompt": "flame",
+   "seed": 5,
+   "seed_index": 4,
+   "category": "18_effects_and_celestial"
+  },
+  {
+   "prompt": "wave",
+   "seed": 6,
+   "seed_index": 5,
+   "category": "18_effects_and_celestial"
+  }
+ ]
+}

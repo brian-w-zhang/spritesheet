@@ -1,0 +1,76 @@
+{
+ "layout": "rows listed below (pairs per noun: Mosaic 3 then Mosaic 7); columns = 3 groups (tiny X | X | giant X) of 4 seeds each",
+ "groups": [
+  "tiny",
+  "normal",
+  "giant"
+ ],
+ "rows": [
+  {
+   "noun": "heart",
+   "model": "v3",
+   "label": "Mosaic 3",
+   "seeds": [
+    2,
+    3,
+    5,
+    7
+   ]
+  },
+  {
+   "noun": "heart",
+   "model": "v4skd256mtl",
+   "label": "Mosaic 7",
+   "seeds": [
+    2,
+    3,
+    5,
+    7
+   ]
+  },
+  {
+   "noun": "chest",
+   "model": "v3",
+   "label": "Mosaic 3",
+   "seeds": [
+    1,
+    2,
+    7,
+    8
+   ]
+  },
+  {
+   "noun": "chest",
+   "model": "v4skd256mtl",
+   "label": "Mosaic 7",
+   "seeds": [
+    1,
+    2,
+    7,
+    8
+   ]
+  },
+  {
+   "noun": "snake",
+   "model": "v3",
+   "label": "Mosaic 3",
+   "seeds": [
+    1,
+    2,
+    5,
+    8
+   ]
+  },
+  {
+   "noun": "snake",
+   "model": "v4skd256mtl",
+   "label": "Mosaic 7",
+   "seeds": [
+    1,
+    2,
+    5,
+    8
+   ]
+  }
+ ]
+}

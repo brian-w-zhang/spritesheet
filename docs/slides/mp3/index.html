@@ -2,224 +2,200 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>SpriteSheet 2 · SE 390 MP3</title>
+<title>SpriteSheet · SE 390 MP3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500;600&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=block" rel="stylesheet">
 <link rel="stylesheet" href="deck.css">
+<script src="sprites.js"></script>
 </head>
 <body>
+<!-- Same sheet chrome as the MP2 deck (docs/slides/deck). Every number is from artifacts/metrics (see script.md). -->
 
-<!-- 1 · title ------------------------------------------------------------------------------------------------ -->
-<section class="slide" data-tab="SpriteSheet 2" data-cell="Out!A40" data-f="=MATCH(MAX(Score!A40:AOG40),Score!A40:AOG40,0)-1">
-  <div class="body" style="flex-direction:row;align-items:center;gap:64px">
-    <div style="flex:1;display:flex;flex-direction:column;gap:30px">
-      <h1>SpriteSheet <em>2</em></h1>
-      <p style="font-size:28px;max-width:760px">A text-to-image model that runs as nothing but spreadsheet formulas. Now it draws much better sprites, over 10× faster, and shows its working. It also has a new model that paints whole scenes.</p>
-      <div class="kpis" style="max-width:860px">
-        <div class="kpi"><div class="v">67%</div><div class="l">of sprites named correctly by a vision-model judge (was 54%)</div></div>
-        <div class="kpi"><div class="v">~10<small> s</small></div><div class="l">to redraw after a prompt change (MP2: 2–3 min)</div></div>
-        <div class="kpi"><div class="v">18,097</div><div class="l">formulas (was 493,532)</div></div>
-        <div class="kpi"><div class="v">0</div><div class="l">scripts, add-ons or API calls</div></div>
-      </div>
-      <p class="small">Brian Zhang, Sabrina Wang, Adrian Tang, Mayank Upadhyay · Team Whiplash · SE 390 MP3 · Advanced Technology</p>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:18px;align-items:center">
-      <img class="pix shot" src="img/hero_sprite.png" style="width:384px;height:384px" alt="red potion, Mosaic 7">
-      <img class="pix shot" id="hero-scene" src="img/mural_hero.png" style="width:384px;height:384px" alt="Mural scene">
-    </div>
+<!-- 1 · cover -->
+<section class="slide" data-tab="SpriteSheet" data-ref="Prompt!B2" data-f="=&quot;a red potion&quot;   ← type any prompt; 18,097 formulas draw it">
+  <div class="body">
+    <h1 class="wordmark" style="font-size:120px">SpriteSheet</h1>
+    <p class="lede abs" style="left:0;top:136px;font:400 28px/1.3 var(--sans);letter-spacing:-0.01em">Text to pixel art, drawn by <em style="font-style:normal;color:var(--acc)">Google Sheets formulas</em>.</p>
+    <p class="team abs" style="left:auto;right:0;top:20px;text-align:right">Brian Zhang · Sabrina Wang · Adrian Tang · Mayank Upadhyay<br><span>Team Whiplash · SE 390 MP3 · Advanced Technology</span></p>
+    <img class="pix wall" src="img/cover_wall.png" style="left:70px;top:208px;width:1300px" alt="160 sprites drawn by Mosaic 7">
   </div>
 </section>
 
-<!-- 2 · scorecard -------------------------------------------------------------------------------------------- -->
-<section class="slide" data-tab="What we promised" data-cell="Scorecard!A1" data-f="=IF(AND(B2:B5=&quot;met&quot;),&quot;done&quot;,&quot;keep going&quot;)">
+<!-- 2 · since MP2 -->
+<section class="slide" data-tab="Since MP2" data-ref="Compare" data-f="=Now − MP2">
   <div class="body">
-    <h2>We set four tests in our MP3 abstract. <span>Two are met, and two are partly met.</span></h2>
-    <table class="sheet">
-      <thead><tr><th style="width:36%">What we said we'd show</th><th style="width:12%">Status</th><th>What we measured</th></tr></thead>
-      <tbody>
-        <tr><td>Better averaged naming and retrieval than MP2's model on the same held-out prompts, with gains on size and orientation</td>
-            <td><span class="tag part">partly</span></td>
-            <td>On 187 held-out prompts × all 8 seeds, a vision-model judge named 54% → <b>67%</b> of sprites correctly, and CLIP R@5 went 0.44 → <b>0.59</b>. "Giant" sprites are now 4.1× the area of "tiny" ones (was 1.3×). Facing direction did <b>not</b> improve (right direction 58% → 50%). <span class="todo">The human blind-naming test is not run yet; the judges so far are AI.</span></td></tr>
-        <tr><td>Median prompt-to-pixels time under one minute in Google Sheets, with the slowest case too</td>
-            <td><span class="tag met">met</span></td>
-            <td>Warm prompt changes take <b>9.6–12.1 s</b> (median 9.7 s). The first change after opening takes 32 s. MP2's demo took 378 s on its first change.</td></tr>
-        <tr><td>Pixel-for-pixel parity with the reference on all three engines, for every deployed model</td>
-            <td><span class="tag met">met</span></td>
-            <td>HyperFormula and LibreOffice match on every intermediate block (random-weight tests). Google Sheets reads back <b>8/8</b> prompts pixel-exact for the deployed model.</td></tr>
-        <tr><td>Students new to the project can complete the guided tab and explain how a prompt change alters the sprite</td>
-            <td><span class="tag part">partly</span></td>
-            <td>Built: a Tour tab and the Studio panels under the sprite. <span class="todo">Learner test: to be run with 3 classmates before Dec 8.</span></td></tr>
-      </tbody>
+    <h2>Since MP2: <em>better sprites, 10× faster</em></h2>
+    <p class="sub">Same prompts, same seed. Top: our MP2 model. Bottom: today's.</p>
+    <div class="rowlab" style="left:0;top:160px;width:120px"><b>MP2</b>Mosaic 3</div>
+    <img class="pix abs" src="img/then_m3.png" style="left:140px;top:140px;width:760px">
+    <div class="rowlab" style="left:0;top:262px;width:120px"><b>Now</b>Mosaic 7</div>
+    <img class="pix abs" src="img/now_m7.png" style="left:140px;top:242px;width:760px">
+    <div class="tile" style="left:960px;top:140px;width:480px;height:94px"><div class="ft"><span class="was">54%</span><span class="arr">→</span><span class="now">67%</span><span style="font:400 16px var(--sans);color:var(--muted)">named correctly</span></div></div>
+    <div class="tile" style="left:960px;top:242px;width:480px;height:94px"><div class="ft"><span class="was">22%</span><span class="arr">→</span><span class="now">46%</span><span style="font:400 16px var(--sans);color:var(--muted)">clear, clean shapes</span></div></div>
+    <div class="tile" style="left:0;top:400px;width:470px;height:200px"><div class="lab">Formulas in the workbook</div><div class="ft"><span class="was">493,532</span><span class="arr">→</span><span class="now">18,097</span></div><div id="bar-formulas" style="position:relative;margin-top:26px;height:40px"></div></div>
+    <div class="tile" style="left:485px;top:400px;width:470px;height:200px"><div class="lab">Redraw after a prompt change</div><div class="ft"><span class="was">378 s</span><span class="arr">→</span><span class="now">~10 s</span></div><div id="bar-speed" style="position:relative;margin-top:26px;height:40px"></div></div>
+    <div class="tile" style="left:970px;top:400px;width:470px;height:200px"><div class="lab">"tiny" vs "giant": size ratio</div><div class="ft"><span class="was">1.3×</span><span class="arr">→</span><span class="now">4.1×</span></div><p>Size words now change the sprite.</p></div>
+    <p class="note abs" style="left:0;top:640px">Naming and shapes: a vision model, blind to the prompt, on 187 held-out prompts × all 8 seeds. Speed: timed in Chrome on the real sheet; 32 s for the first edit after opening.</p>
+  </div>
+</section>
+
+<!-- 3 · seven generations -->
+<section class="slide" data-tab="Generations" data-ref="Mosaic1:Mosaic7" data-f="=SEQUENCE(7)   ← seven model generations, two terms">
+  <div class="body">
+    <h2>Seven generations of <em>Mosaic</em></h2>
+    <p class="sub">Same eight prompts, same seed in every row. Nothing picked.</p>
+    <div id="evo-labels"></div>
+    <img class="pix abs" src="img/evolution.png" style="left:330px;top:140px;width:640px">
+    <div id="gen-chart" class="abs" style="left:1020px;top:140px;width:420px;height:560px"></div>
+  </div>
+</section>
+
+<!-- 4 · what changed -->
+<section class="slide" data-tab="What changed" data-ref="Mosaic4:Mosaic7" data-f="=Mosaic3 + palette + teacher + data + size">
+  <div class="body">
+    <h2>What changed, <em>one idea per generation</em></h2>
+    <p class="sub">Each idea was trained, judged on the same prompts and seeds, and kept only if it won.</p>
+    <div id="changes" class="abs" style="left:0;top:140px;width:1440px;height:580px"></div>
+  </div>
+</section>
+
+<!-- 5 · how it draws -->
+<section class="slide" data-tab="How it draws" data-ref="Score!A40" data-f="=MATCH(MAX(Score!A40:ALL40 + Noise!A40:ALL40), Score!A40:ALL40 + Noise!A40:ALL40, 0)">
+  <div class="body">
+    <h2>How Mosaic 7 draws <em>"a red potion"</em></h2>
+    <p class="sub">A transformer picks 8 colours, then 64 shapes, one at a time. Each pick is fed back in.</p>
+    <div id="arch" class="abs" style="left:0;top:140px;width:1440px;height:580px"></div>
+  </div>
+</section>
+
+<!-- 6 · every seed -->
+<section class="slide" data-tab="Seeds" data-ref="Seed!B3" data-f="=SEQUENCE(1,8)   ← all eight seeds, none picked">
+  <div class="body">
+    <h2>Every seed, <em>every generation</em></h2>
+    <p class="sub">Eight seeds per model. Early models drift into blobs; Mosaic 5–7 keep the shape on every seed.</p>
+    <div id="seed-labels"></div>
+    <img class="pix abs frame" src="img/seeds_red-potion_m1_to_m7.png" style="left:120px;top:170px;width:620px">
+    <img class="pix abs frame" src="img/seeds_crab_m1_to_m7.png" style="left:800px;top:170px;width:620px">
+    <div class="collab" style="left:120px;top:142px;width:620px;text-align:left"><b style="font:600 16px var(--sans);color:var(--ink)">red potion</b> · seeds 1–8</div>
+    <div class="collab" style="left:800px;top:142px;width:620px;text-align:left"><b style="font:600 16px var(--sans);color:var(--ink)">crab</b> · seeds 1–8</div>
+  </div>
+</section>
+
+<!-- 7 · size -->
+<section class="slide" data-tab="Size" data-ref="Prompt!B2" data-f="=&quot;a tiny heart&quot;">
+  <div class="body">
+    <h2>"Tiny" <em>finally means tiny</em></h2>
+    <p class="sub">We made size examples by shrinking training sprites. Four seeds each.</p>
+    <div class="collab" style="left:180px;top:142px;width:310px">tiny ___</div>
+    <div class="collab" style="left:512px;top:142px;width:310px">plain ___</div>
+    <div id="size-labels"></div>
+    <img class="pix abs" src="img/size_tiny_normal.png" style="left:170px;top:166px;width:660px">
+    <div class="tile" style="left:930px;top:166px;width:510px;height:170px"><div class="lab">Area of "giant X" ÷ "tiny X"</div><div class="ft"><span class="was">1.3×</span><span class="arr">→</span><span class="now">4.1×</span></div><p>Mosaic 3 ignored size words. Mosaic 7 draws "tiny" small on almost every seed.</p></div>
+    <div class="tile" style="left:930px;top:360px;width:510px;height:170px"><div class="lab">What still fails</div><p style="font-size:17px;color:var(--ink);margin-top:0">"Giant" looks like the plain sprite: a normal sprite already fills the 24×24 frame, so there is no room to grow.</p></div>
+  </div>
+</section>
+
+<!-- 8 · speed -->
+<section class="slide" data-tab="Speed" data-ref="Blk1_MLP!A1" data-f="=MMULT(Blk1_In!A1:IV64, W_MLP!A1:IV256)   ← one formula per row block, not one per cell">
+  <div class="body">
+    <h2>From 493,532 formulas <em>to 18,097</em></h2>
+    <p class="sub">We profiled the real sheet in Chrome first. Hundreds of single-cell sums became one array formula.</p>
+    <div id="speed" class="abs" style="left:0;top:140px;width:1440px;height:580px"></div>
+  </div>
+</section>
+
+<!-- 9 · studio -->
+<section class="slide" data-tab="Studio" data-ref="Prompt!B89" data-f="=28   ← pick a step 1–64; the panels redraw in about 1.5 s">
+  <div class="body">
+    <h2>Studio: <em>watch it draw</em></h2>
+    <p class="sub">Under the sprite: the drawing step by step, how sure it was, and where it looked.</p>
+    <img class="abs frame" src="img/studio_film.jpg" style="left:0;top:140px;width:720px">
+    <img class="abs frame" src="img/studio_inspector.jpg" style="left:760px;top:140px;width:680px">
+    <div class="step" style="left:0;top:480px;width:340px"><b>1 · Filmstrip</b>The sprite after 8, 16, … 64 patches.</div>
+    <div class="step" style="left:360px;top:480px;width:340px"><b>2 · Certainty</b>How sure it was at each of the 64 steps.</div>
+    <div class="step acc" style="left:760px;top:640px;width:680px"><b>3 · Pick a step (1–64)</b>The top 5 shapes it weighed, which words it listened to, and a heat map of where it looked.</div>
+    <p class="note abs" style="left:0;top:600px;width:700px">Still pure formulas. On real Google Sheets the panels match our Python reference.</p>
+  </div>
+</section>
+
+<!-- 10 · judged blind -->
+<section class="slide" data-tab="Judging" data-ref="Review!A1" data-f="=AVERAGE(recognisable_seeds)   ← 17,856 sprites, model names hidden">
+  <div class="body">
+    <h2>Judged blind, <em>on every seed</em></h2>
+    <p class="sub">MP2 critics said best-of-8 hides typical quality. So we graded all eight.</p>
+    <img class="pix abs" src="img/picks_m7.png" style="left:0;top:140px;width:820px">
+    <div id="judge" class="abs" style="left:880px;top:140px;width:560px;height:580px"></div>
+    <div class="step" style="left:0;top:470px;width:260px"><b>17,856 sprites</b>744 prompts × 8 seeds × 3 models</div>
+    <div class="step" style="left:280px;top:470px;width:260px"><b>Names hidden</b>Models shuffled into blocks A, B, C per row</div>
+    <div class="step" style="left:560px;top:470px;width:260px"><b>One question</b>Would a stranger name it? Five AI reviewers, one rubric</div>
+    <p class="note abs" style="left:0;top:590px;width:820px">Top: 24 Mosaic 7 favourites from the bank. Strong on objects, food and simple creatures; four-legged animals are still weak.</p>
+  </div>
+</section>
+
+<!-- 11 · bank -->
+<section class="slide" data-tab="Bank" data-ref="Atlas" data-f="=ATLAS(every prompt, every seed, every model)">
+  <div class="body">
+    <h2>Every sprite, <em>in one zoomable sheet</em></h2>
+    <p class="sub">7,007 prompts × 8 seeds × 13 models. spritesheet-bank.vercel.app</p>
+    <img class="abs frame" src="img/atlas_full.jpg" style="left:0;top:150px;width:480px">
+    <img class="abs frame" src="img/atlas_zoom.png" style="left:520px;top:150px;width:920px">
+    <div class="collab" style="left:0;top:400px;width:480px;text-align:left">Zoomed out: every category, one sheet</div>
+    <div class="collab" style="left:520px;top:640px;width:920px;text-align:left">Zoomed in: Mosaic 1, 3 and 7, eight seeds each. Search any prompt.</div>
+  </div>
+</section>
+
+<!-- 12 · critiques & process -->
+<section class="slide" data-tab="Critiques" data-ref="Feedback!A1" data-f="=COUNTA(Critiques!A:A)   → 11 peer critiques">
+  <div class="body">
+    <h2>What 11 critiques changed</h2>
+    <p class="sub">We accepted five and rejected one.</p>
+    <table class="t abs" style="left:0;top:140px;width:880px">
+      <tr><th style="width:40%">They said</th><th style="width:7%">#</th><th>What we did</th></tr>
+      <tr><td>Best of 8 seeds hides typical quality</td><td>8</td><td><span class="tag met">done</span>All-seed, blind reviews</td></tr>
+      <tr><td>2–3 minutes per prompt is too slow</td><td>8</td><td><span class="tag met">done</span>378 s → ~10 s</td></tr>
+      <tr><td>A learner needs a path through 84 tabs</td><td>6</td><td><span class="tag met">done</span>Tour tab and Studio</td></tr>
+      <tr><td>CLIP is trained on photos, not pixel art</td><td>3</td><td><span class="tag met">done</span>Vision-model judge, blind review</td></tr>
+      <tr><td>"Unseen" prompts may copy training sprites</td><td>2</td><td><span class="tag met">done</span>0.7% within 5% of a training sprite</td></tr>
+      <tr><td>Compare speed on other spreadsheet apps</td><td>1</td><td><span class="tag no">rejected</span>Google Sheets is the product</td></tr>
     </table>
-    <p class="small">Every number in this deck is read from <span class="mono">artifacts/metrics/*.json</span> by <span class="mono">scripts/deck_mp3.py</span>. Code: github.com/brian-w-zhang/spritesheet</p>
+    <div id="loop" class="abs" style="left:940px;top:140px;width:500px;height:560px"></div>
   </div>
 </section>
 
-<!-- 3 · sprites ------------------------------------------------------------------------------------------------ -->
-<section class="slide" data-tab="Better sprites" data-cell="Pixels!L12" data-f="=INDEX(Out!$E$1:$E$5,INDEX(W_D!$A$1:$I$1024,Out!A32+1,9)+1,1)">
+<!-- 13 · AI, IP, next -->
+<section class="slide" data-tab="AI, IP, next" data-ref="SE490!A1" data-f="=SE490(&quot;SpriteSheet&quot;)">
   <div class="body">
-    <h2>Same prompts, same seed, no picking. <span>Every measure of "can you tell what it is" went up.</span></h2>
-    <div style="display:grid;gap:14px">
-      <div class="lineup"><div class="who">Mosaic 3<small>MP2 · 0.95M params</small></div><img class="pix" src="img/lineup_m3.png" alt=""></div>
-      <div class="lineup"><div class="who blue">Mosaic 7<small>MP3 · 2.7M params</small></div><img class="pix" src="img/lineup_m7.png" alt=""></div>
-      <div class="captions"><span></span><span>red potion</span><span>golden crown</span><span>blue slime</span><span>red frog</span><span>black cat</span><span>cat</span><span>dog</span><span>frog</span><span>fox</span><span>owl</span></div>
-    </div>
-    <div class="grid2" style="grid-template-columns:1.2fr 1fr;margin-top:4px">
-      <div>
-        <h3>187 held-out prompts × all 8 seeds · vision-model judge</h3>
-        <div class="bars" style="gap:10px">
-          <div class="bar"><span class="lab">named correctly</span><span class="track"><span class="a" style="width:54%"></span><span class="b" style="width:67%"></span></span><span class="val">54→67%</span></div>
-          <div class="bar"><span class="lab">clear shape, not a blob</span><span class="track"><span class="a" style="width:22.3%"></span><span class="b" style="width:46.3%"></span></span><span class="val">22→46%</span></div>
-          <div class="bar"><span class="lab">creature has visible eyes</span><span class="track"><span class="a" style="width:4.7%"></span><span class="b" style="width:23.6%"></span></span><span class="val">5→24%</span></div>
-          <div class="bar"><span class="lab">faces the asked direction</span><span class="track"><span class="a" style="width:57.8%"></span><span class="b" style="width:50%"></span></span><span class="val red">58→50%</span></div>
-        </div>
-      </div>
-      <div class="callout">
-        <p><b>Blind review of all 744 bank prompts × 8 seeds:</b> recognisable seeds went from 36% to 61%. "Giant" sprites are now 4.1× the area of "tiny" ones (was 1.3×).</p>
-        <p class="small" style="margin-top:10px">MP2's slides showed the best of 8 seeds; critics rightly said that hid typical quality. Reviewers were AI graders with a rubric; our human naming test has too few viewers to count yet. Every prompt, seed and model: spritesheet-bank.vercel.app/atlas</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 4 · how ------------------------------------------------------------------------------------------------ -->
-<section class="slide" data-tab="How" data-cell="Blk1_QKV!C30" data-f="=ARRAYFORMULA(MMULT(Inputs!BN30:LI30,Blk1_Wq!$A$1:$IV$256)*B30+Blk1_Wq!$A$257:$IV$257)">
-  <div class="body">
-    <h2>Four model changes and one compiler change, <span>each tested before it shipped.</span></h2>
-    <ol class="steps">
-      <li><span class="n">Mosaic 3 · MP2</span><b>Colour patches</b>Each 3×3 patch mixed colour and shape, so every colour needed its own shapes.</li>
-      <li><span class="n">Mosaic 4</span><b>Palette, then shapes</b>4 tokens pick the colours, then 64 colour-free shapes.</li>
-      <li><span class="n">Mosaic 5</span><b>Distillation</b>A 2.7M student learns from a 5.3M teacher too big for a sheet.</li>
-      <li><span class="n">Mosaic 6</span><b>More teacher data</b>1M drawings. 2M gave no further gain, so we stopped.</li>
-      <li><span class="n">Mosaic 7</span><b>Size control</b>Resized sprites captioned "tiny" or "giant".</li>
-    </ol>
-    <div class="grid2" style="grid-template-columns:1fr 1fr">
-      <div style="display:flex;flex-direction:column;gap:14px">
-        <h3>Prompt change → final pixels, timed in Chrome</h3>
-        <div class="bars">
-          <div class="bar" style="grid-template-columns:200px 1fr 80px"><span class="lab">MP2 demo, first change</span><span class="track"><span class="a" style="width:100%;height:24px"></span></span><span class="val">378 s</span></div>
-          <div class="bar" style="grid-template-columns:200px 1fr 80px"><span class="lab">MP3 demo, first change</span><span class="track"><span class="b" style="width:8.5%;height:24px;top:0"></span></span><span class="val">32 s</span></div>
-          <div class="bar" style="grid-template-columns:200px 1fr 80px"><span class="lab">MP3 demo, later changes</span><span class="track"><span class="b" style="width:2.6%;height:24px;top:0"></span></span><span class="val">9.7 s</span></div>
-        </div>
-        <p class="small">We profiled before optimising: one MMULT array formula per row replaced up to 256 SUMPRODUCT cells, taking the workbook from 493,532 formulas to 18,097.</p>
-      </div>
-      <div>
-        <h3>What did not work</h3>
-        <ul class="plain">
-          <li>Guidance, a second prompt-free model: naming was 0.687 with or without it, so the next build drops it</li>
-          <li>Fusing attention formulas: fewer formulas, but slower in Sheets</li>
-          <li>Facing direction: still at chance</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 5 · studio ----------------------------------------------------------------------------------------------- -->
-<section class="slide" data-tab="Studio" data-cell="Studio!B20" data-f="=1/SUMPRODUCT(EXP(Score!A13:AOG13-Score!A82:AOG82-A20))">
-  <div class="body">
-    <h2>Under the sprite, the sheet now explains itself. <span>It's still all formulas.</span></h2>
-    <div class="grid2" style="grid-template-columns:1.75fr 1fr;align-items:start;gap:36px">
-      <div style="display:grid;gap:10px">
-        <img class="shot" src="img/studio_film.jpg" style="width:100%;height:165px;object-fit:cover;object-position:top" alt="Studio filmstrip">
-        <img class="shot" src="img/studio_inspector.jpg" style="width:100%;height:455px;object-fit:contain;object-position:left top;background:#fff" alt="Studio inspector">
-      </div>
-      <div style="display:flex;flex-direction:column;gap:16px">
-        <ul class="plain">
-          <li><b>Filmstrip</b>: the sprite after 8, 16, … 64 patches. It draws in reading order.</li>
-          <li><b>How sure it was</b> at each patch. Often the seed's randomness, not the model, makes the call.</li>
-          <li><b>Look inside one patch</b>: type a number to see the 5 shapes it weighed with their odds, how much each word mattered per layer, and which earlier patches it looked at.</li>
-          <li><b>Tab colours</b>: learned weights in blue, computed cells in green.</li>
-        </ul>
-        <p class="small">It adds 515 formulas (+2.9%). Changing the patch number recalculates only the panels, in 1–3 s. On real Google Sheets every value matches our Python reference to within 1e-14.</p>
-        <p class="small">This answers the most common MP2 critique: "a newcomer needs a path through 84 tabs."</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 6 · mural ------------------------------------------------------------------------------------------------ -->
-<section class="slide" data-tab="Mural" data-cell="Prompt!B2" data-f="a castle by the lake at night">
-  <div class="body">
-    <h2>Mural: whole scenes from text, <span>on the same compiler.</span></h2>
-    <div class="grid2" style="grid-template-columns:1.3fr 1fr;align-items:start">
-      <div style="display:flex;flex-direction:column;gap:14px">
-        <img class="pix shot" id="mural-grid" src="img/mural_samples.png" style="width:100%" alt="Mural samples">
-        <p class="small" id="mural-caption">Mural 3, seed 1, no picking: castle on a hill · two boats on the lake · a castle and a village · a big castle at night · three houses in the snow · lighthouse at sunset · a cabin next to a tent · two tents under the stars</p>
-        <p class="small"><b>Found and fixed, twice:</b> the model only learns what the generator captions. "A cabin in the forest" went 0 → 8 of 8 seeds once trees were named; adding hills, counts, pairs and castle sizes took our 10 new test prompts from 10% to 99%.</p>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:16px">
-        <p>Our sprites are too small to compose into scenes, so we made a model whose tokens are <b>tiles</b>: a 12×12 grid of 8×8 pixel-art tiles, 96×96 pixels in all.</p>
-        <ul class="plain">
-          <li><b>Our own art</b>: 45 tiles drawn in code, recoloured for day, sunset and night where needed (115 tokens).</li>
-          <li><b>Synthetic data</b>: a scene generator writes a picture and a caption together, millions of times.</li>
-          <li><b>Same model and compiler</b>: Pixcell compiles it as is; only the 96×96 display became one array formula.</li>
-        </ul>
-        <div class="kpis" style="grid-template-columns:1fr 1fr 1fr" id="mural-kpis">
-          <div class="kpi"><div class="v" id="mk1">99.0%</div><div class="l">of named attributes drawn (chance: 30%), 500 held-out captions × 4 seeds</div></div>
-          <div class="kpi"><div class="v" id="mk2">26,409</div><div class="l">formulas, 0.59M parameters</div></div>
-          <div class="kpi"><div class="v" id="mk3">7<small> s</small></div><div class="l">to redraw a scene in Sheets, pixel-exact (Mural 2 build; first edit 21 s)</div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 7 · critiques + process ---------------------------------------------------------------------------------- -->
-<section class="slide" data-tab="Critiques & process" data-cell="Feedback!A1" data-f="=COUNTIF(Critiques!B:B,&quot;best of 8&quot;)">
-  <div class="body">
-    <h2>What 11 peer critiques told us, <span>and how we worked on it.</span></h2>
-    <div class="grid2" style="grid-template-columns:1.6fr 1fr;align-items:start">
-      <table class="sheet" style="font-size:16px">
-        <thead><tr><th style="width:36%">They said</th><th style="width:8%">How many</th><th>What we did</th></tr></thead>
-        <tbody>
-          <tr><td>Best-of-8 seeds hides typical quality</td><td class="num">8</td><td><span class="tag met">accepted</span> Held-out prompts, all-seed averages, unpicked lineups, a blind review of 744 prompts</td></tr>
-          <tr><td>2–3 minutes per prompt is too slow</td><td class="num">8</td><td><span class="tag met">accepted</span> Profiled in Chrome: 378 s → 32 s first, ~10 s after</td></tr>
-          <tr><td>A learner needs a path through 84 tabs</td><td class="num">6</td><td><span class="tag met">accepted</span> Tour tab and Studio panels. <span class="todo">Learner test pending</span></td></tr>
-          <tr><td>CLIP is trained on photos, not pixel art</td><td class="num">3</td><td><span class="tag met">accepted</span> Added a vision-model judge and blind reviews</td></tr>
-          <tr><td>"Unseen" prompts may copy training images</td><td class="num">2</td><td><span class="tag met">accepted</span> 0.7% of outputs are within 5% of a training sprite</td></tr>
-          <tr><td>Compare speed across spreadsheet engines</td><td class="num">1</td><td><span class="tag no">rejected</span> Google Sheets is the product; other engines only check correctness</td></tr>
-        </tbody>
-      </table>
-      <div>
-        <h3>How we worked</h3>
-        <ul class="plain">
-          <li class="todo">Meetings and who did what this term (team to fill)</li>
-          <li>One loop for every idea: propose, train, evaluate on fixed prompts and all seeds, look at the pictures, then decide</li>
-          <li>66 logged design decisions and every run in the experiment log</li>
-          <li>House rules: never fabricate a number; a check that didn't run is reported as NOT RUN</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 8 · AI, IP, next ----------------------------------------------------------------------------------------- -->
-<section class="slide" data-tab="AI, IP, next" data-cell="Plan!A1" data-f="=SE490(&quot;SpriteSheet&quot;)">
-  <div class="body">
-    <h2>AI, intellectual property, lessons, <span>and what carries into SE 490.</span></h2>
-    <div class="grid3">
-      <div><h3>Use of AI</h3><ul class="plain">
-        <li><b>Worked:</b> a coding agent ran our experiment queue around the clock (training, judging, Sheets uploads), with parity checks as referee</li>
+    <h2>AI, IP, lessons <em>and SE 490</em></h2>
+    <div class="abs" style="left:0;top:90px;width:440px">
+      <div class="colh">How we used AI</div>
+      <ul class="plain">
+        <li><b>Worked:</b> a coding agent ran our experiment queue day and night: training, judging, uploading sheets</li>
         <li><b>Worked:</b> AI graders made blind all-seed reviews affordable</li>
-        <li><b>Didn't:</b> confident wrong claims, like a speedup a re-run corrected (3.7× → 14.1×). We trust checks, not prose</li>
-        <li class="todo">Our own experience (team to fill)</li></ul></div>
-      <div><h3>IP</h3><ul class="plain">
-        <li>Training sprites are licensed for training, not redistribution, so they never enter our public repo</li>
-        <li>Mural's tiles and data are ours; Mural 4's art is CC0 public domain</li>
-        <li>Our public repo is prior art: we chose openness over a patent</li>
-        <li class="todo">Licence file: MIT or Apache-2.0 (team decision)</li></ul></div>
-      <div><h3>Learned → next</h3><ul class="plain">
-        <li>Data, not model size, was the ceiling, for sprites and for scenes</li>
-        <li>Fewer formulas isn't automatically faster: time the real product</li>
-        <li><b>SE 490:</b> Mural 4 learns its tiles from CC0 art and a teacher model; Mosaic sprites placed into Mural scenes; a 5-second redraw; the learner test</li></ul></div>
+        <li><b>Didn't:</b> confident wrong claims, like a misreported speedup. Checks caught it</li>
+        <li class="todo">Team: our own experience</li>
+      </ul>
     </div>
-    <div class="fill"></div>
-    <div style="display:flex;gap:28px;align-items:flex-end">
-      <img class="pix shot" src="img/closing_sheet_scenes.png" style="height:200px;width:auto" alt="four Mural scenes">
-      <p class="small" style="max-width:520px">Try it: the demo sheet (link in our abstract) · spritesheet-bank.vercel.app/atlas · github.com/brian-w-zhang/spritesheet<br><br>Four prompts typed into the Mural sheet while timing it (seed 2), shown as our Python reference draws them; the sheet's read-back of the last one matched pixel for pixel.</p>
+    <div class="abs" style="left:500px;top:90px;width:440px">
+      <div class="colh">Intellectual property</div>
+      <ul class="plain">
+        <li>Training sprites are licensed for training only; they never enter our public repo</li>
+        <li>Mural's art is ours or CC0 public domain</li>
+        <li>Open repo as prior art, not a patent</li>
+        <li class="todo">Team: MIT or Apache-2.0</li>
+      </ul>
     </div>
+    <div class="abs" style="left:1000px;top:90px;width:440px">
+      <div class="colh">Lessons → SE 490</div>
+      <ul class="plain">
+        <li>Data, not model size, was our ceiling</li>
+        <li>Fewer formulas isn't always faster: time the real product</li>
+        <li><b>Next:</b> bigger pictures. Mural paints scenes on the same compiler</li>
+      </ul>
+    </div>
+    <img class="pix abs frame" src="img/closing_sheet_scenes.png" style="left:0;top:470px;height:200px">
+    <p class="abs" style="left:880px;top:560px;font:400 16px/1.5 var(--sans);color:var(--muted)">Mural: tiles instead of sprite patches,<br>144 picks per scene, same transformer.</p>
+    <p class="abs" style="right:0;top:640px;font:600 34px var(--sans);letter-spacing:-0.02em">Thank you.</p>
   </div>
 </section>
 

@@ -1,0 +1,44 @@
+{
+ "prompt": "red potion",
+ "layout": "rows = models (Mosaic 1 top -> Mosaic 7 bottom), columns = seeds",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "rows": [
+  {
+   "key": "v1",
+   "label": "Mosaic 1"
+  },
+  {
+   "key": "v2",
+   "label": "Mosaic 2"
+  },
+  {
+   "key": "v3",
+   "label": "Mosaic 3"
+  },
+  {
+   "key": "v4s",
+   "label": "Mosaic 4"
+  },
+  {
+   "key": "v4skd256",
+   "label": "Mosaic 5"
+  },
+  {
+   "key": "v4skd256m",
+   "label": "Mosaic 6"
+  },
+  {
+   "key": "v4skd256mtl",
+   "label": "Mosaic 7"
+  }
+ ]
+}

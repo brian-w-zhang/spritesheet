@@ -1,35 +1,58 @@
-# MP3 narration (8 slides, 4 speakers, under 5 minutes)
+# MP3 narration (13 slides, 4 speakers, under 5 minutes)
 
-The working copy is the Notion page "MP3 video script (source of truth)"; this file mirrors it. Every number below is on a slide and comes from `artifacts/metrics`. The budget is 150 words a minute.
+The working copy is the Notion page "MP3 video script (source of truth)"; this file mirrors it. Every number is on a slide and comes from `artifacts/metrics` (sources at the end). Budget: 150 words a minute.
 
 | Speaker | Slides | Words | Time |
 |---|---|---|---|
-| Brian | 1 SpriteSheet 2 · 2 What we promised · 3 Better sprites | 204 | 1:22 |
-| Sabrina | 4 How · 5 Studio | 169 | 1:08 |
-| Adrian | 6 Mural · 7 Critiques & process | 157 + team line | 1:03 + ~0:08 |
-| Mayank | 8 AI, IP, next | 112 | 0:44 |
-| **Total** | | **~662** | **~4:24** (at 140 wpm: 4:43) |
+| Brian | 1 Cover · 2 Since MP2 · 3 Generations · 4 What changed | 201 | 1:20 |
+| Sabrina | 5 How it draws · 6 Seeds · 7 Size · 8 Speed | 192 | 1:17 |
+| Adrian | 9 Studio · 10 Judging · 11 Bank | 131 | 0:52 |
+| Mayank | 12 Critiques · 13 AI, IP, next | 138 + team lines | 0:55 + ~0:15 |
+| **Total** | | **~662** | **~4:25** (+ team lines ≈ 4:40) |
 
-## 1 · SpriteSheet 2 (Brian)
-Hi, we're Team Whiplash. SpriteSheet is a text-to-image model that runs entirely as Google Sheets formulas: no scripts, no add-ons, no API calls. At MP2 it worked, but a prompt took minutes, and many sprites were blobs. This term we made it draw much better, redraw over ten times faster, explain its own working, and paint whole scenes.
+## 1 · Cover (Brian)
+Hi, we're Team Whiplash. SpriteSheet turns a text prompt into pixel art, and every step of the model is a Google Sheets formula. No scripts, no add-ons, no API calls. Every sprite behind me was drawn by this term's model.
 
-## 2 · What we promised (Brian)
-Our abstract set four tests. Better naming than MP2 on held-out prompts: partly met. Naming went up a lot, but facing direction didn't, and our judges so far are AI. Under a minute per prompt in Google Sheets: met, at about ten seconds. Pixel-exact parity with our Python reference: met. And a guided tab a newcomer can follow: built, with the learner test still to run.
+## 2 · Since MP2 (Brian)
+Here's the same set of prompts and seeds, last term on top, this term below. A vision model that never sees the prompt now names 67 percent of our sprites, up from 54, and twice as many have clean shapes. The workbook went from almost half a million formulas to eighteen thousand, and a prompt change redraws in about ten seconds instead of six minutes.
 
-## 3 · Better sprites (Brian)
-Critics said MP2 showed the best of eight seeds. So here is no picking at all: the first ten prompts in our bank, seed one, last term's model on top and this term's below. On 187 held-out prompts with all eight seeds, a vision-model judge named 67 percent correctly, up from 54. Clear shapes doubled. In a blind review of all 744 bank prompts, recognisable seeds went from 36 to 61 percent. Facing direction got worse, and we say so.
+## 3 · Generations (Brian)
+That took four new generations of our model, Mosaic. Every row here uses the same prompts and seed, nothing picked. Mosaic one and two were blobs; three was our MP2 demo. On the right, the judge's scores climb with each generation, then level off.
 
-## 4 · How (Sabrina)
-Four model changes, each tested before it shipped. First, the model picks a palette, then colour-free shapes, so colour is decided once. Second, a big teacher model trains a student small enough for a sheet. Third, the student learns from a million teacher drawings; two million gave nothing more, so we stopped. Fourth, size words, from resized sprites. Then speed: we profiled in Chrome before changing anything. One array formula per row replaced hundreds of single-cell products, from 493 thousand formulas to 18 thousand. The first prompt change dropped from 378 seconds to 32, and later ones take under ten.
+## 4 · What changed (Brian)
+Each generation tested one idea. Mosaic four picks a palette first, then colour-free shapes. Mosaic five is a small student trained on drawings from a big teacher model that's too slow for a sheet. Mosaic six used five times more teacher drawings; doubling again gave nothing. And Mosaic seven learned size words.
 
-## 5 · Studio (Sabrina)
-The most common critique was that a newcomer needs a path through 84 tabs. So under the sprite there is now a filmstrip of the drawing, how sure the model was at each step, and an inspector: pick any patch to see the shapes it weighed, which words it listened to, and where it looked. It is still pure formulas, and on real Google Sheets it matches our reference.
+## 5 · How it draws (Sabrina)
+Here's what happens when you type "a red potion". Each word becomes a vector from a CLIP word table. Four transformer blocks mix the words with everything drawn so far. The model scores its options, adds seeded noise, and takes the best: first eight colours, then sixty-four three-by-three shapes, each pick fed back in. Every one of those steps is an ordinary formula, and on every build we check the sheet matches Python pixel for pixel.
 
-## 6 · Mural (Adrian)
-Our sprites are too small to build scenes from, so we made Mural, a second model on the same compiler, whose tokens are tiles. We drew the tiles in code and wrote a generator that makes captioned scenes, so all its data is ours. When a review found the scenes plain, we taught the generator hills, counts and pairs of things, and our new tests went from 10 to 99 percent. Type a prompt into the sheet and about seven seconds later it paints the scene, pixel for pixel what Python draws.
+## 6 · Seeds (Sabrina)
+Critics asked what a typical seed looks like, so here are all eight for every generation. Early models drift into blobs. From Mosaic five on, the potion and the crab hold their shape on every seed.
 
-## 7 · Critiques & process (Adrian)
-Eleven peer critiques shaped this term. We accepted most: all-seed evaluation, profiling before optimising, a guided path, judges beyond CLIP, and a check for copied training images. We rejected one: speed on other spreadsheet engines doesn't matter, because Google Sheets is the product. **[Team: one sentence on meetings and who owned what.]** Every idea went through the same loop: propose, train, evaluate on fixed prompts and all seeds, look at the pictures, then decide.
+## 7 · Size (Sabrina)
+At MP2, "tiny" did nothing. We made size examples by shrinking training sprites, and now "tiny" means tiny: giant-to-tiny area went from 1.3 to 4.1 times. "Giant" still looks plain, because a normal sprite already fills the frame.
 
-## 8 · AI, IP, next (Mayank)
-AI ran our experiment queue around the clock, from training to judging to uploading sheets, and AI graders made blind all-seed reviews affordable. What didn't work: confident wrong claims, like a speedup it misreported, which our checks caught. So we trust checks, not prose. Our training sprites are licensed for training only, so they never enter our public repo, and Mural's art is our own. Two lessons: data, not model size, was our ceiling, and fewer formulas isn't automatically faster, so time the real product. In SE 490, the next Mural learns its tiles from public-domain art and a teacher model, and we'll place our sprites into its scenes. Thanks for watching.
+## 8 · Speed (Sabrina)
+For speed, we profiled the real sheet in Chrome before changing anything. Hundreds of thousands of single-cell sums became one matrix formula per block. And one lesson: our smallest build, twelve thousand formulas, was actually slower, so we kept the faster one.
+
+## 9 · Studio (Adrian)
+Critics said a newcomer needs a path through 84 tabs, so we built Studio, right under the sprite. Pick any step from one to sixty-four and watch the sprite build up, see the shapes the model weighed, which words it listened to, and where it looked. It's still pure formulas.
+
+## 10 · Judging (Adrian)
+We also stopped showing best-of-eight. In a blind review, 17,856 sprites were shuffled so no reviewer knew which model drew what, and five AI reviewers asked one question: would a stranger name it? Recognisable seeds went from 36 to 61 percent. Both judges are AI; a human naming test is next.
+
+## 11 · Bank (Adrian)
+Every sprite all thirteen of our models drew is in one zoomable atlas: seven thousand prompts, eight seeds each. You can search any prompt and compare models side by side.
+
+## 12 · Critiques (Mayank)
+Eleven peer critiques shaped this term. We accepted five: all-seed evaluation, speed, a guided path, better judges, and a check that we don't copy training sprites. We rejected one: speed on other spreadsheet apps doesn't matter, because Google Sheets is the product. Every idea went through the same loop: train, judge on fixed prompts, look at the pictures, then decide. **[Team: one sentence on meetings and who owned what.]**
+
+## 13 · AI, IP, next (Mayank)
+A coding agent ran our experiments around the clock, and AI graders made blind reviews affordable. What didn't work: confident wrong claims, like a misreported speedup, which our checks caught. **[Team: our own AI experience.]** Our training sprites are licensed for training only, so they never enter our public repo. Our lessons: data, not model size, was the ceiling, and fewer formulas isn't automatically faster. In SE 490 we go bigger, with Mural painting whole scenes on the same compiler. Thanks for watching.
+
+## Sources
+- Naming 54 → 67%, clear shapes 22 → 46%, per-generation chart: `e1_v3.json`, `e1_v4s.json`, `e1_v4skd256_g3.json`, `e1_v4skd256m_g3.json`, `e1_v4skd256mtl_g3.json` (VLM judge, 187 prompts × 8 seeds).
+- Blind review 36 → 61%: `bank_blind_base3.json` (MP2 Mosaic 3 vs Mosaic 5, 744 prompts × 8 seeds × 3 models); Mosaic 5 → 6: `bank_blind_base_m.json` (58 → 62%); 1M vs 2M: `bank_blind_base_m2.json`.
+- Formulas 493,532 → 18,097 and timings 378 s / 32.3 s / ~10 s, 12,012-formula build: `latency_browser_v4mm_vs_v3.json`, `latency_browser_v4skd256_mm.json`, docs/09 (Studio cost entry).
+- Size 1.3× → 4.1×: `e1_v3.json`, `e1_v4skd256mtl_g3.json` (`size_giant_over_tiny_area`).
+- Near-copies 0.7%: `e1_v4skd256mtl_g3.json` (`neardup_share_lt5pct` 0.0074).
+- Replay video: `docs/slides/mp3/img/replay.json` (values read back from the v3 sheet).

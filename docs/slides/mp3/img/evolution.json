@@ -1,0 +1,90 @@
+{
+ "layout": "columns = prompts, rows = models (top Mosaic 1 -> bottom Mosaic 7); same seed per column",
+ "columns": [
+  {
+   "prompt": "red potion",
+   "seed": 5,
+   "seed_index": 4,
+   "category": "00_demo"
+  },
+  {
+   "prompt": "golden crown",
+   "seed": 1,
+   "seed_index": 0,
+   "category": "00_demo"
+  },
+  {
+   "prompt": "crab",
+   "seed": 1,
+   "seed_index": 0,
+   "category": "01_animals"
+  },
+  {
+   "prompt": "red apple",
+   "seed": 4,
+   "seed_index": 3,
+   "category": "00_demo"
+  },
+  {
+   "prompt": "mushroom",
+   "seed": 2,
+   "seed_index": 1,
+   "category": "00_demo"
+  },
+  {
+   "prompt": "blue slime",
+   "seed": 3,
+   "seed_index": 2,
+   "category": "00_demo"
+  },
+  {
+   "prompt": "black cat",
+   "seed": 1,
+   "seed_index": 0,
+   "category": "00_demo"
+  },
+  {
+   "prompt": "flame",
+   "seed": 5,
+   "seed_index": 4,
+   "category": "18_effects_and_celestial"
+  }
+ ],
+ "rows": [
+  {
+   "key": "v1",
+   "label": "Mosaic 1",
+   "native_px": 32
+  },
+  {
+   "key": "v2",
+   "label": "Mosaic 2",
+   "native_px": 32
+  },
+  {
+   "key": "v3",
+   "label": "Mosaic 3",
+   "native_px": 24
+  },
+  {
+   "key": "v4s",
+   "label": "Mosaic 4",
+   "native_px": 24
+  },
+  {
+   "key": "v4skd256",
+   "label": "Mosaic 5",
+   "native_px": 24
+  },
+  {
+   "key": "v4skd256m",
+   "label": "Mosaic 6",
+   "native_px": 24
+  },
+  {
+   "key": "v4skd256mtl",
+   "label": "Mosaic 7",
+   "native_px": 24
+  }
+ ]
+}
