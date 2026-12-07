@@ -391,6 +391,10 @@ def format_prompt(cl: Client, wb: Workbook, gid: int, pixel=PIXEL) -> dict:
         reqs.append({"repeatCell": {"range": grid(sr, scol, 1, 1), "cell": {"userEnteredFormat": {
             "backgroundColor": rgb("#fff6d6"), "horizontalAlignment": "LEFT"}},
             "fields": "userEnteredFormat(backgroundColor,horizontalAlignment)"}})
+        n_steps = st.get("steps", 64)
+        reqs.append({"setDataValidation": {"range": grid(sr, scol, 1, 1), "rule": {   # D-69 replay: a step dropdown
+            "condition": {"type": "ONE_OF_LIST", "values": [{"userEnteredValue": str(i)} for i in range(1, n_steps + 1)]},
+            "strict": True, "showCustomUi": True, "inputMessage": f"Pick a step 1-{n_steps} to replay the drawing"}}})
     cl.batch_update(reqs)
     # read back the achieved sizes (display corner, and the last thumbnail's corner when there is a filmstrip)
     out = {"requested_px": pixel, "grids": len(sp["grids"]), "cf_rules": len(sp["classes"])}

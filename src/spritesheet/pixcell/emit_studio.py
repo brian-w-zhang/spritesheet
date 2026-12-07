@@ -198,7 +198,8 @@ def emit_studio(wb: Workbook, cfg, L: int, T: int, S: int, render: bool, r_top: 
     info = {"film": film, "cands": cands, "partial": {"r0": rs, "c0": cs0, "n": NPX, "label_row": r_heat},
             "heat": {"r0": rs, "c0": ch0, "n": NPX}, "cert_cell": cert_cell, "sel_cell": (r_insp + 1, 2),
             "word_rows": (r_words + 1, L),
-            "title_rows": [r_top, r_cert, r_insp, r_cand - 1, r_words, r_heat - 1], "mask_class": MASK}
+            "title_rows": [r_top, r_cert, r_insp, r_cand - 1, r_words, r_heat - 1], "mask_class": MASK,
+            "steps": NP}
     wb.meta["studio"] = info
     wb.meta["mask_class"] = MASK
     wb.meta["mask_colour"] = MASK_COLOUR
