@@ -4,7 +4,7 @@ SpriteSheet has two model families, Mosaic and Mural, and Mural 4 is a new kind 
 
 | | Mosaic (sprites) | Mural 1–3 (scenes from tiles) | Mural 4 (pixel-art painter, in progress) |
 |---|---|---|---|
-| Output | 24×24 sprite | 96×96 scene | 128×128 pixel-art picture |
+| Output | 24×24 sprite | 96×96 scene | 64×64 pixel-art picture (128×128 next) |
 | Token | a 3×3 pixel patch (1,024 learned) | an 8×8 tile (115, drawn by us in code) | an 8×8 pixel patch (learned) |
 | Grid | 8×8 = 64 tokens | 12×12 = 144 tokens | 16×16 = 256 tokens |
 | Training data | ~1M captioned sprites (distilled from a teacher) | a scene generator we wrote (unlimited, captioned) | CC0 public-domain art (Cleveland Museum of Art) + teacher drawings |
@@ -40,7 +40,7 @@ SpriteSheet has two model families, Mosaic and Mural, and Mural 4 is a new kind 
 
 Instead of hand-drawn tiles, Mural 4 **learns its tiles from real pictures**, the same way Mosaic learned its 3×3 patches from sprites.
 
-- **Target.** 128×128 output, which is a 16×16 grid of learned 8×8 patches (256 picks). The tokenizer (plain patches, palette plus colour-free shapes as in Mosaic 4, or a larger codebook) is chosen by measuring reconstruction error on the data before training.
+- **Target.** 64×64 output: a 16×16 grid of learned 4×4 patches (256 picks, 1,024 codes, 64 colours). The tokenizer test (docs/09) chose this: 8×8 patches at 128 px rebuild pictures at mean RGB error 17.0, 4×4 patches at 12.9, and palette alone at 7–8. 128×128 with 4×4 patches (1,024 picks) is the follow-up.
 - **Art data.** CC0 public-domain artworks from the Cleveland Museum of Art Open Access API (`scripts/mural4_fetch_art.py`). Near-greyscale images are skipped. Images are kept only as 160 px thumbnails in `data/raw/mural4/`, which is never committed. The Art Institute of Chicago's image server refuses scripted downloads, so it is not used.
 - **Teacher data, for range.** SD-Turbo draws "pixel art of …" for thousands of combinatorial prompts across nature, animals, places, interiors, objects, people, fantasy, space and abstract (`src/spritesheet/mural4/teacher.py`).
 - **Captions.** For the art: museum metadata, optionally rewritten as one-line descriptions by a local vision-language model. For the teacher drawings: their prompts.

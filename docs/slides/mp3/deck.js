@@ -153,6 +153,12 @@
     const h = el("seed-labels"); if (!h) return; const body = h.parentElement;
     for (let k = 0; k < 7; k++) H(body, `<b>Mosaic ${k + 1}</b>`, 0, 170 + 5 + 77 * k + 26, 100, "rowlab");
   })();
+  // ---------- 9: replay labels ----------
+  (function () {
+    const h = el("replay-labels"); if (!h) return; const body = h.parentElement, sc = 1000 / 2066;
+    H(body, "<b>Sprite so far</b>", 0, 170 + 150 * sc, 130, "rowlab"); H(body, "<b>Where it looked</b>", 0, 170 + (346 + 150) * sc, 130, "rowlab");
+    [4, 16, 28, 40, 52, 64].forEach((k, i) => H(body, "step " + k, 150 + i * 346 * sc, 146, 336 * sc, "collab"));
+  })();
   // ---------- 7: size row labels ----------
   (function () {
     const h = el("size-labels"); if (!h) return; const body = h.parentElement, sc = 660 / 646;

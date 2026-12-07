@@ -1,0 +1,267 @@
+{
+ "sheet": "v3",
+ "model": "artifacts/model/v4s_kd256mtl_sheet_mm",
+ "prompt": "a red potion",
+ "seed": 5,
+ "steps": 64,
+ "all_frames_match_sheet_sprite": true,
+ "log": [
+  {
+   "step": 1,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 2,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 3,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 4,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 5,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 6,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 7,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 8,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 9,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 10,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 11,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 12,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 13,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 14,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 15,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 16,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 17,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 18,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 19,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 20,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 21,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 22,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 23,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 24,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 25,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 26,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 27,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 28,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 29,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 30,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 31,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 32,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 33,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 34,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 35,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 36,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 37,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 38,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 39,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 40,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 41,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 42,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 43,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 44,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 45,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 46,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 47,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 48,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 49,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 50,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 51,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 52,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 53,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 54,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 55,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 56,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 57,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 58,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 59,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 60,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 61,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 62,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 63,
+   "partial_matches_full_sprite": true
+  },
+  {
+   "step": 64,
+   "partial_matches_full_sprite": true
+  }
+ ],
+ "time": "2026-12-07 18:45"
+}

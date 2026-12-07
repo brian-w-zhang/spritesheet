@@ -212,14 +212,18 @@ Append-only. Format: `D-NN · date · decision · why · alternatives rejected`.
     Captions drop whole trailing phrases to stay within 12 words. `detect.attrs_of` reads back counts, castle widths, hills and what stands on them; `adherence` scores count, size, hill and subject2 only when the caption names them. `eval_mural.py` adds 10 fixed probes (PROBE3).
   - *Why:* a gallery review of Mural 2 found its scenes reliable but plain: about 60% sky, the same horizon, one small subject, and counts and second subjects ignored. Everything here uses the existing 115 tile tokens and vocabulary, so Mural 3 is a fine-tune of Mural 2 and the sheet layout is unchanged.
   - *Check:* the generator scores 0.9997 adherence (hill 0.99, everything else 1.0) on 3,000 scenes against 0.31 for shuffled captions, with 0 broken structures. The first detector chose the ground level by majority vote and failed when a hill covered half the land (hill 0.62); it now uses the lowest surface.
-- **D-68 · 2026-12-07 · Mural 4: learn the tiles from real pictures (CC0 art + a teacher model), 128×128.**
+- **D-68 · 2026-12-07 · Mural 4: learn the tiles from real pictures (CC0 art + a teacher model), 64×64 with 4×4 patches (first run).**
   - *What:* Mural keeps its name; Mural 4 is a new generation, not a new family (the owner rejected "Mirage"). Instead of hand-drawn tiles and a procedural generator, Mural 4 learns a patch vocabulary from images:
     - CC0 public-domain artworks from the Cleveland Museum of Art Open Access API, kept as 160 px thumbnails, near-greyscale skipped;
     - SD-Turbo drawings of "pixel art of …" for thousands of combinatorial prompts;
-    - output 128×128 = 16×16 tokens of 8×8 patches, with the tokenizer chosen by measured reconstruction error;
+    - output 64×64 = 16×16 tokens of learned 4×4 patches (1,024 codes, 64 colours). The tokenizer test (docs/09) measured 8×8 patches at 128 px at error 17.0 vs 12.9 for 4×4 at 64 px; 128 px with 4×4 patches (1,024 picks, ~4× the redraw time) is the follow-up run;
     - a fixed 1,000-prompt held-out eval set.
   - *Why:* a gallery review showed Mural 1–3 scenes all look alike. The generator's few dozen tiles and layouts are the ceiling, and more hand-drawn tiles or a new viewpoint (Kenney's platformer tiles, top-down) would still read as a game level. The owner wants varied, painterly pixel art from almost any prompt, and that needs real image data.
   - *Rejected:*
     - the owner's LimeZu Modern Interiors/Exteriors: their licence forbids redistribution, and the weights and public sheet would contain the tile pixels;
     - Art Institute of Chicago images: the IIIF server returns 403 to scripted clients, and we don't disguise the client.
   - *Licences:* the art is CC0. SD-Turbo is used under its licence, and its drawings are training data only. Neither raw images nor teacher drawings are committed (`data/raw/`).
+- **D-69 · 2026-12-07 · Studio replay: a step dropdown, and a replay video read back from the sheet.**
+  - *What:* the Studio "patch #" cell gets a data-validation dropdown (1 … number of steps; `sheets.py` formatter, `emit_studio` reports `steps`). Changing it redraws "the sprite up to this patch" and the attention heat map. `scripts/studio_replay.py` steps the live sheet through every step via the API, reads both panels back at each step, checks each frame against the sheet's own finished sprite, and renders frames + an MP4 for the slides (with a third "overlay" panel that tints the sprite by the read-back attention).
+  - *Why:* the owner asked to watch the patches appear one by one, ideally automatically. Pure formulas can't animate: Sheets has no timer, and the fastest volatile recalc (NOW) is once a minute. A dropdown is the closest to a slider; the video shows the real sheet's values step by step.
+  - *Rejected:* iterative-calculation counters (a checkbox that increments itself) change a spreadsheet-wide setting and only step once per edit anyway; Apps Script timers break the pure-formula rule.

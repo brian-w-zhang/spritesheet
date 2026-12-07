@@ -106,16 +106,14 @@
 </section>
 
 <!-- 9 · studio -->
-<section class="slide" data-tab="Studio" data-ref="Prompt!B89" data-f="=28   ← pick a step 1–64; the panels redraw in about 1.5 s">
+<section class="slide" data-tab="Studio" data-ref="Prompt!B89" data-f="=28   ← a 1–64 dropdown: pick a step, the panels redraw in about 1.5 s">
   <div class="body">
     <h2>Studio: <em>watch it draw</em></h2>
-    <p class="sub">Under the sprite: the drawing step by step, how sure it was, and where it looked.</p>
-    <img class="abs frame" src="img/studio_film.jpg" style="left:0;top:140px;width:720px">
-    <img class="abs frame" src="img/studio_inspector.jpg" style="left:760px;top:140px;width:680px">
-    <div class="step" style="left:0;top:480px;width:340px"><b>1 · Filmstrip</b>The sprite after 8, 16, … 64 patches.</div>
-    <div class="step" style="left:360px;top:480px;width:340px"><b>2 · Certainty</b>How sure it was at each of the 64 steps.</div>
-    <div class="step acc" style="left:760px;top:640px;width:680px"><b>3 · Pick a step (1–64)</b>The top 5 shapes it weighed, which words it listened to, and a heat map of where it looked.</div>
-    <p class="note abs" style="left:0;top:600px;width:700px">Still pure formulas. On real Google Sheets the panels match our Python reference.</p>
+    <p class="sub">Pick a step from 1 to 64. The sheet shows the sprite so far and where the model looked.</p>
+    <div id="replay-labels"></div>
+    <img class="pix abs" src="img/replay_strip.png" style="left:150px;top:170px;width:1000px">
+    <p class="note abs" style="left:150px;top:530px;width:1000px">"a red potion", seed 5 on the live Mosaic 7 sheet. At every step we set the dropdown through the API and read both panels back from Google Sheets; all 64 frames match the sheet's finished sprite. Bottom row tints each pixel by the attention it got; the blue box is the patch being picked.</p>
+    <div class="step acc" style="left:150px;top:610px;width:1000px"><b>Why a dropdown, not an animation</b>Formulas have no timer: the fastest automatic recalculation in Sheets is once a minute. So the sheet steps on demand, and the video plays the steps.</div>
   </div>
 </section>
 
