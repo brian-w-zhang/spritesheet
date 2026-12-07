@@ -1,0 +1,46 @@
+{
+ "model": "trained",
+ "sheet": "probe",
+ "cases": [
+  {
+   "prompt": "a cabin in the forest",
+   "seed": 1,
+   "patch": 40,
+   "sprite_match": true,
+   "top5_match": true,
+   "max_abs_err": 6.439293542825908e-15,
+   "grids_match": true,
+   "error_cells": 0,
+   "studio_lag_s": 2.5,
+   "sprite_s": 45.1
+  },
+  {
+   "prompt": "a castle by the lake at night",
+   "seed": 1,
+   "patch": 100,
+   "sprite_match": true,
+   "top5_match": true,
+   "max_abs_err": 2.6645352591003757e-15,
+   "grids_match": true,
+   "error_cells": 0,
+   "studio_lag_s": 2.4,
+   "sprite_s": 41.2
+  },
+  {
+   "prompt": "a tent under the stars",
+   "seed": 2,
+   "patch": 75,
+   "sprite_match": true,
+   "top5_match": true,
+   "max_abs_err": 3.1086244689504383e-15,
+   "grids_match": true,
+   "error_cells": 0,
+   "studio_lag_s": 1.3,
+   "sprite_s": 50.6
+  }
+ ],
+ "patch_edit_s": 1.6,
+ "pass": true,
+ "time": "2026-12-07 18:04",
+ "note": "Mural 3 (artifacts/model/mural3_sheet) on the probe sheet, 2026-12-07; copied from the verifier's default output file, which was restored. API-polled times are not user-facing latency."
+}

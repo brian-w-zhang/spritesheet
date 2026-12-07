@@ -1287,3 +1287,9 @@ The paired difference is +0.009 [−0.005, 0.022]. The 2M student was better on 
   By eye, 8×8 patches smear faces and foliage into blocks. Patch size, not codebook size, sets the ceiling.
 - **Decision:** Mural 4 v1 uses 64×64 with 4×4 learned patches (256 tokens, the budget we planned). 128×128 at 4×4 means 1,024 sequential picks, about 4× the redraw time in Sheets and in training, so it is the next run if the owner wants size over speed.
 - **Training speed:** 192 wide × 6 layers runs at 1.4 s/step while sharing the GPU with the teacher, too slow for tonight. The first run uses 128 wide × 5 layers.
+
+### Mural 3 on real Google Sheets (2026-12-07) [metrics/parity_sheets_mural3_probe.json, studio_sheet_mural3_probe.json]
+- Pushed `mural3_sheet` to the probe sheet: 371 requests, 42 MB, inert push then activation. The push's own render check ("a castle on a hill", seed 1) matched the reference.
+- **A4:** every read-back prompt matched the Python reference pixel for pixel.
+- **Studio:** 3/3 cases match (sprite, top-5 and grids), max abs error ≤ 6.4e-15, 0 error cells; a patch edit recalculates the panels in 1.6 s.
+- The probe sheet now carries Mural 3. The browser redraw timing on the slide (7 s warm) is still Mural 2's measurement (same architecture and formula count).

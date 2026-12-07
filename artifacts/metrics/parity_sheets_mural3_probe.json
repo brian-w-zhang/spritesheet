@@ -1,0 +1,40 @@
+{
+ "model": "trained",
+ "sheet": "probe",
+ "guidance": 0.0,
+ "tau": 0.8,
+ "cases": [
+  {
+   "prompt": "a red potion",
+   "seed": 1,
+   "match": true,
+   "first_consistent_s": 48.5,
+   "stable_s": 51.0
+  },
+  {
+   "prompt": "a frog",
+   "seed": 3,
+   "match": true,
+   "first_consistent_s": 46.7,
+   "stable_s": 48.6
+  },
+  {
+   "prompt": "a fox",
+   "seed": 2,
+   "match": true,
+   "first_consistent_s": 34.8,
+   "stable_s": 37.0
+  },
+  {
+   "prompt": "a mushroom",
+   "seed": 1,
+   "match": true,
+   "first_consistent_s": 48.3,
+   "stable_s": 50.2
+  }
+ ],
+ "all_match": true,
+ "n": 4,
+ "time": "2026-12-07 18:01",
+ "note": "Mural 3 (artifacts/model/mural3_sheet) on the probe sheet, 2026-12-07; copied from the verifier's default output file, which was restored. API-polled times are not user-facing latency."
+}
