@@ -212,3 +212,14 @@ Append-only. Format: `D-NN · date · decision · why · alternatives rejected`.
     Captions drop whole trailing phrases to stay within 12 words. `detect.attrs_of` reads back counts, castle widths, hills and what stands on them; `adherence` scores count, size, hill and subject2 only when the caption names them. `eval_mural.py` adds 10 fixed probes (PROBE3).
   - *Why:* a gallery review of Mural 2 found its scenes reliable but plain: about 60% sky, the same horizon, one small subject, and counts and second subjects ignored. Everything here uses the existing 115 tile tokens and vocabulary, so Mural 3 is a fine-tune of Mural 2 and the sheet layout is unchanged.
   - *Check:* the generator scores 0.9997 adherence (hill 0.99, everything else 1.0) on 3,000 scenes against 0.31 for shuffled captions, with 0 broken structures. The first detector chose the ground level by majority vote and failed when a hill covered half the land (hill 0.62); it now uses the lowest surface.
+- **D-68 · 2026-12-07 · Mural 4: learn the tiles from real pictures (CC0 art + a teacher model), 128×128.**
+  - *What:* Mural keeps its name; Mural 4 is a new generation, not a new family (the owner rejected "Mirage"). Instead of hand-drawn tiles and a procedural generator, Mural 4 learns a patch vocabulary from images:
+    - CC0 public-domain artworks from the Cleveland Museum of Art Open Access API, kept as 160 px thumbnails, near-greyscale skipped;
+    - SD-Turbo drawings of "pixel art of …" for thousands of combinatorial prompts;
+    - output 128×128 = 16×16 tokens of 8×8 patches, with the tokenizer chosen by measured reconstruction error;
+    - a fixed 1,000-prompt held-out eval set.
+  - *Why:* a gallery review showed Mural 1–3 scenes all look alike. The generator's few dozen tiles and layouts are the ceiling, and more hand-drawn tiles or a new viewpoint (Kenney's platformer tiles, top-down) would still read as a game level. The owner wants varied, painterly pixel art from almost any prompt, and that needs real image data.
+  - *Rejected:*
+    - the owner's LimeZu Modern Interiors/Exteriors: their licence forbids redistribution, and the weights and public sheet would contain the tile pixels;
+    - Art Institute of Chicago images: the IIIF server returns 403 to scripted clients, and we don't disguise the client.
+  - *Licences:* the art is CC0. SD-Turbo is used under its licence, and its drawings are training data only. Neither raw images nor teacher drawings are committed (`data/raw/`).

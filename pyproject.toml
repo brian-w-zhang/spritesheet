@@ -28,3 +28,10 @@ packages = ["src/spritesheet"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[dependency-groups]
+teacher = [
+    "accelerate>=1.16.0",
+    "diffusers>=0.43.0",
+    "mlx-vlm>=0.8.4",
+]
