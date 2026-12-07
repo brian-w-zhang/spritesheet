@@ -63,7 +63,7 @@ def emit_studio(wb: Workbook, cfg, L: int, T: int, S: int, render: bool, r_top: 
     # row 1: patch #, token t+1 (Score row), attention row n+1, max, Z, picked code, p(picked), rank
     sel = "Studio!$A$1"
     wb.add_block("Studio.sel", St, 1, 1, 1, 8)
-    wb.set(St, 1, 1, f"=MAX(1,MIN({NP},INT({SEL_IN})))")
+    wb.set(St, 1, 1, f'=MAX(1,MIN({NP},INT(VALUE({SEL_IN}&""))))')   # D-69: the dropdown stores "01".."64" as text
     wb.set(St, 1, 2, f"=$A$1+{S}")                           # Score / Codes row (1-based) of the picked shape
     wb.set(St, 1, 3, f"=$A$1+{S + L - 1}")                   # attention row (1-based) whose output picked it
     TI = wb.add_block("Studio.tidx", St, 3, 1, 1, T)          # constant 1..T (one-hot row selector)
@@ -157,7 +157,7 @@ def emit_studio(wb: Workbook, cfg, L: int, T: int, S: int, render: bool, r_top: 
 
     label(r_insp, 2, f"Look inside one {unit}: type a {unit} number (1 = top-left, {Gd} = top-right, {NP} = bottom-right)")
     label(r_insp + 1, 1, f"{unit} #")
-    wb.set(P, r_insp + 1, 2, float(DEFAULT_PATCH if S else (2 * Gd // 3) * Gd + Gd // 3 + 1))
+    wb.set(P, r_insp + 1, 2, Text("%02d" % (DEFAULT_PATCH if S else (2 * Gd // 3) * Gd + Gd // 3 + 1)))
     wb.set(P, r_insp + 2, 2, f'="It picked {shape_w} "&Studio!$F$1&" with "&INT(100*Studio!$G$1+0.5)&"% probability, '
                              f'its #"&Studio!$H$1&" choice (the seed\'s random noise decides between close options)"')
     label(r_cand - 1, 2, f"The {CAND} shapes it weighed most, drawn in this sprite's colours" if Pal is not None
