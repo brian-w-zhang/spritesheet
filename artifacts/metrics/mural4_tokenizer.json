@@ -1,0 +1,9 @@
+{
+ "palette64": 7.67,
+ "plain-1024": 16.98,
+ "plain-4096": 16.4,
+ "slots8-1024": 20.04,
+ "n_train": 403,
+ "n_test": 72,
+ "note": "mean absolute RGB error (0-255) on held-out pictures at 128x128; lower is better"
+}

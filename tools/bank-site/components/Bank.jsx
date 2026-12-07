@@ -147,48 +147,45 @@ export default function Bank() {
   return (
     <>
       <div className="bar"><span className="ref">Bank!A1</span><span className="fx">fx</span>
-        <span className="f">=GENERATE(prompt, seed)   ← the same sprites the Google Sheets draw, computed headless</span>
-        <a className="atlas-link" href="/atlas">Open the atlas: everything on one zoomable sheet →</a></div>
+        <span className="f">=GENERATE(prompt, seed)</span>
+        <a className="atlas-link" href="/atlas">Atlas view →</a></div>
       <section className="intro">
         <div>
-          <h1>SpriteSheet generation bank</h1>
+          <h1>Generation bank</h1>
           <p>
-            Every sprite here was drawn by one of our text-to-image models built to run as <strong>native Google Sheets
-            formulas</strong>: the same model, the same seed, the same pixels as the sheet, computed in Python for speed.
-            {nP && models ? <> <strong>{nP.toLocaleString()} prompts × 8 seeds × {Object.keys(models).length} models.</strong></> : null}
-            {" "}Agents reviewed every Mosaic 1–3 row by eye; blue borders mark the seeds they rated good. Mosaic 4–7 (MP3) were
-            compared in blind all-seed reviews instead (results in the repo).
+            Every sprite our spreadsheet models drew{nP && models ? <>: <strong>{nP.toLocaleString()} prompts × 8 seeds × {Object.keys(models).length} models</strong></> : null}.
+            Same model, seed and pixels as the Google Sheet, computed in Python.
           </p>
         </div>
         <div className="legend">
-          <span><i className="sw" style={{ borderColor: "var(--sel)" }} /> reviewer rated this seed good</span>
-          <span><i className="sw" style={{ borderColor: "#c9c5cf" }} /> best seed for the row (by the current sort)</span>
-          <span><i className="sw" style={{ borderColor: "var(--star)" }} /> your star (click a sprite; saved in this browser)</span>
+          <span title="Mosaic 1–3 rows were reviewed by eye; Mosaic 4–7 went through blind all-seed reviews instead"><i className="sw" style={{ borderColor: "var(--sel)" }} /> rated good</span>
+          <span><i className="sw" style={{ borderColor: "#c9c5cf" }} /> best seed</span>
+          <span title="Click a sprite to star it; saved in this browser"><i className="sw" style={{ borderColor: "var(--star)" }} /> your star</span>
         </div>
       </section>
-      {models && <section className="gensec">
-        <h2>The models</h2>
-        <p>Mosaic is the sprite-model family; Mural, our scene model, is in <a href="/atlas">the atlas</a>. Each whole number is a new strategy; Mini / Small / Large is width; .1 is the same recipe on more data. Newest first.</p>
+      {models && <details className="gensec">
+        <summary>About the {Object.keys(models).length} models</summary>
+        <p>Mosaic draws sprites; Mural draws scenes (in the <a href="/atlas">atlas</a>). A whole number is a new strategy, Mini / Small / Large is width, and .1 is the same recipe on more data.</p>
         <dl className="gens">{Object.keys(models).map((k) => (
           <div key={k}><dt>{models[k].label}</dt><dd>{models[k].desc}</dd></div>))}</dl>
-      </section>}
+      </details>}
 
       <div className="controls"><div className="in">
         <label>View <select value={view} onChange={(e) => setView(e.target.value)}>
-          <option value="rows">One row per prompt</option><option value="short">Shortlist (slide-worthy)</option>
-          <option value="picks">Every seed rated good</option><option value="grid">All sprites</option><option value="stars">Your stars</option></select></label>
+          <option value="rows">By prompt</option><option value="short">Shortlist</option>
+          <option value="picks">Rated good</option><option value="grid">All sprites</option><option value="stars">Starred</option></select></label>
         <label>Model <select value={mk} onChange={(e) => setMk(e.target.value)}>
           <option value="all">All models</option>
           {models && Object.keys(models).map((k) => <option key={k} value={k}>{models[k].label}</option>)}</select></label>
         <label>Sort <select value={sort} onChange={(e) => setSort(e.target.value)}>
-          <option value="verdict">Reviewer verdict</option><option value="group">Noun, with its variants</option>
-          <option value="score">CLIP score</option><option value="n_train">Most training data</option>
-          <option value="prompt">Prompt A–Z</option><option value="worst">Worst CLIP score</option></select></label>
+          <option value="verdict">Verdict</option><option value="group">Noun + variants</option>
+          <option value="score">CLIP score</option><option value="n_train">Training data</option>
+          <option value="prompt">A–Z</option><option value="worst">Lowest CLIP</option></select></label>
         <label>Category <select value={cat} onChange={(e) => setCat(e.target.value)}>
           <option value="">All</option>{cats.map((c) => <option key={c} value={c}>{catName(c)}</option>)}</select></label>
         <label>Adjective <select value={ax} onChange={(e) => setAx(e.target.value)}>
           {AXES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
-        <input type="search" placeholder="Filter prompts, e.g. potion" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Filter prompts" />
+        <input type="search" placeholder="Search prompts" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Filter prompts" />
         <button onClick={exportStars} disabled={!stars.size}>Export stars</button>
         <span className="count">{models ? `${items.length.toLocaleString()} ${view === "rows" ? "prompts" : "sprites"} · ${stars.size} starred` : ""}</span>
       </div></div>
@@ -225,9 +222,8 @@ export default function Bank() {
         <div ref={sentinel} style={{ height: 1 }} />
       </main>
       <footer>
-        Team Whiplash · SE 390 · University of Waterloo. Models, compiler and this bank:{" "}
-        <a href="https://github.com/brian-w-zhang/spritesheet">github.com/brian-w-zhang/spritesheet</a>. Training data is
-        licensed and is not shown here; every image on this page is our models' output.
+        Team Whiplash · SE 390, University of Waterloo · <a href="https://github.com/brian-w-zhang/spritesheet">GitHub</a>.
+        Only model output is shown; the licensed training data is not.
       </footer>
     </>
   );

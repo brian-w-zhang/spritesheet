@@ -1,0 +1,9 @@
+{
+ "palette64": 7.82,
+ "plain-1024": 15.36,
+ "plain-2048": 15.0,
+ "n_train": 518,
+ "n_test": 92,
+ "size": 96,
+ "patch": 6
+}

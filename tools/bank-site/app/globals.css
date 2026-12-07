@@ -25,11 +25,11 @@ button, select, input { font: inherit; color: inherit; }
 .bar .fx { font-style: italic; font-family: Georgia, serif; color: var(--faint); }
 .bar .f { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-.intro { max-width: 1240px; margin: 0 auto; padding: 48px 24px 24px; display: grid; grid-template-columns: 1fr 360px; gap: 40px; align-items: end; }
-.intro h1 { margin: 0; font: 650 56px/1 var(--sans); letter-spacing: -0.035em; }
-.intro p { margin: 18px 0 0; max-width: 64ch; font-size: 18px; color: var(--muted); }
+.intro { max-width: 1240px; margin: 0 auto; padding: 40px 24px 20px; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; }
+.intro h1 { margin: 0; font: 650 44px/1 var(--sans); letter-spacing: -0.03em; }
+.intro p { margin: 14px 0 0; max-width: 60ch; font-size: 16px; color: var(--muted); text-wrap: pretty; }
 .intro p strong { color: var(--ink); font-weight: 500; }
-.legend { font-size: 13px; color: var(--muted); display: grid; gap: 6px; }
+.legend { font-size: 13px; color: var(--muted); display: flex; gap: 16px; }
 .legend span { display: inline-flex; align-items: center; gap: 8px; }
 .sw { width: 14px; height: 14px; border: 2px solid; display: inline-block; }
 
@@ -54,7 +54,9 @@ main { max-width: 1240px; margin: 0 auto; padding: 8px 24px 80px; }
 .set { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .set .lab { width: 118px; flex: none; font: 600 12.5px var(--sans); color: var(--ink); white-space: nowrap; cursor: help; }
 .gensec { max-width: 1240px; margin: 0 auto; padding: 0 24px 20px; }
-.gensec h2 { margin: 0; font: 600 15px var(--sans); }
+.gensec summary { cursor: pointer; font: 500 13px var(--sans); color: var(--muted); width: max-content; }
+.gensec summary:hover { color: var(--ink); }
+.gensec[open] summary { margin-bottom: 6px; }
 .gensec p { margin: 4px 0 10px; font-size: 13px; color: var(--muted); }
 .gens { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 4px 24px; font-size: 12.5px; }
 .gens div { display: grid; grid-template-columns: 118px 1fr; gap: 8px; }

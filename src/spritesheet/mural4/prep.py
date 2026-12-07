@@ -41,7 +41,8 @@ def kmeans(x, k, iters=25, seed=0):
     return c.cpu().numpy()
 
 
-def assign(x, c, bs=65536):
+def assign(x, c, bs=None):
+    bs = bs or max(1024, 2 ** 25 // len(c))          # keep each distance block near 128 MB
     x = torch.as_tensor(x, dtype=torch.float32, device=DEV)
     c = torch.as_tensor(c, dtype=torch.float32, device=DEV)
     cc = (c * c).sum(1)
