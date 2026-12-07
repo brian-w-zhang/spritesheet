@@ -1,5 +1,20 @@
 # PROGRESS: SpriteSheet v32
 
+## Status 2026-12-07 (MP3 due tonight; reviews Dec 8)
+- **Deliverables:**
+  - deck cut to 8 slides (course limit 5–8): `docs/slides/mp3/index.html` and `slides.pdf`;
+  - 4-speaker script, ~4:24: the Notion page "MP3 video script (source of truth)", mirrored in `docs/slides/mp3/script.md`;
+  - yellow cells for the team: process sentence, own AI experience, licence choice, learner and human naming tests.
+- **Mural 3:** live on the probe sheet. The first render matches the reference (7.9 s). The A4 read-back and Studio check are running in `artifacts/runs/logs/mural3_chain.txt`.
+- **Bank site:** copy trimmed and the atlas carries Mural 1–3. Deployed to spritesheet-bank.vercel.app; redeploy after the latest edits.
+- **Mural 4 (D-68, in progress):** CC0 art (Cleveland) + SD-Turbo teacher data downloading and generating into `data/raw/mural4/`. Tokenizer chosen as 64×64 with 4×4 learned patches (docs/09). Next:
+  1. `uv run python -m spritesheet.mural4.prep`
+  2. `uv run python -m spritesheet.mural4.train --cfg '{"dm":128,"H":4,"mlp":384,"layers":5}' --steps 10000 --out artifacts/model/mural4`
+  3. evaluate on the 1,000 held-out prompts
+  4. export with `scripts/export_v3p.py --model artifacts/model/mural4`
+  5. local parity, then a sheet push
+- **Explainer:** `docs/12-mural.md`.
+
 Started 2026-11-04 ~00:30 EST (overnight `/goal` run). Updated after every milestone.
 
 ## Definition of done

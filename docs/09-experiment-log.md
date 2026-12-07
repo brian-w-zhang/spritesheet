@@ -1265,3 +1265,25 @@ The paired difference is +0.009 [−0.005, 0.022]. The 2M student was better on 
 - **Pixcell:** export via `scripts/export_v3p.py --dict <model>`; for mural2 this reproduced the probe-sheet weights exactly. Local parity: 3 prompts, 71 blocks, n_fail 0 on HyperFormula and LibreOffice, with 1 error cell per case as for mural1/2 (the Sheets-only SPARKLINE).
 - **Shipped:** the deck's Mural slide now uses mural3 (figure, 99.0% vs chance 30%, the "found and fixed, twice" story). The atlas shows Mural 1/2/3 on 208 prompts.
 - **Next:** push to the probe sheet; A4, Studio and browser timing for mural3.
+
+### Mural 4 groundwork: data sources and tokenizer choice (2026-12-07) [metrics/mural4_tokenizer*.json; figures/mural4_tokenizer.png; D-68]
+- **Why:** the owner judged Mural 1–3 scenes too similar and too game-like. Mural's ceiling is its generator's few dozen hand-drawn tiles, so Mural 4 learns its tiles from real pictures.
+- **Data:**
+  - **Art:** CC0 artworks from the Cleveland Museum of Art Open Access API, 160 px thumbnails, near-greyscale skipped (`scripts/mural4_fetch_art.py`). The Art Institute of Chicago's IIIF server returned 403 to our client, so we stopped rather than disguise it.
+  - **Teacher:** SD-Turbo draws "pixel art of …" for combinatorial prompts across 9 categories (`mural4/teacher.py`), at ~0.6–0.7 drawings/s on the M4.
+  - **Eval:** 1,000 held-out prompts (seed 999) are kept out of training.
+- **Tokenizer test:** mean absolute RGB error on held-out pictures, lower is better (`scripts/mural4_tokenizer_test.py`; small sample: ~400–520 train / 72–93 test pictures).
+
+  | Scheme | Error |
+  |---|---|
+  | Palette only (64 colours, no patch limit) | 7.2–7.9 |
+  | 8×8 patches at 128 px, 1,024 codes | 17.0 |
+  | 8×8 patches at 128 px, 4,096 codes | 16.4 |
+  | Mosaic-4-style 8 slots + 1,024 colour-free shapes | 20.0 |
+  | 6×6 patches at 96 px | 15.4 |
+  | **4×4 patches at 64 px, 1,024 codes** | **12.9** |
+  | 4×4 patches at 128 px (1,024 tokens) | 12.6 |
+
+  By eye, 8×8 patches smear faces and foliage into blocks. Patch size, not codebook size, sets the ceiling.
+- **Decision:** Mural 4 v1 uses 64×64 with 4×4 learned patches (256 tokens, the budget we planned). 128×128 at 4×4 means 1,024 sequential picks, about 4× the redraw time in Sheets and in training, so it is the next run if the owner wants size over speed.
+- **Training speed:** 192 wide × 6 layers runs at 1.4 s/step while sharing the GPU with the teacher, too slow for tonight. The first run uses 128 wide × 5 layers.
