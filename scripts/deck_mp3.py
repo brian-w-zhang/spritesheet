@@ -80,6 +80,11 @@ def numbers():
 if __name__ == "__main__":
     os.makedirs(IMG, exist_ok=True)
     d = {"lineup_prompts": sprites(), "mural_training_steps": mural_training(), **numbers()}
+    if os.path.exists(os.path.join(ROOT, "artifacts", "metrics", "mural3_eval_gen3.json")):
+        e3, e2g = M("mural3_eval_gen3.json"), M("mural2_eval_gen3.json")
+        d["mural3"] = {"adherence": e3["model_scores"]["overall"], "chance": e3["shuffled_captions_seed1"]["overall"],
+                       "broken": e3["model_scores"]["broken_per_scene"], "probes_mean": e3["mural3_probes_mean"],
+                       "mural2_same_set": e2g["model_scores"]["overall"], "mural2_probes_mean": e2g["mural3_probes_mean"]}
     if os.path.exists(os.path.join(ROOT, "artifacts", "metrics", "mural2_eval.json")):
         e = M("mural2_eval.json")
         d["mural"] = {"adherence": e["model_scores"]["overall"], "chance": e["shuffled_captions_seed1"]["overall"],

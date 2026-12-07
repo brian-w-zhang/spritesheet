@@ -15,13 +15,14 @@ sys.path.insert(0, os.path.join(ROOT, "src"))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import numpy as np  # noqa: E402
 
-from eval_mural import load, draw, FIG, HERO, COMPOSE  # noqa: E402
+from eval_mural import load, draw, FIG, HERO, COMPOSE, PROBE3  # noqa: E402
 from spritesheet.mural import detect, scene as S, tiles as TL  # noqa: E402
 from spritesheet.mural.train_mural import eval_set  # noqa: E402
 
 OUT = os.path.join(ROOT, "tools", "bank-site", "public", "data", "mural")
 MODELS = {"mural1": ("Mural 1", "First scene model: 30k steps; the generator never captioned trees beside a subject"),
-          "mural2": ("Mural 2", "Mural 1 + tree captions, 10k-step fine-tune; the build on the probe sheet")}
+          "mural2": ("Mural 2", "Mural 1 + tree captions, 10k-step fine-tune; the build on the probe sheet"),
+          "mural3": ("Mural 3", "Mural 2 fine-tuned 20k steps on the D-67 generator: hills, counts, two subjects, castle size")}
 # hand-written: in-distribution phrasings first, then a few the generator never writes (honest limits)
 FREE = ["a quiet village at dusk", "two houses in the snow at night", "a castle on a mountain", "a lighthouse at night",
         "a boat on the sea at sunset", "a tent in the desert", "a forest in the snow", "mountains by the lake",
@@ -39,12 +40,14 @@ def main():
     a = ap.parse_args()
     caps, _, _ = eval_set(600, 777)
     seen, prompts = set(), []
-    for p in FIG + [HERO] + [c for c, _ in COMPOSE] + FREE + caps:
-        if p not in seen and (len(prompts) < len(FIG) + 1 + len(COMPOSE) + len(FREE) + a.n_eval):
+    lead = FIG + [HERO] + [p for p, _ in PROBE3] + [c for c, _ in COMPOSE] + FREE
+    for p in lead + caps:
+        if p not in seen and len(prompts) < len(set(lead)) + a.n_eval:
             seen.add(p); prompts.append(p)
     os.makedirs(OUT, exist_ok=True)
     meta = {"prompts": prompts, "order": list(MODELS), "models": {}, "seeds": list(range(1, 9)),
-            "groups": {"figure": len(FIG) + 1, "compose": len(COMPOSE), "free": len(FREE), "held_out": len(prompts) - len(FIG) - 1 - len(COMPOSE) - len(FREE)},
+            "groups": {"figure": len(FIG) + 1, "probe3": len(PROBE3), "compose": len(COMPOSE), "free": len(FREE),
+                       "held_out": len(prompts) - len(set(lead))},
             "free_outside": FREE[-6:]}
     pal = ["#d8d4dd"] + list(TL.PALETTE)
     det = {}

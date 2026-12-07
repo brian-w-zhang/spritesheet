@@ -26,6 +26,10 @@ from spritesheet.mural.train_mural import adherence, eval_set, SNAP  # noqa: E40
 FIG = ["a castle at night", "a village in the snow", "a lighthouse by the sea at sunset", "a tent under the stars",
        "a boat on a lake", "a desert with mountains", "a cabin in the forest", "houses by the lake at dusk"]
 HERO = "a castle by the lake at night"
+# deck figure for Mural 3 (D-67): the generator's new abilities, seed 1, no picking
+FIG3 = ["a castle on a hill", "two boats on the lake", "a castle and a village", "a big castle at night",
+        "three houses in the snow", "a lighthouse by the sea at sunset", "a cabin next to a tent in the forest",
+        "two tents under the stars"]
 # subject + forest compositions (the first Mural generator never captioned trees beside another subject)
 COMPOSE = [("a cabin in the forest", "house"), ("a castle in the woods", "castle"), ("a tent in the forest at night", "tent"),
            ("a small house in a pine forest in the snow", "house"), ("a village in the forest", "village"),
@@ -50,6 +54,7 @@ def load(d):
     net = PatchGPT(cfg, wv)
     net.load_state_dict(torch.load(os.path.join(d, "model.pt"), map_location="cpu"))
     net.emb_noise = 0.0
+    net._src = os.path.relpath(d, ROOT)
     return net.eval(), cfg, T.load_vocab(os.path.join(d, "vocab.txt"))
 
 
@@ -79,10 +84,14 @@ def main():
     ap.add_argument("--tau", type=float, default=None)
     ap.add_argument("--figure", action="store_true")
     ap.add_argument("--tag", default="", help="suffix for the metrics file name")
+    ap.add_argument("--figure-only", action="store_true", help="skip the eval, only write the deck figure")
+    ap.add_argument("--fig3", action="store_true", help="use the Mural 3 figure prompts (FIG3)")
     a = ap.parse_args()
     net, cfg, vocab = load(a.model)
     tau = a.tau or cfg.get("tau") or 0.8
     Tn, Kp = cfg["T"], cfg["Kp"]
+    if a.figure_only:
+        return figure(net, vocab, tau, Tn, Kp, FIG3 if a.fig3 else FIG)
     caps, attrs, gen = eval_set(a.n, 777)
     rows = [score(caps, attrs, draw(net, vocab, caps, s, tau, Tn, Kp)) for s in range(1, a.seeds + 1)]
     model = {k: round(float(np.mean([r[k] for r in rows if r[k] is not None])), 4)
@@ -112,16 +121,21 @@ def main():
     json.dump(res, open(out, "w"), indent=1)
     print(json.dumps(res, indent=1))
     if a.figure:
+        figure(net, vocab, tau, Tn, Kp, FIG3 if a.fig3 else FIG)
+
+
+def figure(net, vocab, tau, Tn, Kp, fig):
+    if True:
         from PIL import Image
         img_dir = os.path.join(ROOT, "docs", "slides", "mp3", "img")
-        g = draw(net, vocab, FIG, 1, tau, Tn, Kp)
+        g = draw(net, vocab, fig, 1, tau, Tn, Kp)
         ims = [np.pad(TL.rgb(TL.render(x.reshape(S.G, S.G))), ((3, 3), (3, 3), (0, 0)), constant_values=255) for x in g]
         im = np.concatenate([np.concatenate(ims[:4], 1), np.concatenate(ims[4:], 1)], 0)
         Image.fromarray(im).resize((im.shape[1] * 3, im.shape[0] * 3), Image.NEAREST).save(os.path.join(img_dir, "mural_samples.png"))
         h = draw(net, vocab, [HERO], 1, tau, Tn, Kp)[0]
         hi = TL.rgb(TL.render(h.reshape(S.G, S.G)))
         Image.fromarray(hi).resize((hi.shape[1] * 4, hi.shape[0] * 4), Image.NEAREST).save(os.path.join(img_dir, "mural_hero.png"))
-        json.dump({"prompts": FIG, "hero": HERO, "seed": 1, "tau": tau},
+        json.dump({"prompts": fig, "hero": HERO, "seed": 1, "tau": tau, "model": getattr(net, "_src", None)},
                   open(os.path.join(img_dir, "mural_samples.json"), "w"), indent=1)
 
 

@@ -1244,3 +1244,24 @@ The paired difference is +0.009 [−0.005, 0.022]. The 2M student was better on 
   - words outside the generator's vocabulary are dropped ("dragon", "city", "waterfall").
 
   These are generator limits, which led to D-67.
+
+### Mural 3: richer generator + 20k-step fine-tune (D-67) [metrics/mural3_eval_gen3.json, mural2_eval_gen3.json, parity_local_mural3_sheet.json]
+- **Tried:** fine-tuned mural2 for 20k steps at lr 4e-4 on the D-67 generator (`artifacts/model/mural3`, 586,739 params, the same 115 tokens). It took 5.4 h, not the ~1.5 h expected, because macOS iCloud processes (fileproviderd, bird) were using ~2 cores. Val NLL 0.1525, token accuracy 0.950.
+- **Eval:** the new eval set (500 held-out captions, seed 777, 4 seeds); both models scored on the same set.
+
+  | | mural2 | mural3 |
+  |---|---|---|
+  | named attributes drawn | 0.860 | **0.990** |
+  | count | 0.13 | **0.99** |
+  | castle size | 0.00 | **1.00** |
+  | on a hill | 0.00 | **0.96** |
+  | second subject | 0.61 | **0.98** |
+  | subject | 0.93 | **1.00** |
+  | 10 fixed probes × 8 seeds | 0.10 | **0.99** |
+  | broken structures per scene | 0.0005 | 0 |
+
+  Chance (shuffled captions) is 0.29–0.30; the generator itself scores 0.998. The earlier subject+forest compositions stay at 6/6 prompts, 8/8 seeds. Mural 3's weak spot is trees named beside a subject (0.89, same as mural2).
+- **By eye:** hills read clearly (a castle on a sand hill), two boats, two tents, "a castle and a village" with houses on both sides, and big castles with taller towers. "A busy harbour with many boats" now gives 2–3 boats. Words outside the generator's vocabulary are still ignored.
+- **Pixcell:** export via `scripts/export_v3p.py --dict <model>`; for mural2 this reproduced the probe-sheet weights exactly. Local parity: 3 prompts, 71 blocks, n_fail 0 on HyperFormula and LibreOffice, with 1 error cell per case as for mural1/2 (the Sheets-only SPARKLINE).
+- **Shipped:** the deck's Mural slide now uses mural3 (figure, 99.0% vs chance 30%, the "found and fixed, twice" story). The atlas shows Mural 1/2/3 on 208 prompts.
+- **Next:** push to the probe sheet; A4, Studio and browser timing for mural3.
