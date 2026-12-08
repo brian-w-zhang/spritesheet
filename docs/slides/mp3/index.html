@@ -99,14 +99,14 @@
 <!-- 9 · range + bank -->
 <section class="slide" data-tab="Bank" data-ref="Atlas" data-f="=ATLAS(7007 prompts, 8 seeds, 13 models)">
   <div class="body">
-    <h2>What Mosaic 7 can draw, <em>and where to see all of it</em></h2>
-    <p class="sub">Left: favourites from the bank, seed chosen by eye. Right: the full bank, every sprite every model drew.</p>
+    <h2>Mosaic 7 across prompts <em>and seeds</em></h2>
+    <p class="sub">24 prompts, seeds 1–4 each, none picked. Everything else is in the online bank.</p>
     <div id="range"></div>
-    <img class="pix abs" src="img/range.png" style="left:0;top:140px;width:800px">
-    <img class="abs frame" src="img/atlas_zoom.png" style="left:850px;top:140px;width:590px">
-    <div class="collab" style="left:850px;top:454px;width:590px;text-align:left">Zoomed in on the atlas: Mosaic 1, 3 and 7, eight seeds each</div>
-    <div class="step" style="left:850px;top:500px;width:590px"><b>spritesheet-bank.vercel.app</b>7,007 prompts × 8 seeds × 13 models (7 generations plus variants). Search any prompt, zoom from the whole bank down to one sprite.</div>
-    <div class="step" style="left:0;top:470px;width:800px"><b>Still weak</b>Four-legged animals (cats, dogs, horses) and abstract words ("shadow", "data") are often unrecognisable. "Tiny" things lose detail at 12×12 pixels.</div>
+    <img class="pix abs" src="img/range.png" style="left:0;top:136px;width:855px">
+    <img class="abs frame" src="img/atlas_zoom.png" style="left:900px;top:136px;width:540px">
+    <div class="collab" style="left:900px;top:422px;width:540px;text-align:left">The atlas, zoomed in: Mosaic 1, 3 and 7, eight seeds each</div>
+    <div class="step" style="left:900px;top:456px;width:540px"><b>spritesheet-bank.vercel.app</b>7,007 prompts × 8 seeds × 13 Mosaic models. Search any prompt; zoom from the whole bank down to one sprite.</div>
+    <div class="step" style="left:900px;top:572px;width:540px"><b>Still weak</b>Four-legged animals (cats, dogs, horses) and abstract words ("shadow", "data").</div>
   </div>
 </section>
 
@@ -125,26 +125,35 @@
 <!-- 11 · critiques -->
 <section class="slide" data-tab="Critiques" data-ref="Feedback!A1" data-f="=COUNTA(Critiques!A:A)   → 11 peer critiques">
   <div class="body">
-    <h2>What 11 critiques <em>made us do</em></h2>
-    <p class="sub">Each suggestion became an experiment with a result. We rejected one.</p>
-    <div id="crit" class="abs" style="left:0;top:120px;width:1440px;height:610px"></div>
+    <h2>What the critiques <em>changed</em></h2>
+    <p class="sub">Four suggestions that shaped this term: what they said, what we did, what happened.</p>
+    <div id="crit" class="abs" style="left:0;top:126px;width:1440px;height:600px"></div>
   </div>
 </section>
 
-<!-- 12 · how we worked (process + AI) -->
-<section class="slide" data-tab="How we worked" data-ref="Process!A1" data-f="=IF(eye_test=&quot;pass&quot;, &quot;keep&quot;, &quot;drop&quot;)   ← people decide; agents run; checks verify">
+<!-- 12 · how we worked -->
+<section class="slide" data-tab="How we worked" data-ref="Process" data-f="=COUNTA(decisions)   ← every design decision, with its evidence">
   <div class="body">
-    <h2>How we worked: <em>people decide, AI runs, checks verify</em></h2>
-    <p class="sub">The same loop for every idea this term. What changed from MP2: AI now helps judge, not only build.</p>
+    <h2>How we worked</h2>
+    <p class="sub">Weekly meetings for decisions; agents and one shared loop for the work in between.</p>
     <div id="work" class="abs" style="left:0;top:126px;width:1440px;height:600px"></div>
   </div>
 </section>
 
-<!-- 13 · lessons + SE 490 -->
-<section class="slide" data-tab="Lessons, SE 490" data-ref="SE490!A1" data-f="=PIXCELL(any_small_model)   ← a model you can read cell by cell">
+<!-- 13 · use of AI -->
+<section class="slide" data-tab="Use of AI" data-ref="AI-USE.md" data-f="=IF(claim_checked, keep, ask_again)">
   <div class="body">
-    <h2>Lessons, <em>and where SE 490 goes</em></h2>
-    <div id="next" class="abs" style="left:0;top:90px;width:1440px;height:640px"></div>
+    <h2>How we used AI</h2>
+    <p class="sub">This term AI also judged our work. We set the rules, looked at the pictures, and checked every claim.</p>
+    <div id="ai" class="abs" style="left:0;top:126px;width:1440px;height:600px"></div>
+  </div>
+</section>
+
+<!-- 14 · lessons + SE 490 -->
+<section class="slide" data-tab="Lessons" data-ref="Next" data-f="=SORT(lessons)">
+  <div class="body">
+    <h2>What we learned, <em>and what's next</em></h2>
+    <div id="next" class="abs" style="left:0;top:76px;width:1440px;height:650px"></div>
   </div>
 </section>
 

@@ -216,9 +216,9 @@
 
   // ---------- 9: range labels ----------
   (function () {
-    const h = el("range"); if (!h) return; const body = h.parentElement, sc = 800 / 936, CP = 120 * sc, RP = 132 * sc;
-    const P = ["coral", "bell", "pan", "book cover", "galaxy", "hemp rope", "broom", "geode", "monk", "pine cone", "tree root", "pear", "flask", "woven basket", "bread loaf", "owl", "fox", "duck", "wizard", "tent", "boulder", "wax seal", "bear cub", "house"];
-    P.forEach((p, i) => { const r = Math.floor(i / 8), c = i % 8; H(body, p, c * CP - 6, 140 + r * RP + 96 * sc + 4, 96 * sc + 12, "collab", "font-size:11.5px"); });
+    const h = el("range"); if (!h) return; const body = h.parentElement, sc = 855 / 1400, BX = 240 * sc, BY = 250 * sc, B = 200 * sc;
+    const P = ["fire", "heart", "apple", "blue slime", "candle", "tree stump", "fern frond", "acorn", "pouch", "wooden crate", "cart wheel", "copper coin", "crystal shard", "barrel", "fence", "brick", "flare", "water drop", "rope coil", "crystal geode", "golden crown", "moth", "flesh golem", "wraith"];
+    P.forEach((p, i) => H(body, p, (i % 6) * BX - 6, 136 + Math.floor(i / 6) * BY + B + 4, B + 12, "collab", "font-size:12px;color:var(--ink)"));
   })();
 
   // ---------- 10: studio labels ----------
@@ -231,46 +231,89 @@
     H(body, "The Studio panels in the sheet, patch 28 selected", 0, 600, 640, "note");
   })();
 
-  // ---------- 11: critiques ----------
+  // ---------- 11: critiques as four flows ----------
   (function () {
-    const d = el("crit"); if (!d) return;
-    const R = [
-      ["Best of 8 seeds hides typical quality", 8, "Graded all 8 seeds, blind. Fixed test prompts for every model.", `<img class="pix" src="img/crit_seeds.png" style="height:56px;vertical-align:middle;margin-right:14px"><b>36% → 61%</b> of seeds recognisable`],
-      ["2–3 minutes per prompt is too slow", 8, "Profiled in Chrome, then one formula per row.", "<b>378 s → 32 s</b> first redraw; about 10 s after"],
-      ["A newcomer needs a path through 84 tabs", 6, "A Tour tab, then Studio panels under the sprite.", `<img src="img/studio_film.jpg" style="height:46px;vertical-align:middle;margin-right:14px;border:1px solid var(--line)">Learner test written, <b>not run yet</b>`],
-      ["CLIP is trained on photos, not pixel art", 3, "Added a vision-model judge that never sees the prompt.", "<b>They were right:</b> CLIP ranked our MP2 model above real sprites"],
-      ["Show what the guidance model adds", 2, "Ran the same model with and without it.", "<b>Nothing measurable</b> after distillation: 69% vs 69% named"],
-      ["\"Unseen\" prompts may copy training sprites", 2, "Searched the training set for near-copies.", "<b>0.7%</b> of sprites within 5% of a training sprite"],
-      ["Compare speed in Excel and other apps", 1, `<span class="tag no">rejected</span>Google Sheets is the product.`, "We spent that time making Sheets faster"],
-    ];
-    H(d, `<table class="t" style="width:1440px"><tr><th style="width:27%">They said</th><th style="width:4%">#</th><th style="width:30%">What we did</th><th>Result</th></tr>${R.map((r) => `<tr><td>${r[0]}</td><td class="mono">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</table>`, 0, 0, 1440);
-    H(d, "# = how many of the 11 critiques raised it. Also asked, not done yet: a human blind naming test.", 0, 400, 1440, "note");
+    const d = el("crit"); if (!d) return; const s = svg(d, 1440, 600), W = 700, HH = 268;
+    const flow = (x, y, said, n, did, res) => {
+      box(s, x, y, W, HH);
+      H(d, `<div class="lab" style="margin-bottom:6px">They said · ${n} of 11 critiques</div><div style="font:600 19px/1.3 var(--sans)">"${said}"</div>`, x + 20, y + 16, W - 40);
+      H(d, `<div class="lab" style="margin-bottom:6px;color:var(--acc)">We did</div><div style="font:400 15px/1.4 var(--sans);color:var(--ink)">${did}</div>`, x + 20, y + 92, 210);
+      arrow(s, `M${x + 238} ${y + 150} L${x + 262} ${y + 150}`);
+      H(d, res, x + 272, y + 92, W - 292);
+    };
+    flow(0, 0, "Best of 8 seeds hides typical quality", 8, "Graded all 8 seeds of 744 prompts, blind.",
+      `<img class="pix" src="img/crit_seeds.png" style="width:300px;display:block"><div class="ft" style="font-size:30px;margin-top:12px"><span class="was" style="font-size:18px">36%</span><span class="arr">→</span><span class="now">61%</span></div><p class="note" style="margin-top:4px">of seeds recognisable. Top: MP2 model; bottom: Mosaic 7, "treasure chest".</p>`);
+    flow(740, 0, "2–3 minutes per prompt is too slow", 8, "Profiled the sheet in Chrome, then one formula per row.",
+      `<div style="font:400 13px var(--sans);color:var(--muted)">First redraw after opening</div><div style="display:flex;align-items:center;gap:10px;margin:6px 0"><div style="width:380px;height:22px;background:${GREY}"></div><b>378 s</b></div><div style="display:flex;align-items:center;gap:10px"><div style="width:32px;height:22px;background:${ACC}"></div><b style="color:${ACC}">32 s</b></div><div style="font:400 13px var(--sans);color:var(--muted);margin-top:12px">Later prompt changes: about <b style="color:${ACC}">10 s</b>. Formulas: 493,532 → 18,097.</div>`);
+    flow(0, 300, "A newcomer needs a path through 84 tabs", 6, "Built Studio: panels under the sprite that show each step.",
+      `<div style="width:400px;height:118px;overflow:hidden;border:1px solid ${LINE}"><img src="img/studio_inspector.jpg" style="width:400px;display:block"></div><p class="note" style="margin-top:6px">Certainty per pick, the shapes it weighed, word attention, where it looked. A learner test is written, not run yet.</p>`);
+    flow(740, 300, "Show what the guidance helper adds", 2, "Drew the same prompts with and without it.",
+      `<div style="display:flex;gap:28px;margin-top:4px"><div><div class="lab">with</div><div style="font:600 34px var(--sans)">69%</div></div><div><div class="lab">without</div><div style="font:600 34px var(--sans)">69%</div></div></div><p style="font:400 14.5px/1.4 var(--sans);color:var(--muted);margin-top:8px">named correctly. After distillation the helper adds nothing measurable; a build without it needs 15,085 formulas and 59 tabs instead of 85.</p>`);
+    H(d, `<span class="tag no">rejected</span>Timing the model in Excel and other apps (1 critique): Google Sheets is the product, so we spent that time making Sheets faster.`, 0, 584, 1440, "", "font:400 14.5px var(--sans);color:var(--muted)");
   })();
 
   // ---------- 12: how we worked ----------
   (function () {
-    const d = el("work"); if (!d) return; const s = svg(d, 1440, 600), W = 262, G = 32;
-    const B = [["Set the goal and the rules", "GOAL.md and CLAUDE.md: never invent a number, look at every picture", "human", "Team"], ["Run the experiment", "Claude Code trains on the laptop GPU, one job at a time, and logs every run", "agent", "Claude Code"], ["Judge it blind", "a local vision model and Claude reviewer agents grade every seed", "agent", "AI graders"], ["Verify", "sheet = Python pixel for pixel; formula lint; numbers only from metric files", "check", "Scripts"], ["Look at the pictures", "keep it or drop it, then log the decision", "human", "Team"]];
-    B.forEach((b, k) => { const x = k * (W + G); card(d, s, x, 0, W, 120, b[0], b[1], { kind: b[2], k: b[3] }); if (k < 4) arrow(s, `M${x + W + 4} 60 L${x + W + G - 4} 60`); });
-    arrow(s, `M${4 * (W + G) + W / 2} 120 L${4 * (W + G) + W / 2} 150 L${(W + G) + W / 2} 150 L${(W + G) + W / 2} 124`, { dash: "5 4" });
-    txt(s, 2.5 * (W + G) + W / 2 - 130, 170, "next idea: 68 logged design decisions this project", { size: 12.5, fill: MUT, anchor: "middle" });
-    H(d, `<div class="colh">Team</div><ul class="plain"><li><span class="todo">Meetings: how often, and what kind</span></li><li>Task board in Notion, read by people and by agents</li><li><span class="todo">Who owned what (Brian: models and compiler; …)</span></li></ul>`, 0, 220, 440);
-    H(d, `<div class="colh">What worked</div><ul class="plain"><li>Agents ran experiments day and night from a written goal, handing off through a progress file.</li><li>AI graders made a 17,856-sprite blind review possible.</li><li>Hard rules: no number on a slide without a metrics file behind it.</li></ul>`, 500, 220, 440);
-    H(d, `<div class="colh">What didn't</div><ul class="plain"><li>Confident wrong claims: MP2's "2–3 min" came from the wrong measurement.</li><li>Size control was called done before anyone measured it. A later check caught it.</li><li>Two GPU jobs at once crashed the laptop twice, so now there is one queue.</li></ul>`, 1000, 220, 440);
+    const d = el("work"); if (!d) return; const s = svg(d, 1440, 600);
+    box(s, 0, 0, 640, 76, { fill: ACCBG, stroke: ACCL, sw: 1.5 });
+    H(d, `<b style="font:600 17px var(--sans);color:var(--acc)">Weekly team meeting</b><div style="font:400 14.5px/1.4 var(--sans);margin-top:4px">Look at the latest sprites and numbers, pick the next idea. In between, everyone works with agents around the loop below.</div>`, 16, 12, 610);
+    box(s, 0, 100, 290, 150, { fill: ACCBG, stroke: ACCL, sw: 1.5 });
+    H(d, `<b style="font:600 17px var(--sans);color:var(--acc)">Our team</b><ul class="plain" style="margin-top:8px"><li style="font-size:14.5px;margin-bottom:5px">pick each generation's idea</li><li style="font-size:14.5px;margin-bottom:5px">set the rules and the bar</li><li style="font-size:14.5px;margin-bottom:5px">look at every contact sheet</li><li style="font-size:14.5px;margin-bottom:5px"><span class="todo">who owned what</span></li></ul>`, 16, 112, 260);
+    box(s, 350, 100, 290, 150, { sw: 1.5, stroke: INK });
+    H(d, `<b style="font:600 17px var(--sans)">Claude Code</b><ul class="plain" style="margin-top:8px"><li style="font-size:14.5px;margin-bottom:5px">long runs from a written goal</li><li style="font-size:14.5px;margin-bottom:5px">a progress file between sessions</li><li style="font-size:14.5px;margin-bottom:5px">background agents in parallel</li><li style="font-size:14.5px;margin-bottom:5px">logs every run and decision</li></ul>`, 366, 112, 260);
+    arrow(s, "M294 160 L346 160"); arrow(s, "M346 190 L294 190");
+    const T = [["Notion", "task board, course context", "MCP"], ["Training", "one GPU queue on the M4 laptop", "PyTorch"], ["Vision judge", "Qwen3-VL-8B, runs locally", "local"], ["Reviewer agents", "blind, all-seed grading", "subagents"], ["Google Sheets", "push builds, read pixels back", "API"], ["Bank site", "every sprite, every model", "Vercel"]];
+    T.forEach((t, k) => { const y = k * 44; box(s, 860, y, 580, 38); txt(s, 876, y + 24, t[0], { size: 14.5, weight: 600 }); txt(s, 1010, y + 24, t[1], { size: 13, fill: MUT }); H(d, `<span class="chip">${t[2]}</span>`, 1440 - 14 - t[2].length * 8 - 20, y + 8, 120); E(s, "path", { d: `M640 175 C 760 175, 760 ${y + 19}, 860 ${y + 19}`, fill: "none", stroke: "#b8bec9" }); });
+    // the loop, with a real example
+    lab(s, 0, 300, "Every idea went around this loop. A real example: Mosaic 6");
+    const L = [["Propose", "the student may be data-limited"], ["Train", "1M teacher drawings, not 200k"], ["Judge blind", "all seeds: 58% → 62%"], ["Look + score", "clear shapes 42% → 47%"], ["Decide", "keep it, then try 2M"]];
+    L.forEach((l, k) => { const x = k * 290; box(s, x, 316, 262, 70, k === 3 ? { fill: ACCBG, stroke: ACCL } : {}); txt(s, x + 14, 342, l[0], { size: 15.5, weight: 600, fill: k === 3 ? ACC : INK }); txt(s, x + 14, 366, l[1], { size: 13, fill: MUT }); if (k < 4) arrow(s, `M${x + 266} 351 L${x + 286} 351`); });
+    arrow(s, "M1300 386 L1300 412 L130 412 L130 390", { dash: "5 4" });
+    txt(s, 715, 432, "2M drawings: +0.9 points, not significant → dropped", { size: 13, fill: MUT, anchor: "middle" });
+    H(d, `<img class="pix" src="img/seeds_maple-leaf.png" style="display:none">`, 0, 0, 0);
+    H(d, `<div class="colh" style="font-size:17px">The rules every run followed</div><div style="display:flex;gap:40px;font:400 15px/1.45 var(--sans)"><div style="width:440px"><b>No number without a file.</b> Every number on a slide comes from a metrics file written by a script.</div><div style="width:440px"><b>The sheet must match Python</b> pixel for pixel, read back from real Google Sheets.</div><div style="width:440px"><b>Look before keeping.</b> Same prompts, all seeds, side by side.</div></div>`, 0, 470, 1440);
   })();
 
-  // ---------- 13: lessons + SE 490 ----------
+  // ---------- 13: use of AI ----------
   (function () {
-    const d = el("next"); if (!d) return; const s = svg(d, 1440, 640);
-    const L = [["Data was the ceiling, not model size", "More teacher drawings: +4 points. A wider student: no gain."], ["Measure the real product", "The API said 2–3 min; Chrome said 378 s. Fewer formulas ran slower."], ["Trust the eye test over one score", "CLIP preferred our MP2 model to real sprites."], ["Grade every seed, blind", "Best-of-8 hid that only 36% of seeds were recognisable."], ["Next time: test with people earlier", "Our judges are AI; the human naming and learner tests should come first, not last."]];
-    H(d, `<div class="colh">Lessons</div>`, 0, 0, 620);
-    L.forEach((l, k) => H(d, `<div style="display:flex;gap:16px"><div style="font:600 28px var(--sans);color:var(--acc);width:24px">${k + 1}</div><div><b style="font:600 19px var(--sans)">${l[0]}</b><div style="font:400 16px/1.4 var(--sans);color:var(--muted);margin-top:4px">${l[1]}</div></div></div>`, 0, 56 + k * 92, 620));
-    H(d, `<div class="colh">SE 490: Pixcell for any small model</div>`, 720, 0, 720);
-    card(d, s, 720, 60, 200, 96, "A small model", "trained in PyTorch: an image, text or tabular model");
-    card(d, s, 960, 60, 200, 96, "Pixcell", "our compiler, checked pixel for pixel", { kind: "new" });
-    card(d, s, 1200, 60, 240, 96, "A live spreadsheet", "every weight is a cell, every step a formula, Studio explains it", { kind: "check" });
-    arrow(s, "M920 108 L954 108"); arrow(s, "M1160 108 L1194 108");
-    H(d, `<ul class="plain" style="margin-top:4px"><li><b>Why a spreadsheet:</b> anyone can open it, nothing to install, and every number can be read and changed.</li><li><b>Who it's for:</b> people learning how neural networks work, and the people teaching them.</li><li><b>Plan:</b> compile more than sprites; turn Studio into a lesson; run the learner test with students who haven't taken ML.</li><li><b>SpriteSheet stays</b> the flagship demo.</li></ul>`, 720, 184, 720);
-    H(d, "Thank you.", 0, 560, 1440, "", "font:600 36px var(--sans);letter-spacing:-0.02em;text-align:right");
+    const d = el("ai"); if (!d) return; const s = svg(d, 1440, 600);
+    box(s, 0, 0, 420, 250, { fill: ACCBG, stroke: ACC, sw: 1.5 });
+    H(d, `<b style="font:600 18px var(--sans);color:var(--acc)">Us: the decisions</b><ul class="plain" style="margin-top:14px"><li style="font-size:15px">Chose each generation's idea from the last one's results</li><li style="font-size:15px">Set the bar: blind, all seeds, and our own eyes</li><li style="font-size:15px">Read the critiques and decided what to act on</li><li style="font-size:15px">Picked what goes into the real sheet</li></ul>`, 18, 16, 390);
+    box(s, 450, 0, 420, 250, { sw: 1 });
+    H(d, `<b style="font:600 18px var(--sans)">AI: the execution</b><span class="chip" style="float:right;margin-top:-2px">Claude Code</span><ul class="plain" style="margin-top:14px"><li style="font-size:15px">Trained every MP3 model overnight</li><li style="font-size:15px">Changed the compiler, with tests on every change</li><li style="font-size:15px">Drew 56k sprites per model for the bank</li><li style="font-size:15px">Graded 17,856 sprites blind (reviewer agents)</li><li style="font-size:15px">Built the bank site and these figures</li></ul>`, 468, 16, 390);
+    arrow(s, "M424 110 L446 110"); arrow(s, "M446 140 L424 140");
+    H(d, `<div class="lab" style="color:${GREEN};margin-bottom:8px">Worked</div><div style="font:400 15px/1.45 var(--sans)"><b>Checks, not trust.</b> Tests, read-backs and metric files caught bad claims. <b>A progress file</b> let long runs pick up where they stopped.</div>`, 0, 280, 420);
+    H(d, `<div class="lab" style="color:${RED};margin-bottom:8px">Didn't</div><div style="font:400 15px/1.45 var(--sans)"><b>Confident wrong claims:</b> MP2's "2–3 min" came from the wrong measurement. <b>Two GPU jobs at once</b> crashed the laptop twice.</div>`, 450, 280, 420);
+    // the caught claim
+    box(s, 920, 0, 520, 500);
+    lab(s, 940, 26, "A claim we caught");
+    H(d, `<b style="font:600 19px var(--sans)">"Size control is done"</b><p style="font:400 14.5px/1.45 var(--sans);color:var(--muted);margin-top:6px">Size training was added on Nov 21 and reported as working, but never measured. When we checked, the distilled students had never been trained with it: Mosaic 6 drew "tiny" things full size.</p>`, 940, 40, 480);
+    H(d, `<div class="lab" style="margin-bottom:6px">Mosaic 6 · "tiny heart", "tiny chest", seeds 1–4</div><img class="pix" src="img/tiny_m6.png" style="width:480px;display:block">`, 940, 176, 480);
+    H(d, `<div class="lab" style="margin-bottom:6px;color:var(--acc)">Mosaic 7 · trained on shrunk sprites captioned "tiny"</div><img class="pix" src="img/tiny_m7.png" style="width:480px;display:block">`, 940, 286, 480);
+    H(d, `<div style="display:flex;gap:30px;margin-top:4px"><div><div class="lab">tiny ÷ plain area, before</div><div style="font:600 32px var(--sans);color:var(--faint)">0.93×</div></div><div><div class="lab">after</div><div style="font:600 32px var(--sans);color:var(--acc)">0.34×</div></div></div><p class="note" style="margin-top:6px">Now every model is measured before it ships.</p>`, 940, 384, 480);
+  })();
+
+  // ---------- 14: lessons + next ----------
+  (function () {
+    const d = el("next"); if (!d) return; const s = svg(d, 1440, 650);
+    lab(s, 0, 8, "Where the gains came from: change in the vision judge's scores, per generation");
+    const G = [["Mosaic 4", "colours, then shapes", 6, 10], ["Mosaic 5", "distillation", 9, 10], ["Mosaic 6", "scaling teacher drawings", 0, 5], ["Mosaic 7", "size adjectives", -2, -1]];
+    const X0 = 230, SC = 14;
+    G.forEach((g, k) => { const y = 40 + k * 44; txt(s, 0, y + 17, g[0], { size: 14.5, weight: 600 }); txt(s, 84, y + 17, g[1], { size: 13, fill: MUT });
+      [[g[2], ACC, "named"], [g[3], GREEN, "clear"]].forEach(([v, c], j) => { const x = X0 + j * 330 + 120; E(s, "rect", { x: v >= 0 ? x : x + v * SC, y: y + 4, width: Math.max(2, Math.abs(v) * SC), height: 18, fill: c }); txt(s, x + Math.max(0, v) * SC + 8, y + 18, (v > 0 ? "+" : "") + v + " pts", { size: 13, weight: 600, fill: c }); E(s, "line", { x1: x, x2: x, y1: y, y2: y + 26, stroke: "#b8bec9" }); }); });
+    txt(s, X0 + 120, 32, "named correctly", { size: 12, fill: ACC, mono: 1 }); txt(s, X0 + 450, 32, "clear shape", { size: 12, fill: GREEN, mono: 1 });
+    H(d, "Better tokens and a teacher did most of the work. Size words cost a little; 2M drawings added nothing.", 960, 40, 470, "", "font:400 15px/1.45 var(--sans);color:var(--muted)");
+    const C = [["Went well", GREEN, [
+        ["Grade every seed, blind.", "A best-of-8 picture hid how often the model failed.", "recognisable seeds", "36%", "61%"],
+        ["More data helped, up to a point.", "Five times the teacher drawings helped; ten times did not.", "blind review, 200k → 1M → 2M drawings", "+4.3 pts", "+0.9 pts (noise)"]]],
+      ["Needs improvement", RED, [
+        ["Measure the product, not a proxy.", "MP2 timed the API. Chrome on the real sheet said otherwise.", "first redraw, MP2", "\u201c2–3 min\u201d", "378 s"],
+        ["Fewer formulas is not always faster.", "Folding attention cut formulas but each one got heavier.", "formulas → seconds per prompt", "17,576 · 9.5 s", "12,012 · 12–15 s"]]],
+      ["Next: SE 490", ACC, [
+        ["Filtered distillation.", "The teacher draws 4 options per caption; a judge trained on real sprites keeps the best one.", "", "", "training now"],
+        ["Pixcell for any small model.", "A spreadsheet you can read cell by cell, to learn how neural networks work.", "", "", ""]]]];
+    C.forEach((c, k) => { const x = k * 490; E(s, "rect", { x, y: 230, width: 450, height: 3, fill: c[1] });
+      H(d, `<div style="font:600 21px var(--sans);color:${c[1]}">${c[0]}</div>${c[2].map((r) => `<div style="margin-top:20px"><b style="font:600 17px var(--sans)">${r[0]}</b><div style="font:400 15px/1.4 var(--sans);color:var(--muted);margin-top:4px">${r[1]}</div>${r[4] ? `<div style="margin-top:10px;padding:10px 14px;background:#f6f7f9;border:1px solid ${LINE}">${r[2] ? `<div class="lab" style="margin-bottom:4px">${r[2]}</div>` : ""}<div style="font:600 22px var(--sans)">${r[3] ? `<span style="color:var(--faint)">${r[3]}</span><span style="color:var(--faint);margin:0 10px">→</span>` : ""}<span style="color:${c[1]}">${r[4]}</span></div></div>` : ""}</div>`).join("")}`, x, 246, 450); });
+    H(d, "Thank you.", 0, 600, 1440, "", "font:600 34px var(--sans);letter-spacing:-0.02em;text-align:right");
   })();
 })();

@@ -87,104 +87,39 @@
  },
  "range": {
   "model": "v4skd256mtl",
-  "items": [
-   [
-    "coral",
-    2
-   ],
-   [
-    "bell",
-    3
-   ],
-   [
-    "pan",
-    4
-   ],
-   [
-    "book cover",
-    2
-   ],
-   [
-    "galaxy",
-    4
-   ],
-   [
-    "hemp rope",
-    2
-   ],
-   [
-    "broom",
-    4
-   ],
-   [
-    "geode",
-    3
-   ],
-   [
-    "monk",
-    5
-   ],
-   [
-    "pine cone",
-    8
-   ],
-   [
-    "tree root",
-    2
-   ],
-   [
-    "pear",
-    1
-   ],
-   [
-    "flask",
-    3
-   ],
-   [
-    "woven basket",
-    8
-   ],
-   [
-    "bread loaf",
-    1
-   ],
-   [
-    "owl",
-    6
-   ],
-   [
-    "fox",
-    5
-   ],
-   [
-    "duck",
-    2
-   ],
-   [
-    "wizard",
-    7
-   ],
-   [
-    "tent",
-    3
-   ],
-   [
-    "boulder",
-    2
-   ],
-   [
-    "wax seal",
-    3
-   ],
-   [
-    "bear cub",
-    1
-   ],
-   [
-    "house",
-    2
-   ]
-  ]
+  "prompts": [
+   "fire",
+   "heart",
+   "apple",
+   "blue slime",
+   "candle",
+   "tree stump",
+   "fern frond",
+   "acorn",
+   "pouch",
+   "wooden crate",
+   "cart wheel",
+   "copper coin",
+   "crystal shard",
+   "barrel",
+   "fence",
+   "brick",
+   "flare",
+   "water drop",
+   "rope coil",
+   "crystal geode",
+   "golden crown",
+   "moth",
+   "flesh golem",
+   "wraith"
+  ],
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "layout": "6 x 4 blocks of 2x2 seeds"
  },
  "blind": {
   "prompt": "porcelain doll",
@@ -220,5 +155,21 @@
   "model": "v4skd256mtl",
   "prompt": "key",
   "seed": 4
+ },
+ "tiny": {
+  "prompts": [
+   "tiny heart",
+   "tiny chest"
+  ],
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "rows": [
+   "v4skd256m",
+   "v4skd256mtl"
+  ]
  }
 }

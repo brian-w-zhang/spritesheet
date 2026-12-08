@@ -65,12 +65,21 @@ for p in SEEDP:
     save(f"seeds_{p.replace(' ', '-')}.png", tile([[sprite(g, p, s) for s in range(1, 9)] for g in GEN], gap=2, rgap=3), 3)
 figs["seeds"] = {"prompts": SEEDP, "seeds": list(range(1, 9)), "rows": GEN}
 
-# 4 · range: Mosaic 7 only, one chosen seed each, labels in figs.json
-RANGE = [("coral", 2), ("bell", 3), ("pan", 4), ("book cover", 2), ("galaxy", 4), ("hemp rope", 2), ("broom", 4), ("geode", 3),
-         ("monk", 5), ("pine cone", 8), ("tree root", 2), ("pear", 1), ("flask", 3), ("woven basket", 8), ("bread loaf", 1), ("owl", 6),
-         ("fox", 5), ("duck", 2), ("wizard", 7), ("tent", 3), ("boulder", 2), ("wax seal", 3), ("bear cub", 1), ("house", 2)]
-save("range.png", tile([[sprite("v4skd256mtl", p, s) for p, s in RANGE[r * 8:(r + 1) * 8]] for r in range(3)], gap=6, rgap=9), 5)
-figs["range"] = {"model": "v4skd256mtl", "items": RANGE}
+# 4 · range: Mosaic 7, 24 prompts x seeds 1-4 (prompts chosen by eye, seeds not picked), each prompt a 2x2 block
+RANGE = ["fire", "heart", "apple", "blue slime", "candle", "tree stump", "fern frond", "acorn", "pouch", "wooden crate",
+         "cart wheel", "copper coin", "crystal shard", "barrel", "fence", "brick", "flare", "water drop", "rope coil",
+         "crystal geode", "golden crown", "moth", "flesh golem", "wraith"]
+BG8, BH = 8, 50   # gap inside a block, gap between rows of blocks (room for the label); px at 96 per sprite
+blk = 2 * CELL + BG8
+W, Hh = 6 * blk + 5 * 40, 4 * blk + 3 * BH
+im = np.full((Hh, W, 3), 255, np.uint8)
+for k, p in enumerate(RANGE):
+    x0, y0 = (k % 6) * (blk + 40), (k // 6) * (blk + BH)
+    for s in range(4):
+        x, y = x0 + (s % 2) * (CELL + BG8), y0 + (s // 2) * (CELL + BG8)
+        im[y:y + CELL, x:x + CELL] = sprite("v4skd256mtl", p, s + 1)
+save("range.png", im)
+figs["range"] = {"model": "v4skd256mtl", "prompts": RANGE, "seeds": [1, 2, 3, 4], "layout": "6 x 4 blocks of 2x2 seeds"}
 
 # 5 · blind review row: the real blocks for one base3 row, in the reviewers' A/B/C order, with their real counts
 B3 = os.path.join(ROOT, "artifacts", "bank", "blind", "base3")
@@ -94,6 +103,12 @@ figs["crit"] = {"prompt": CRIT, "rows": ["v3", "v4skd256mtl"]}
 # 7 · vision-judge illustration: one Mosaic 7 sprite as the judge sees it (no prompt)
 save("vlm_example.png", sprite("v4skd256mtl", "key", 4))
 figs["vlm_example"] = {"model": "v4skd256mtl", "prompt": "key", "seed": 4}
+
+# 8 · a caught claim (AI slide): "tiny" before and after size augmentation reached the student, seeds 1-4
+TINY = ["tiny heart", "tiny chest"]
+for g, nm in (("v4skd256m", "tiny_m6.png"), ("v4skd256mtl", "tiny_m7.png")):
+    save(nm, tile([[sprite(g, p, sd) for p in TINY for sd in range(1, 5)]], gap=2))
+figs["tiny"] = {"prompts": TINY, "seeds": [1, 2, 3, 4], "rows": ["v4skd256m", "v4skd256mtl"]}
 
 json.dump(figs, open(os.path.join(OUT, "figs.json"), "w"), indent=1)
 print(json.dumps(figs["blind"]))
