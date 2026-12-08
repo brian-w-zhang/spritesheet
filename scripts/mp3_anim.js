@@ -52,8 +52,13 @@
     const td = o.td || 0.4, all = [];
     imgs.forEach((img) => { const r = img.getBoundingClientRect(), tl = tiles(img), sx = r.width / img.naturalWidth;
       tl.T.forEach((t, j) => all.push({ tl, j, X: r.left + t.x * sx, Y: r.top + t.y * sx, I: imgs.indexOf(img) })); });
-    const key = o.order || ((a) => a.Y * 3 + a.X);
-    const sorted = [...all].sort((a, b) => key(a) - key(b)); sorted.forEach((a, n) => a.s = t0 + (sorted.length > 1 ? (t1 - t0 - td) * n / (sorted.length - 1) : 0));
+    let seed = 12345; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;   // deterministic shuffle
+    if (o.random) all.forEach((a) => a.r = rnd());
+    const key = o.random ? ((a) => a.r) : (o.order || ((a) => a.Y * 3 + a.X));
+    let sorted = [...all].sort((a, b) => key(a) - key(b));
+    const pre = Math.round((o.pre || 0) * sorted.length);                     // these are already drawn when the slide appears
+    sorted.slice(0, pre).forEach((a) => a.s = -1e9); sorted = sorted.slice(pre);
+    sorted.forEach((a, n) => a.s = t0 + (sorted.length > 1 ? (t1 - t0 - td) * n / (sorted.length - 1) : 0));
     const by = new Map(); all.forEach((a) => { if (!by.has(a.tl)) by.set(a.tl, []); by.get(a.tl)[a.j] = a; });
     add(k, (t) => by.forEach((arr, tl) => tl.draw((j) => (t - arr[j].s) / td)), t1);
   }
@@ -141,7 +146,7 @@
   }
   window.ANIM = { end: END, set(k, t) { (S[k] || []).forEach((f) => f(t)); }, init(cues) {
     // 1 · title: the sprite wall fills in as a diagonal wave
-    spriteIn(1, imgsOf(1, /cover_wall/), 0.15, 2.8, { td: 0.35, order: (a) => a.X + a.Y * 1.3 });
+    spriteIn(1, imgsOf(1, /cover_wall/), 0.15, 3.0, { td: 0.4, random: 1, pre: 0.3 });
     // 2 · since MP2: generations fill in top to bottom (Mosaic 1 row first); the headline numbers count up
     spriteIn(2, imgsOf(2, /progress/), 0.2, 3.2, { td: 0.35 });
     countUp(2, [...slides[1].querySelectorAll(".now")], 0.8, 2.6);
@@ -172,14 +177,14 @@
     spriteIn(7, imgsOf(7, /vlm_/), 2.2, 3.2, { td: 0.6 });
     countUp(7, [...slides[6].querySelectorAll(".now")], 0.8, 2.4);
     // 8 · gallery: the figures fill in before the bank clip cuts in
-    spriteIn(8, imgsOf(8, /gallery_(hist|unseen|wall)/), 0.2, 3.4, { td: 0.3 });
+    spriteIn(8, imgsOf(8, /gallery_(hist|unseen|wall)/), 0.2, 3.4, { td: 0.35, random: 1, pre: 0.2 });
     // 9 · critiques: the seeds strip fills in; bars grow (the Studio clip is laid over by the video build)
     spriteIn(9, imgsOf(9, /crit_seeds/), 0.3, 2.2, { td: 0.3 });
     barsIn(9, barsOf(9), 0.4, 2.0);
     // 10 · how we worked: the crabs fill in stage by stage, left to right
     spriteIn(10, imgsOf(10, /kd_crab/), 0.2, 3.2, { td: 0.35, order: (a) => a.X * 10 + a.Y });
     // 11 · use of AI: tiny sprites, CLIP bars, the loss curve draws itself, then the snakes
-    spriteIn(11, imgsOf(11, /tiny_m/), 0.2, 1.6, { td: 0.3 });
+    spriteIn(11, imgsOf(11, /tiny_m/), 0.2, 1.8, { td: 0.35, random: 1 });
     barsIn(11, barsOf(11), 1.0, 2.0);
     (() => {
       const s = slides[10].querySelector("svg"), p = [...s.querySelectorAll("path")].find((q) => (q.getAttribute("stroke") || "").toLowerCase() === RED && (q.getAttribute("d") || "").length > 60);
@@ -193,7 +198,6 @@
     spriteIn(11, imgsOf(11, /teacher_snake/), 3.0, 4.0, { td: 0.35 });
     // 12 · lessons: the three small charts grow
     barsIn(12, barsOf(12), 0.3, 2.4);
-    if (cues[12]) teamIn(12, cues[12][0], cues[12][1], 596, 564);       // left of "Thank you.", until the slide ends
     return END;
   } };
 })();

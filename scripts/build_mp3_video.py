@@ -1,7 +1,6 @@
 """Assemble the MP3 video: each slide of the deck (1920x1080, docs/slides/mp3 served on :8765) is shown for exactly as long
 as its narration, animated in the deck itself by scripts/mp3_anim.js (sprites fill in patch by patch, bars grow, numbers
-count up, the loss curve draws; all settle within a few seconds and then hold; on the last slide four hand-drawn sprites of
-the team fill in and wave for the final ~9 s), plus three recorded clips:
+count up, the loss curve draws; all settle within a few seconds and then hold), plus three recorded clips:
   slide 3: the seven generations fill in one by one, synced to the narration ("Four ...", "Five ...", "Six ...", "And seven")
   slide 5: img/slide05_anim.mp4 (the whole slide, "red mushroom" drawn step by step from the live sheet; made by
            scripts/deck_mp3_slide5_anim.py), slowed so its 64 steps play once and end ~1 s before the slide does;
@@ -106,7 +105,6 @@ def main():
     c3, ok3 = phrase_cues(wavs[3], text[3], PHRASES[3])
     first = [PAD + c for c in c3]                                  # Mosaic 4..7 at "Four", "Five", "Six", "And seven"
     cues[3] = [0.3 + j * (first[0] - 0.6) / 3 for j in range(3)] + first   # 1..3 quickly, during "... ended on version three"
-    cues[12] = [max(1.0, D[12] - 9.0), D[12]]                       # the team appears and waves for the last ~9 s
     c8, ok8 = phrase_cues(wavs[8], text[8], PHRASES[8])
     cue8 = PAD + (a.cue8 if a.cue8 is not None else c8[0])
     print("slide 3 cues:", [round(x, 2) for x in cues[3]], "snapped to a pause:", ok3, flush=True)
