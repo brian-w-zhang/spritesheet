@@ -90,26 +90,32 @@
   // ---------- 4: training ----------
   (function () {
     const d = el("train"); if (!d) return; const s = svg(d, 1440, 600);
-    card(d, s, 0, 0, 250, 116, "Real sprites", "PixelGPT: 216k captioned 24×24 sprites. Same dataset as MP2.", { k: "data" });
-    card(d, s, 310, 0, 270, 116, "Teacher · Mosaic 4 Large", "5.3M weights, 6 layers. Draws well, but too big for a sheet.", { k: "trained on real sprites" });
-    card(d, s, 640, 0, 250, 116, "Teacher drawings", "One sprite per training caption. 200k, then 1M, then 2M.", { k: "data it made", kind: "new" });
-    card(d, s, 640, 176, 250, 116, "Student · Mosaic 5–7", "2.7M weights, 4 layers. Each batch: ¾ teacher drawings, ¼ real sprites.", { k: "goes in the sheet", kind: "new" });
-    card(d, s, 310, 176, 270, 116, "Size adjectives (Mosaic 7)", "10% of the real sprites shrunk 2× and captioned tiny, small or little.", { k: "augmentation", kind: "new" });
-    arrow(s, "M250 58 L304 58"); arrow(s, "M580 58 L634 58"); arrow(s, "M765 116 L765 170"); arrow(s, "M125 116 L125 234 L304 234"); arrow(s, "M580 234 L634 234");
+    lab(s, 0, 8, "1 · Knowledge distillation", ACC); E(s, "line", { x1: 0, x2: 920, y1: 16, y2: 16, stroke: LINE });
+    card(d, s, 0, 34, 210, 112, "Real sprites", "PixelGPT: 216k captioned 24×24 sprites, same as MP2.", { k: "data" });
+    card(d, s, 250, 34, 210, 112, "Teacher", "5.3M weights. Draws well, but too big for a sheet.", { k: "Mosaic 4 Large" });
+    arrow(s, "M210 90 L244 90"); arrow(s, "M460 90 L494 90");
+    const strip = (y, k, t, sub, img, kind) => { box(s, 500, y, 420, 112, kind ? { fill: ACCBG, stroke: ACCL } : {}); H(d, `<b style="font:600 15px var(--sans)">${t}</b> <span style="font-size:12.5px;color:var(--muted)">${sub}</span>`, 512, y + 8, 400, "", "white-space:nowrap");
+      H(d, `<img class="pix" src="img/${img}" style="width:394px">`, 513, y + 40, 394); };
+    strip(34, "", "Teacher drawings", "the data it made, one per caption", "kd_teacher.png", 1);
+    strip(196, "", "Student · Mosaic 6", "2.7M weights, goes in the sheet", "kd_student.png", 0);
+    arrow(s, "M710 146 L710 190"); txt(s, 718, 172, "¾ of each batch", { size: 12, fill: ACC, weight: 600 });
+    arrow(s, "M105 146 L105 252 L494 252"); txt(s, 120, 244, "¼ of each batch keeps it grounded in real sprites", { size: 12, fill: MUT });
+    txt(s, 500, 326, "Same prompts, seed 1. The teacher drew 200k, then 1M, then 2M sprites.", { size: 12, fill: FAINT });
+    lab(s, 0, 372, "2 · Size adjectives (Mosaic 7)", ACC); E(s, "line", { x1: 0, x2: 920, y1: 380, y2: 380, stroke: LINE });
     // more data chart
-    const X0 = 980; lab(s, X0, 10, "Recognisable seeds, blind review");
+    const X0 = 980; lab(s, X0, 8, "More teacher drawings? Blind review", ACC); E(s, "line", { x1: X0, x2: 1440, y1: 16, y2: 16, stroke: LINE }); txt(s, X0, 40, "Share of seeds graders recognised", { size: 12, fill: MUT });
     const grp = [["200k → 1M drawings", 57.8, 62.1, "+4.3 points [3.1, 5.5]", ACC], ["1M → 2M drawings", 64.3, 65.1, "+0.9 points [−0.5, 2.2]: no clear gain", MUT]];
     grp.forEach((g, k) => {
-      const y = 34 + k * 128; txt(s, X0, y + 14, g[0], { size: 15, weight: 600 });
+      const y = 56 + k * 126; txt(s, X0, y + 14, g[0], { size: 15, weight: 600 });
       [[g[1], GREY, "before"], [g[2], k ? ACCL : ACC, "after"]].forEach(([v, c, n], j) => { const yy = y + 26 + j * 30; E(s, "rect", { x: X0 + 60, y: yy, width: 340 * v / 100, height: 22, fill: c }); txt(s, X0, yy + 16, n, { size: 12, fill: MUT, mono: 1 }); txt(s, X0 + 66 + 340 * v / 100, yy + 16, v.toFixed(1) + "%", { size: 13, weight: 600, fill: INK }); });
       txt(s, X0, y + 106, g[3], { size: 13, fill: g[4], weight: 500 });
     });
-    H(d, "744 prompts × 8 seeds. Each pair was graded in its own round, so compare within a pair.", X0, 284, 450, "note");
+    H(d, "744 prompts × 8 seeds. Each pair was graded in its own round, so compare within a pair.", X0, 300, 450, "note");
     // scale words
-    const sc = 250 / 576, P = 120 * sc;
-    [["plain", "1×"], ["tiny", "0.34×"], ["small", "0.30×"], ["little", "0.32×"], ["giant", "1.18×"]].forEach(([w, r], k) => H(d, `<b>${w}</b>${r} area`, 0, 342 + k * P + 6, 86, "rowlab", "font-size:11.5px"));
-    H(d, `<div class="colh" style="font-size:18px">Size adjectives: what the area ratios mean</div><ul class="plain"><li>All three trained words shrink the sprite to about a third of its area (20 objects × 8 seeds).</li><li>A tiny sprite is 12×12 pixels: an apple still reads, a sword doesn't.</li><li>"Giant" was never trained, and a normal sprite already fills the frame, so it barely changes.</li></ul>`, 440, 342, 460);
-    H(d, `<div class="colh" style="font-size:18px">Tried, didn't help</div><ul class="plain"><li>A wider student (1.6M vs 2.7M): same blind score, within 1.2 points.</li><li>Longer training on the same drawings: validation loss flat.</li><li>An early-stopped teacher: not clearly better.</li></ul>`, X0, 342, 460);
+    const sc = 216 / 576, P = 120 * sc;
+    [["plain", "1×"], ["tiny", "0.34×"], ["small", "0.30×"], ["little", "0.32×"], ["giant", "1.18×"]].forEach(([w, r], k) => H(d, `<b>${w}</b>${r} area`, 0, 396 + k * P + 6, 86, "rowlab", "font-size:11.5px"));
+    H(d, `<div style="font:400 14px/1.45 var(--sans);color:var(--muted);margin-bottom:10px">Recipe: shrink 10% of the real sprites 2× and caption them tiny, small or little, then fine-tune.</div><ul class="plain"><li>All three trained words shrink the sprite to about a third of its area (20 objects × 8 seeds).</li><li>A tiny sprite is 12×12 pixels: an apple still reads, a sword doesn't.</li><li>"Giant" was never trained, and a normal sprite already fills the frame, so it barely changes.</li></ul>`, 440, 396, 480);
+    H(d, `<div class="colh" style="font-size:18px">Tried, didn't help</div><ul class="plain"><li>A wider student (1.6M vs 2.7M): same blind score, within 1.2 points.</li><li>Longer training on the same drawings: validation loss flat.</li><li>An early-stopped teacher: not clearly better.</li></ul>`, X0, 372, 460);
   })();
 
   // ---------- 5: how it draws (diff) ----------

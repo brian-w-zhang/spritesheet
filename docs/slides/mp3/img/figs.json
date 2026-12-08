@@ -264,5 +264,21 @@
    3,
    4
   ]
+ },
+ "kd_pairs": {
+  "prompts": [
+   "apple",
+   "treasure chest",
+   "bat",
+   "owl",
+   "fish",
+   "dragon",
+   "tree"
+  ],
+  "seed": 1,
+  "rows": [
+   "v4sb",
+   "v4skd256m"
+  ]
  }
 }

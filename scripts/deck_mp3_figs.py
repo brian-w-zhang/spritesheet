@@ -163,5 +163,11 @@ figs["kd_crab"] = {"prompt": "crab", "seeds": [1, 2, 3, 4], "models": ["v4s", "v
 save("teacher_snake.png", tile([[sprite("v4sb", "snake", sd) for sd in range(1, 5)]], gap=2))
 figs["teacher_snake"] = {"model": "v4sb", "prompt": "snake", "seeds": [1, 2, 3, 4]}
 
+# 4 · training slide: the teacher's drawings and the student's, same prompts, seed 1 (prompts picked where both read)
+KD = ["apple", "treasure chest", "bat", "owl", "fish", "dragon", "tree"]
+for g, nm in (("v4sb", "kd_teacher.png"), ("v4skd256m", "kd_student.png")):
+    save(nm, tile([[sprite(g, p, 1) for p in KD]], gap=3))
+figs["kd_pairs"] = {"prompts": KD, "seed": 1, "rows": ["v4sb", "v4skd256m"]}
+
 json.dump(figs, open(os.path.join(OUT, "figs.json"), "w"), indent=1)
 print(json.dumps(figs["blind"]))
