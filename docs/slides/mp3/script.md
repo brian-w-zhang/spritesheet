@@ -5,10 +5,10 @@ The working copy is the Notion page "MP3 video script (source of truth)"; this f
 | Speaker | Slides | Words | Time |
 |---|---|---|---|
 | Brian | 1 Cover · 2 Since MP2 · 3 Generations · 4 Training | 218 | 1:27 |
-| Sabrina | 5 How it draws · 6 Compiler · 7 Judging | 186 | 1:14 |
+| Sabrina | 5 How it draws · 6 Compiler · 7 Judging | 187 | 1:15 |
 | Adrian | 8 Gallery · 9 Critiques and Studio | 139 | 0:56 |
 | Mayank | 10 How we worked · 11 Use of AI · 12 Lessons | 195 | 1:18 |
-| **Total** | | **~738** | **~4:55** |
+| **Total** | | **~739** | **~4:56** |
 
 ## 1 · Cover (Brian)
 Hi, we're Team Whiplash. In MP2, we built a text-to-pixel-art model that runs entirely as Google Sheets formulas. For MP3, we made it draw clearer sprites, run much faster, and show its work.
@@ -29,7 +29,7 @@ Each word becomes a vector, four transformer blocks mix it with everything drawn
 Our compiler turns a trained model into spreadsheet formulas. It now writes matrix-multiply formulas that fill a whole row at once, instead of one formula per multiply-add, which drastically cut the formula count and recalculation time. On every build, we check that the sheet draws exactly the same pixels as our Python model for the same prompt and seed.
 
 ## 7 · Judging (Sabrina)
-We built two blind benchmarks for typical quality. AI graders see all eight seeds with model names hidden: for "moth", MP2's model got three of eight, Mosaic five got all eight. Across 744 prompts, recognisable seeds went from 36 to 61 percent. And the vision model picks from five words: it called MP2's house a potion.
+We built two blind benchmarks to measure generation quality. First, AI graders see all eight seeds from each model, with model names hidden, and mark which sprites are recognisable: across 744 prompts, that rose from 36 to 61 percent. Second, a vision model that never sees the prompt has to name each sprite from the picture alone.
 
 
 ## 8 · Gallery (Adrian)
