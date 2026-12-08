@@ -386,7 +386,7 @@
     lab(s, CX, 276, "Pixels a 1,024-shape dictionary gets right");
     [["colour inside each shape (MP2)", 0.799, GREY], ["colour picked first (now)", 0.921, ACC]].forEach((r, k) => { const y = 288 + k * 30; E(s, "rect", { x: CX, y, width: CW * r[1], height: 22, fill: r[2] }); txt(s, CX + 6, y + 15, r[0], { size: 11.5, fill: k ? "#fff" : INK, weight: 500 }); txt(s, CX + CW * r[1] + 6, y + 16, Math.round(r[1] * 100) + "%", { size: 13, weight: 600, fill: k ? ACC : MUT }); });
     // 3 · proxies lie
-    lesson(430, "3", "Check what people see, not a proxy.", "Each of these told us something false. We replaced every one with a test of what a person would see.");
+    lesson(430, "3", "Every number has to earn our trust.", "Each of these looked fine and misled us. We replaced every one with a check of what a person actually sees.");
     const PX = [["validation loss", "the judges and our eyes"], ["CLIP score", "a vision model naming it"], ["API timing", "a stopwatch in Chrome"], ["best seed of 8", "every seed, blind"]];
     PX.forEach((p, k) => { const y = 434 + k * 27; txt(s, CX, y + 14, p[0], { size: 12.5, fill: MUT }); E(s, "line", { x1: CX, x2: CX + 5.7 * p[0].length, y1: y + 10, y2: y + 10, stroke: RED, "stroke-width": 1.2 }); txt(s, CX + 124, y + 14, "→ " + p[1], { size: 12.5, fill: INK, weight: 500 }); });
     // ---- where it could go (right)
@@ -396,13 +396,14 @@
     H(d, `<b style="font:600 19px var(--sans);color:var(--acc)">A case study in scaling distillation</b>
       <div style="font:400 14.5px/1.45 var(--sans);color:var(--ink);margin-top:6px">Our results say the student is capped by its teacher. Next: make the teacher as good as we can (more weights, then keep only its best drawings), and measure how far each step lifts the student.</div>
       <ul class="plain" style="margin-top:8px;font-size:13px;line-height:1.4;color:var(--muted)">
-        <li><b style="color:var(--ink)">Distillation scaling laws</b> (Busbridge et al., ICML 2025): with a teacher in hand, distilling beats training a student from scratch; but a far stronger teacher can make a worse student (the "capacity gap").</li>
-        <li><b style="color:var(--ink)">Textbooks Are All You Need</b> (Gunasekar et al., 2023): a 1.3B model on curated and model-written data rivalled much larger models.</li>
-        <li><b style="color:var(--ink)">Anthropic</b> (Feb 2026): "Distillation is a widely used and legitimate training method," and labs distill their own models into cheaper ones.</li></ul>`, RX + 18, 104, RW - 36);
+        <li><b style="color:var(--ink)">Distillation scaling laws</b> (Busbridge et al., ICML 2025): with a teacher in hand, distilling beats training a student from scratch.</li>
+        <li><b style="color:var(--ink)">When distillation helps</b> (Liu et al., 2026): more distilled data stops helping, but a stronger teacher brings the gains back. That matches what we saw.</li>
+        <li><b style="color:var(--ink)">Strong teacher not needed?</b> (Lu &amp; Liu, NeurIPS 2026): a stronger teacher is not always better; scaling it up can stall the gains. The test we'd run.</li>
+        <li><b style="color:var(--ink)">Anthropic</b> (Feb 2026): "Distillation is a widely used and legitimate training method."</li></ul>`, RX + 18, 104, RW - 36);
     const card = (x, y, w, h, title, body) => { box(s, x, y, w, h); H(d, `<b style="font:600 16.5px var(--sans)">${title}</b><div style="font:400 14px/1.42 var(--sans);color:var(--muted);margin-top:6px">${body}</div>`, x + 16, y + 14, w - 32); };
     card(RX, 424, 342, 130, "Animation, same limits", "Short loops (a walk cycle, a flickering torch) from the same 4 colours and 1,024 shapes, still drawn by formulas.");
     card(RX + 358, 424, 342, 130, "Pixcell for any small model", "Compile a small network into a sheet you can read cell by cell, with a Studio beside it. Nothing to install.");
-    H(d, "Thank you.", 0, 572, 1440, "", "font:600 40px var(--sans);letter-spacing:-0.02em;text-align:right");
+    H(d, "Thank you.", 0, 591, 1440, "", "font:600 40px var(--sans);letter-spacing:-0.02em;text-align:right");
     H(d, `Judge numbers: Qwen3-VL naming, 187 prompts × 4 seeds (artifacts/metrics/e1_*.json). Dictionary: D-57.`, 0, 600, 900, "", "font:400 12px var(--sans);color:var(--faint)");
   })();
 })();
