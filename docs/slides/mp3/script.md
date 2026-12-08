@@ -4,20 +4,20 @@ The working copy is the Notion page "MP3 video script (source of truth)"; this f
 
 | Speaker | Slides | Words | Time |
 |---|---|---|---|
-| Brian | 1 Cover · 2 Since MP2 · 3 Generations · 4 Training | 210 | 1:24 |
+| Brian | 1 Cover · 2 Since MP2 · 3 Generations · 4 Training | 211 | 1:24 |
 | Sabrina | 5 How it draws · 6 Compiler · 7 Judging | 186 | 1:14 |
 | Adrian | 8 Gallery · 9 Critiques and Studio | 141 | 0:56 |
 | Mayank | 10 How we worked · 11 Use of AI · 12 Lessons | 196 | 1:18 |
-| **Total** | | **~733** | **~4:53** |
+| **Total** | | **~734** | **~4:54** |
 
 ## 1 · Cover (Brian)
-Hi, we're Team Whiplash. In MP2, we built SpriteSheet, a text-to-pixel-art model that runs entirely as Google Sheets formulas. For MP3, we made it draw clearer sprites, run much faster, and show its work, step by step.
+Hi, we're Team Whiplash. In MP2, we built a text-to-pixel-art model that runs entirely as Google Sheets formulas. For MP3, we made it draw clearer sprites, run much faster, and show its work.
 
 ## 2 · Since MP2 (Brian)
-We trained four new model generations, and you can see the progression here. New training methods and a faster compiler improved it on every front. On our own blind tests, a vision model can name more sprites, and shape clarity has improved. The workbook now uses 27 times fewer formulas, and the live spreadsheet can run inference in seconds.
+We trained four new model generations, and you can see the progression here. New training methods and a faster compiler made improvements on every front. Blind models can name our sprites more frequently, and shape clarity has increased. The workbook now uses 27 times fewer formulas, and the live spreadsheet can run inference in seconds.
 
 ## 3 · Generations (Brian)
-We call each model generation Mosaic; MP2 ended on Mosaic three. Each new one tested one idea. Four picks colours first, then colour-free shapes. Five learns from a bigger teacher model. Six learns from five times more teacher drawings. Seven understands size words. The judge's scores climb, then level off.
+We call each model generation Mosaic; MP2 ended on version three. Each new one tested one idea. Four picks a palette of four colours first, then the patches that use it. Five uses distillation, learning from a bigger teacher model. Six learns from five times more teacher drawings. Seven understands size words. The judge's scores climb, then level off.
 
 ## 4 · Training (Brian)
 Our strongest model was too big for a sheet, so it became a teacher: it drew a million sprites, and a smaller student that fits the sheet learned from them. That's knowledge distillation. A million drawings beat 200 thousand; two million didn't help. For Mosaic seven we shrank some training sprites and captioned them tiny, small or little, and all three words now work.
