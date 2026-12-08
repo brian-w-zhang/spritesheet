@@ -264,18 +264,21 @@
     // speed
     const X = 960, W = 480;
     Q("Too slow to play with.", X, 4, W, 22);
-    did("Profiled the real sheet in Chrome, then wrote one formula per row instead of one per multiply-add.", X, 44, W);
-    H(d, `<div style="display:flex;align-items:baseline;gap:12px"><div style="font:700 52px var(--sans);color:var(--acc);letter-spacing:-0.02em">~10 s</div><div style="font:500 16px/1.35 var(--sans);color:var(--ink)">per new prompt<div style="font:400 13px var(--sans);color:var(--muted)">Mosaic 7 in Chrome: 9.6–12.1 s over 4 prompts</div></div></div>`, X, 96, W);
-    lab(s, X, 196, "First redraw after opening the sheet, MP2 → now");
-    E(s, "rect", { x: X, y: 205, width: 400, height: 20, fill: GREY }); txt(s, X + 410, 221, "378 s", { size: 15, weight: 600, fill: MUT });
-    E(s, "rect", { x: X, y: 230, width: 400 * 32 / 378, height: 20, fill: ACC }); txt(s, X + 400 * 32 / 378 + 10, 246, "32 s", { size: 15, weight: 700, fill: ACC });
-    E(s, "line", { x1: X, x2: X + W, y1: 266, y2: 266, stroke: LINE });
+    did("Profiled it in Chrome, then wrote one formula per row.", X, 44, W);
+    lab(s, X, 96, "Prompt change → sprite redrawn (Chrome, real sheet)");
+    [["MP2, first edit after opening", 378, GREY], ["Now, first edit after opening", 32.3, ACCL], ["Now, later edits", 9.7, ACC]].forEach((b, k) => {
+      const y = 112 + k * 50, w = Math.max(4, 390 * b[1] / 378);
+      txt(s, X, y + 12, b[0], { size: 13.5 }); E(s, "rect", { x: X, y: y + 18, width: w, height: 20, fill: b[2] });
+      txt(s, X + w + 8, y + 33, (b[1] >= 100 ? Math.round(b[1]) : b[1]) + " s", { size: 14, weight: 600, fill: k ? ACC : MUT });
+    });
+    H(d, "MP2 later edits: not measured (Chrome lost its connection mid-test).", X, 266, W, "note");
+    E(s, "line", { x1: X, x2: X + W, y1: 304, y2: 304, stroke: LINE });
     // best of 8 (replaces the guidance check, which only covered Mosaic 5)
-    Q("Best of 8 hides the typical sprite.", X, 282, W, 22);
-    did("We now judge every seed, blind (slide 7), and show whole rows of seeds, not just the best one.", X, 322, W);
-    lab(s, X, 398, "\"brick\", all 8 seeds, none picked");
-    txt(s, X, 438, "MP2 model", { size: 13.5, weight: 500, fill: MUT }); txt(s, X, 489, "Mosaic 7", { size: 13.5, weight: 500, fill: MUT });
-    H(d, `<img class="pix" src="img/crit_seeds.png" style="width:390px;display:block">`, X + 90, 410, 390);
+    Q("Best of 8 hides the typical sprite.", X, 320, W, 22);
+    did("We now judge every seed, blind (slide 7), and show whole rows of seeds, not just the best one.", X, 360, W);
+    lab(s, X, 432, "\"brick\", all 8 seeds, none picked");
+    txt(s, X, 472, "MP2 model", { size: 13.5, weight: 500, fill: MUT }); txt(s, X, 523, "Mosaic 7", { size: 13.5, weight: 500, fill: MUT });
+    H(d, `<img class="pix" src="img/crit_seeds.png" style="width:390px;display:block">`, X + 90, 444, 390);
   })();
 
   // ---------- 12: how we worked (same structure as MP2, what's new, and one idea start to finish) ----------
