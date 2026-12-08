@@ -173,13 +173,13 @@
   }
  },
  "blind": {
-  "prompt": "globe",
-  "i": 682,
+  "prompt": "bread loaf",
+  "i": 194,
   "blocks": [
    {
     "letter": "A",
     "model": "v4skd192",
-    "rec": 7
+    "rec": 8
    },
    {
     "letter": "B",
@@ -189,10 +189,10 @@
    {
     "letter": "C",
     "model": "v3",
-    "rec": 0
+    "rec": 2
    }
   ],
-  "best": "B",
+  "best": "tie",
   "source": "artifacts/bank/blind/base3"
  },
  "vlm_mc": {

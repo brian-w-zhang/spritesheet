@@ -116,7 +116,7 @@ key = json.load(open(os.path.join(B3, "key.json")))["key"]
 rev = {r["i"]: r for f in glob.glob(os.path.join(B3, "review_*.json")) for r in json.load(open(f))}
 sheets = json.load(open(os.path.join(B3, "sheets.json")))
 pr = {x["i"]: x["prompt"] for v in sheets.values() for x in v}
-I = next(i for i, p in pr.items() if p == "globe")
+I = next(i for i, p in pr.items() if p == "bread loaf")
 blocks = []
 for L in "ABC":
     m = key[str(I)][L]
