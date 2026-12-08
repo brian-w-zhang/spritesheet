@@ -7,8 +7,8 @@ The working copy is the Notion page "MP3 video script (source of truth)"; this f
 | Brian | 1 Cover · 2 Since MP2 · 3 Generations · 4 Training | 218 | 1:27 |
 | Sabrina | 5 How it draws · 6 Compiler · 7 Judging | 182 | 1:13 |
 | Adrian | 8 Gallery · 9 Critiques and Studio | 147 | 0:59 |
-| Mayank | 10 How we worked · 11 Use of AI · 12 Lessons | 195 | 1:18 |
-| **Total** | | **~742** | **~4:57** |
+| Mayank | 10 How we worked · 11 Use of AI · 12 Lessons | 225 | 1:30 |
+| **Total** | | **~772** | **~5:09** |
 
 ## 1 · Cover (Brian)
 Hi, we're Team Whiplash. In MP2, we built a text-to-pixel-art model that runs entirely as Google Sheets formulas. For MP3, we made it draw clearer sprites, run much faster, and show its work.
@@ -38,17 +38,17 @@ We built a generation bank of over seven hundred thousand sprites: seven thousan
 *[Cut to `img/bank_zoom.mp4` (7.5 s) from "Looking through the bank": the real atlas page with all 13 models, starting on earth golem, easing into a pan through four golems that blends into the zoom-out to the whole bank. Made by `scripts/deck_mp3_bankrec.py`.]*
 
 ## 9 · Critiques and Studio (Adrian)
-The peer critiques changed three things. A newcomer needs a path through 84 tabs, so we built Studio: panels beside the sprite, still pure formulas. Pick a step and it shows where the model looked, what it weighed, and how sure it was. A new prompt now draws in about ten seconds, and we judge every seed. We turned down a toy-sized sheet, to speed up the real one instead, and LAMBDA formulas, which break in the engines we check against. People naming sprites became our AI judges, to scale.
+We read every peer critique and prioritized the most common feedback: make it something people can learn from, make it faster, and show quality honestly. For learning, we built Studio: formula panels beside the sprite. Type a step and the live sheet shows where the model looked, the five patches it weighed, and how sure it was. A new prompt now draws in about ten seconds, and the bank shows every seed. We turned down a toy-sized sheet and LAMBDA formulas, and adapted people naming sprites into our AI judges.
 
 ## 10 · How we worked (Mayank)
-Same set-up as MP2: a weekly meeting to review results and pick the next idea, with Claude Code running it in between. One idea, start to finish: the teacher's higher-quality crabs became training data, the first student got clearer, a wider one fit the sheet as Mosaic five, and more drawings made Mosaic six.
+So how did we work? Like MP2, a weekly meeting picked the next idea, and Claude Code ran it in between, through one loop: train overnight, judge blind, look, then keep or drop. Take distillation. A meeting proposed letting our big model draw training data. The first student came back clearer, so we kept it. A wider student fit the sheet as Mosaic five, and a million drawings made Mosaic six.
 
 
 ## 11 · Use of AI (Mayank)
-We decided what to try; Claude Code built and ran it; AI judges scored blind. The checks caught three wrong claims. Size control was marked done but never reached the students; now tiny is a third the size. CLIP liked our MP2 model more than real sprites, so we dropped it. And validation loss said the teacher overfit, but it drew stronger snakes.
+That loop leaned on AI, with clear roles. We decided what to try; Claude Code built, trained and tested; AI judges scored blind. So every claim had to survive a check, and three didn't. Size control was marked done but never trained into the students; now tiny sprites are a third the size. CLIP preferred our MP2 model to real sprites, so we dropped it. And validation loss said the teacher overfit, yet its sprites kept improving.
 
 ## 12 · Doing more with less (Mayank)
-Our thesis: constraints breed creativity. On one laptop, every idea that worked came from a limit. The teacher is the ceiling: students climbed toward it, then stopped. Structure beats size, in the model and in the formulas. And every number has to earn our trust: loss and CLIP misled us. In SE 490, we'd scale the teacher and study distillation's scaling laws, try animation under the same limits, and compile other small models into sheets. Thanks for watching.
+Throughout this project, we believed constraints breed creativity: working with less forced us to understand more. The teacher sets the ceiling for its students. Structure beats size, in the model and in the formulas. And every number has to earn our trust. In the future, SpriteSheet could be a case study for distillation scaling laws and other frontier research. Or we could grow the project itself, with animated sprites or a small video model. Thanks for watching.
 
 ## Sources
 - Progress grid, generation cards, gallery (history, unseen pairs n_train = 0, wall), blind row, vision-judge example (E1 item 112 "a giant house", seed 2, raw answers in `artifacts/eval/e1/*/vlm.json`), crab story, teacher snake: `scripts/deck_mp3_figs.py` → `img/figs.json` (prompts, seeds, models).
