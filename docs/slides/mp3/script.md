@@ -29,7 +29,7 @@ The drawing loop is the same as MP2. Each word becomes a vector, four transforme
 Our compiler, Pixcell, turns the model into formulas. After profiling the real sheet in Chrome, we write one formula per row instead of one per multiply-add. One trap: array formulas can be silently wrong in Sheets, so every build is read back and checked pixel for pixel. We also corrected our MP2 timing: in the browser, the first redraw took six minutes, not two to three.
 
 ## 7 · Judging (Sabrina)
-Critics said best-of-eight hides typical quality, so we built two blind tests. Graders see all eight seeds with model names hidden: for "bread loaf", MP2's model got two of eight, Mosaic five got all eight. Across 744 prompts, recognisable seeds went from 36 to 61 percent. And a vision model sees only the picture and picks from five words: it called MP2's book a frog.
+Critics said best-of-eight hides typical quality, so we built two blind tests. Graders see all eight seeds with model names hidden: for "moth", MP2's model got three of eight, Mosaic five got all eight. Across 744 prompts, recognisable seeds went from 36 to 61 percent. And a vision model sees only the picture and picks from five words: it called MP2's book a frog.
 
 
 ## 8 · Gallery (Adrian)

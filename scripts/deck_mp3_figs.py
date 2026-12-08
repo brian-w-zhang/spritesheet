@@ -98,7 +98,7 @@ assert all(meta["prompts"][idx[p]].get("n_train") == 0 for p in UNSEEN)
 cells = [(k // 6, k % 6, sprite("v4skd256mtl", p, 1)) for k, p in enumerate(UNSEEN)]
 labelled(cells, 6, 208, CELL + 40, under={(k // 6, k % 6): p for k, p in enumerate(UNSEEN)}).save(os.path.join(OUT, "gallery_unseen.png"))
 WALL = ["candle", "tree stump", "fern frond", "acorn", "pouch", "cart wheel", "copper coin", "crystal shard", "barrel",
-        "crystal geode", "moth", "wraith"]
+        "crystal geode", "fence", "wraith"]
 blk = 2 * CELL + 6
 im = Image.new("RGB", (6 * (blk + 16) - 16, 2 * (blk + 40)), "white"); d = ImageDraw.Draw(im)
 for k, p in enumerate(WALL):
@@ -116,7 +116,7 @@ key = json.load(open(os.path.join(B3, "key.json")))["key"]
 rev = {r["i"]: r for f in glob.glob(os.path.join(B3, "review_*.json")) for r in json.load(open(f))}
 sheets = json.load(open(os.path.join(B3, "sheets.json")))
 pr = {x["i"]: x["prompt"] for v in sheets.values() for x in v}
-I = next(i for i, p in pr.items() if p == "bread loaf")
+I = next(i for i, p in pr.items() if p == "moth")
 blocks = []
 for L in "ABC":
     m = key[str(I)][L]

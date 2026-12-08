@@ -199,8 +199,8 @@
     };
     lane(0, "1 · Blind review of the bank, every seed", [["17,856 sprites", "744 prompts × 8 seeds × 3 models", 220], ["Names hidden", "each row's models shuffled into blocks A, B, C", 250], ["5 AI graders, one rubric", "\"How many of the 8 would a stranger name as the object?\"", 300, "agent"], ["Unblind", "a key maps A, B, C back to models", 200]], ["36%", "61%", "of seeds recognisable: MP2 model → Mosaic 5"]);
     // example row (real base3 row; A/B/C is the order the graders saw)
-    const F = { A: ["Mosaic 5 Small", 8], B: ["Mosaic 5", 8], C: ["Mosaic 3 (MP2)", 2] };
-    H(d, `<b style="font:600 14px var(--sans)">Example row</b><br><span class="mono" style="font-size:13px">"bread loaf"</span>`, 0, 140, 200, "", "line-height:1.5");
+    const F = { A: ["Mosaic 5", 8], B: ["Mosaic 3 (MP2)", 3], C: ["Mosaic 5 Small", 7] };
+    H(d, `<b style="font:600 14px var(--sans)">Example row</b><br><span class="mono" style="font-size:13px">"moth"</span>`, 0, 140, 200, "", "line-height:1.5");
     ["A", "B", "C"].forEach((L, k) => {
       const x = 210 + k * 410;
       H(d, `<img class="pix" src="img/blind_${L}.png" style="width:384px;display:block">`, x + 22, 138, 384);

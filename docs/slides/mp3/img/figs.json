@@ -167,32 +167,32 @@
     "crystal shard",
     "barrel",
     "crystal geode",
-    "moth",
+    "fence",
     "wraith"
    ]
   }
  },
  "blind": {
-  "prompt": "bread loaf",
-  "i": 194,
+  "prompt": "moth",
+  "i": 34,
   "blocks": [
    {
     "letter": "A",
-    "model": "v4skd192",
-    "rec": 8
-   },
-   {
-    "letter": "B",
     "model": "v4skd256",
     "rec": 8
    },
    {
-    "letter": "C",
+    "letter": "B",
     "model": "v3",
-    "rec": 2
+    "rec": 3
+   },
+   {
+    "letter": "C",
+    "model": "v4skd192",
+    "rec": 7
    }
   ],
-  "best": "tie",
+  "best": "A",
   "source": "artifacts/bank/blind/base3"
  },
  "vlm_mc": {
