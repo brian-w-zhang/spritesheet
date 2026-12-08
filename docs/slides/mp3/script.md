@@ -11,13 +11,13 @@ The working copy is the Notion page "MP3 video script (source of truth)"; this f
 | **Total** | | **~748** | **~4:59** |
 
 ## 1 · Cover (Brian)
-Hi, we're Team Whiplash. SpriteSheet is our text-to-pixel-art model that runs entirely as Google Sheets formulas. This term we made it draw clearer sprites, redraw in seconds, and explain itself.
+Hi, we're Team Whiplash. SpriteSheet is our text-to-pixel-art model that runs entirely as Google Sheets formulas. In MP3 we made it draw clearer sprites, redraw in seconds, and explain itself.
 
 ## 2 · Since MP2 (Brian)
 Each column is one prompt at one seed, drawn by every version: MP2's at the top, today's at the bottom. A vision model that sees only the picture now names 67 percent of our sprites, about as many as real training sprites, and twice as many have clear shapes. The workbook went from half a million formulas to eighteen thousand, and the first redraw from six minutes to thirty seconds.
 
 ## 3 · Generations (Brian)
-We call each model generation Mosaic; MP2 ended on Mosaic three. This term added four, each testing one idea. Four picks colours first, then colour-free shapes. Five learns from a bigger teacher model. Six learns from five times more teacher drawings. Seven understands size words. The judge's scores climb, then level off.
+We call each model generation Mosaic; MP2 ended on Mosaic three. MP3 added four, each testing one idea. Four picks colours first, then colour-free shapes. Five learns from a bigger teacher model. Six learns from five times more teacher drawings. Seven understands size words. The judge's scores climb, then level off.
 
 ## 4 · Training (Brian)
 Our strongest model was too big for a sheet, so it became a teacher: it drew a million sprites, and a smaller student that fits the sheet learned from them. That's knowledge distillation. A million drawings beat 200 thousand; two million didn't help. For Mosaic seven we shrank some training sprites and captioned them tiny, small or little, and all three words now work.
