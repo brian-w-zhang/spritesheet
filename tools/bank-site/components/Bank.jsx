@@ -46,6 +46,7 @@ export default function Bank() {
   const [cat, setCat] = useState("");
   const [ax, setAx] = useState("");
   const [q, setQ] = useState("");
+  const [pin, setPin] = useState(null);   // Random: show exactly one prompt
   const [stars, setStars] = useState(() => new Set());
   const [shown, setShown] = useState(0);
   const sentinel = useRef(null);
@@ -90,6 +91,7 @@ export default function Bank() {
     if (!meta || !models) return [];
     const ql = q.trim().toLowerCase();
     const ok = (i) => { const p = meta.prompts[i];
+      if (pin !== null) return i === pin;
       return (!cat || p.category === cat) && (!ax || axisOf(p) === ax) && (!ql || p.prompt.includes(ql) || p.base === ql); };
     const P = meta.prompts.length;
     if (view === "rows") {
@@ -118,7 +120,7 @@ export default function Bank() {
     return it.sort((a, b) => (kk.get(a) < kk.get(b) ? -1 : kk.get(a) > kk.get(b) ? 1 : 0));
     // stars only matter for the starred view
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [meta, models, view, mk, sort, cat, ax, q, view === "stars" ? stars : null]);
+  }, [meta, models, view, mk, sort, cat, ax, q, pin, view === "stars" ? stars : null]);
 
   const chunk = view === "rows" ? 25 : 240;
   useEffect(() => { setShown(chunk); window.scrollTo({ top: 0 }); }, [items, chunk]);
@@ -185,7 +187,8 @@ export default function Bank() {
           <option value="">All</option>{cats.map((c) => <option key={c} value={c}>{catName(c)}</option>)}</select></label>
         <label>Adjective <select value={ax} onChange={(e) => setAx(e.target.value)}>
           {AXES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
-        <input type="search" placeholder="Search prompts" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Filter prompts" />
+        <input type="search" placeholder="Search prompts" value={q} onChange={(e) => { setPin(null); setQ(e.target.value); }} aria-label="Filter prompts" />
+        <button disabled={!meta} title="Jump to a random prompt (all models, all seeds)" onClick={() => { const i = Math.floor(Math.random() * meta.prompts.length); setView("rows"); setPin(i); setQ(meta.prompts[i].prompt); }}>Random</button>
         <button onClick={exportStars} disabled={!stars.size}>Export stars</button>
         <span className="count">{models ? `${items.length.toLocaleString()} ${view === "rows" ? "prompts" : "sprites"} · ${stars.size} starred` : ""}</span>
       </div></div>
@@ -197,7 +200,7 @@ export default function Bank() {
               <div>
                 <h2>{p.prompt}</h2>
                 <div className="meta">
-                  {a === "plain" ? catName(p.category) : <>{AXIS_NAME[a] || a} variant of <button onClick={() => { setQ(p.base); setSort("group"); }}>{p.base}</button></>}
+                  {a === "plain" ? catName(p.category) : <>{AXIS_NAME[a] || a} variant of <button onClick={() => { setPin(null); setQ(p.base); setSort("group"); }}>{p.base}</button></>}
                   <br />{(p.n_train || 0).toLocaleString()} training captions
                 </div>
               </div>
