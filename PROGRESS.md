@@ -5,6 +5,7 @@
   - deck cut to 8 slides (course limit 5–8): `docs/slides/mp3/index.html` and `slides.pdf`;
   - 4-speaker script, ~4:24: the Notion page "MP3 video script (source of truth)", mirrored in `docs/slides/mp3/script.md`;
   - yellow cells for the team: process sentence, own AI experience, licence choice, learner and human naming tests.
+- **Studio layout 2 (D-71), live on `v3`:** panels beside the sprite (overlay with attention tint, top-5 shapes, words), certainty bars on a 64-checkbox step track under it (step = furthest ticked box). Verified live: `studio_sheet_v3.json` pass, max err 1.1e-14, 0 error cells; ticking box 50 in Chrome jumped to step 50. Redeploy Studio only with `scripts/push_studio.py --model artifacts/model/v4s_kd256mtl_sheet_mm --sheet v3`. To do: deck Studio slide (new screenshot, `Prompt!C38:BN38` track instead of B89) and a replay re-render.
 - **Mural 3:** live on the probe sheet. The first render matches the reference (7.9 s). The A4 read-back and Studio check are running in `artifacts/runs/logs/mural3_chain.txt`.
 - **Bank site:** copy trimmed and the atlas carries Mural 1–3. Deployed to spritesheet-bank.vercel.app; redeploy after the latest edits.
 - **Mural 4 (D-68, in progress):** CC0 art (Cleveland) + SD-Turbo teacher data downloading and generating into `data/raw/mural4/`. Tokenizer chosen as 64×64 with 4×4 learned patches (docs/09). Next:

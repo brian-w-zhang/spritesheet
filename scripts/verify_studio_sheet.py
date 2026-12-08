@@ -1,6 +1,7 @@
-"""Check the D-65 Studio panels on a deployed v4 sheet: for each (prompt, seed, patch) write the inputs, wait for the
-sprite, read Studio + Prompt back and compare p(picked), top-5, certainty, word/patch attention and the whole-grid
-panels with reference_p. Also times how long a patch-# edit takes to show.
+"""Check the D-65 Studio panels (D-71 layout) on a deployed v4 sheet: for each (prompt, seed, step) tick the step
+track, write the inputs, wait for the sprite, read Studio + Prompt back and compare p(picked), top-5, certainty,
+word/patch attention, the overlay (sprite so far + attention level) and the certainty bars with reference_p. Also
+times how long a one-box step edit takes to show, and restores the sheet's prompt, seed and step afterwards.
 
 uv run python scripts/verify_studio_sheet.py --model artifacts/model/v4s_kd256mtl_sheet_mm --sheet probe
 → artifacts/metrics/studio_sheet_<sheet>.json
@@ -13,6 +14,7 @@ import numpy as np  # noqa: E402
 
 from spritesheet import reference_p as RP, tokenizer as T  # noqa: E402
 from spritesheet.pixcell import gates as G, sheets  # noqa: E402
+from spritesheet.pixcell.emit_studio import DEFAULT_PATCH, track_values  # noqa: E402
 from spritesheet.pixcell.workbook import rng  # noqa: E402
 
 CASES = [("a frog", 1, 28), ("a golden crown", 2, 10), ("a blue potion", 1, 50)]
@@ -35,12 +37,15 @@ def main():
     S, Ks, L, Tn, layers = cfg.get("slots", 0), cfg.get("Ks", cfg["Kp"]), cfg["L"], cfg["T"], cfg["layers"]
     NP, Gd, P_ = Tn - S, int(round((Tn - S) ** 0.5)), cfg["P"]
     vix = T.index_vocab(vocab)
-    sr, sc = info["sel_cell"]
+    tr = info["track"]
+    rt = f"'Prompt'!{rng(tr['r'], tr['c0'], tr['r'], tr['c0'] + tr['n'] - 1)}"
+    set_step = lambda q: cl.values_batch_update([{"range": rt, "values": [track_values(info, q)]}], "USER_ENTERED")
+    cur = cl.call("GET", "/values/'Prompt'!B2:B3")["values"]
     nr, nc = wb.dims("Studio")
     pr_, pc_ = wb.dims("Prompt")
     res = []
     for prompt, seed, q in (CASES_MURAL if cfg.get("family") == "mural" else CASES):
-        cl.values_batch_update([{"range": f"'Prompt'!{rng(sr, sc, sr, sc)}", "values": [[q]]}], "RAW")
+        set_step(q)
         got = sheets.set_prompt_and_read(prompt, seed, cl, wb, timeout=1800)
         t0 = time.time()
         for _ in range(120):        # the Studio tab follows the sprite; wait until its selected patch reads back
@@ -78,32 +83,44 @@ def main():
         n = px.shape[0]
         qi = np.array([[(y // P_) * Gd + x // P_ + 1 for x in range(n)] for y in range(n)])
         grab = lambda b: np.array([[cell(pv, b["r0"] - 1 + y, b["c0"] - 1 + x) for x in range(n)] for y in range(n)], object)
-        mask = info["mask_class"]
-        grids_ok = all((grab(fb) == np.where(qi <= (k + 1) * NP // len(info["film"]), px, mask)).all()
-                       for k, fb in enumerate(info["film"]))
-        grids_ok &= bool((grab(info["partial"]) == np.where(qi <= q, px, mask)).all())
+        mask, tint = info["mask_class"], info["tint"]
+        patt = np.array([[cell(st, r_p - 1 + i, j) for j in range(Gd)] for i in range(Gd)], float).ravel()
+        mx = max(patt[:q - 1].max() if q > 1 else 0.0, 1e-12)
+        lvl = np.where(qi < q, np.floor(3 * patt[np.clip(qi - 1, 0, NP - 1)] / mx + 0.5), 0)
+        want_ov = np.where(qi > q, mask, px + tint * np.where(qi == q, info["cur"], lvl))
+        grids_ok = bool((grab(info["overlay"]) == want_ov).all())
+        b = info["bars"]
+        cert = [probs(S + i)[f["codes"][S + i]] for i in range(NP)]
+        bars = np.array([[cell(pv, b["r0"] - 1 + i, b["c0"] - 1 + j) for j in range(b["cols"])] for i in range(b["rows"])])
+        want_b = np.array([[(2 if j + 1 == q else 0) + (1 if cert[j] >= (b["rows"] - i - 0.5) / b["rows"] else 0)
+                            for j in range(b["cols"])] for i in range(b["rows"])])
+        grids_ok &= bool((bars == want_b).all())
         errs = sum(1 for row in pv + st for v in row if isinstance(v, str) and v.startswith("#"))
         res.append({"prompt": prompt, "seed": seed, "patch": q, "sprite_match": bool((np.asarray(got["classes"]) == px).all()),
                     "top5_match": ok_top, "max_abs_err": float(max(err)), "grids_match": bool(grids_ok),
                     "error_cells": errs, "studio_lag_s": round(time.time() - t0, 1), "sprite_s": round(got["elapsed_s"], 1)})
         print(res[-1], flush=True)
-    # a patch-# edit alone (no prompt change): time until Studio!A1 shows it
+    # a one-box step edit alone (no prompt change): time until Studio!A1 shows it
     q2 = 40
+    set_step(q2 - 1)
+    time.sleep(5)
     t0 = time.time()
-    cl.values_batch_update([{"range": f"'Prompt'!{rng(sr, sc, sr, sc)}", "values": [[q2]]}], "RAW")
+    cl.values_batch_update([{"range": f"'Prompt'!{rng(tr['r'], tr['c0'] + q2 - 1, tr['r'], tr['c0'] + q2 - 1)}",
+                             "values": [[True]]}], "USER_ENTERED")
     while time.time() - t0 < 300:
         v = sheets.read_ranges(cl, ["'Studio'!A1:H1"])[0]
         if v and v[0][0] == q2:
             break
         time.sleep(0.5)
     sel_s = round(time.time() - t0, 1)
-    cl.values_batch_update([{"range": f"'Prompt'!{rng(sr, sc, sr, sc)}", "values": [[28]]}], "RAW")
-    out = {"model": src.get("source"), "sheet": a.sheet, "cases": res, "patch_edit_s": sel_s,
+    set_step(DEFAULT_PATCH)
+    sheets.set_prompt_and_read(cur[0][0], float(cur[1][0]), cl, wb, timeout=1800)   # restore the sheet's prompt
+    out = {"model": src.get("source"), "sheet": a.sheet, "cases": res, "step_edit_s": sel_s,
            "pass": all(r["sprite_match"] and r["top5_match"] and r["grids_match"] and r["max_abs_err"] < 1e-9
                        and r["error_cells"] == 0 for r in res), "time": time.strftime("%Y-%m-%d %H:%M"),
-           "note": "API timings include read latency; error_cells excludes nothing (SPARKLINE works in Sheets)"}
+           "note": "API timings include read latency; layout D-71 (overlay, certainty bars, step track)"}
     json.dump(out, open(os.path.join(ROOT, "artifacts", "metrics", f"studio_sheet_{a.sheet}.json"), "w"), indent=1)
-    print("pass:", out["pass"], "patch edit:", sel_s, "s")
+    print("pass:", out["pass"], "step edit:", sel_s, "s")
 
 
 if __name__ == "__main__":

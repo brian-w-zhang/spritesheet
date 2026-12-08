@@ -412,15 +412,19 @@ def render_spec(wb: Workbook) -> dict:
     pixel_rows / pixel_cols: runs (first, last) of rows/columns to make square; label_rows: filmstrip captions."""
     d = wb.meta["display"]
     st = wb.meta.get("studio") or {}
-    st_grids = st.get("film", []) + st.get("cands", []) + ([st["partial"]] if st else [])
+    st_grids = st.get("cands", []) + ([st["overlay"]] if st else [])   # D-71: overlay level 0 = plain class colours
     films = wb.meta.get("filmstrip", []) + st_grids
     grids = [(d["r0"], d["c0"], d["n"])] + [(f["r0"], f["c0"], f["n"]) for f in films]
     classes = list(enumerate([DISPLAY_BG] + list(wb.meta.get("palette_hex", []))))
     if wb.meta.get("mask_class") is not None:
         classes.append((wb.meta["mask_class"], wb.meta["mask_colour"]))
-    sq = grids + ([(st["heat"]["r0"], st["heat"]["c0"], st["heat"]["n"])] if st else [])   # heat map: square, no class colours
-    rows = [r for r0, _, n in sq for r in range(r0, r0 + n)]
-    cols = [c for _, c0, n in sq for c in range(c0, c0 + n)]
+    sq = [(r0, c0, n, n) for r0, c0, n in grids]
+    if st:   # D-71 certainty bars + step track: square cells, no class colours
+        b = st["bars"]
+        sq.append((b["r0"], b["c0"], b["rows"], b["cols"]))
+    rows = [r for r0, _, nr, _ in sq for r in range(r0, r0 + nr)]
+    cols = [c for _, c0, _, nc in sq for c in range(c0, c0 + nc)]
+    sq = [(r0, c0, nr) for r0, c0, nr, _ in sq]
     gap_cols = [c for _, c0, n in sq for c in (c0 - 1,) if c0 - 1 > 2]   # the 1-column gap between thumbnails
     return {"grids": grids, "classes": classes, "pixel_rows": _runs(rows), "pixel_cols": _runs(cols + gap_cols),
             "label_rows": [f["label_row"] for f in films]}

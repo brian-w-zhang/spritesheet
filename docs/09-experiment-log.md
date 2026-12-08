@@ -1341,3 +1341,13 @@ The paired difference is +0.009 [−0.005, 0.022]. The 2M student was better on 
   - Mosaic 7 picks 4 palette colours (slots), not 8.
   - The VLM judge sees seeds 1–4, not all 8.
   - The MP2 vs now speed comparison is now first edit vs first edit (378 s vs 32 s); warm edits on MP2's sheet were never measured.
+
+### Studio layout 2 on the live Mosaic 7 sheet (2026-12-07) [metrics/studio_sheet_v3.json; D-71]
+- **What changed:** the filmstrip and separate heat map are gone. Right of the sprite: the sprite so far with attention tinted green on it (the current patch amber), then the top-5 shapes side by side, the pick, and per-word attention. One row under the sprite: certainty bars (one column per step, the current step amber) on a 64-checkbox step track; the step is the furthest ticked box.
+- **Deploy:** `scripts/push_studio.py` rewrote only the Prompt and Studio tabs of the `v3` sheet (8 API requests, ~170 s), keeping "a red potion", seed 5.
+- **Live check** (`verify_studio_sheet.py`, 3 prompts at steps 28, 10, 50): sprite pixel-identical to reference_p, top-5 match, max abs error 1.1e-14, overlay and certainty bars cell-exact, 0 error cells, `pass: true`. One extra ticked box shows in Studio after 1.9 s (API timing).
+- **In the browser (my Chrome tab):** clicking box 50 jumped the panels to step 50; unticking it went back to step 28.
+- **Auto-advance, re-checked:** the sheet reports `autoRecalc: ON_CHANGE`. The other API settings are MINUTE and HOUR, so a NOW()-driven play mode could move at most one step a minute and would need a spreadsheet-wide setting. Not built; the replay video stays the way to show it moving.
+- **Tests:** `tests/test_pixcell_p.py` 16 passed (overlay and bars checked cell by cell, including a jump track); the other suites 37 passed.
+- **Not done:** the deck's Studio slide still shows the old screenshot and `Prompt!B89`; the replay video was not re-rendered with the new overlay (`studio_replay.py` is updated but not re-run).
+

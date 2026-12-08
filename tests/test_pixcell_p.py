@@ -140,12 +140,16 @@ def test_studio_panels(render, kind):
     assert lint.lint(wb)["violations"] == []
     S, Ks, L, T, H = cfg.get("slots", 0), cfg.get("Ks", cfg["Kp"]), cfg["L"], cfg["T"], cfg["H"]
     NP, Gd = T - S, int(round((T - S) ** 0.5))
-    sr, sc = info["sel_cell"]
-    cases = [("a red apple", 1, 3), ("Big blue CAT with a hat!!", 7, 16), ("zzzunknown", 2, 1)]
-    out = HF.run(wb, [{"prompt": p, "seed": s, "set": [("Prompt", sr, sc, float(q))], "read": ["Studio", "Prompt"]}
-                      for p, s, q in cases])
+    from spritesheet.pixcell.emit_studio import track_values
+    tr = info["track"]
+    def track(q, jump=False):   # D-71: step = the furthest ticked box (jump: only that box ticked, plus box 1)
+        v = [k == 0 or k == q - 1 for k in range(tr["n"])] if jump else track_values(info, q)
+        return [("Prompt", tr["r"], tr["c0"] + k, x) for k, x in enumerate(v)]
+    cases = [("a red apple", 1, 3, False), ("Big blue CAT with a hat!!", 7, 16, True), ("zzzunknown", 2, 1, False)]
+    out = HF.run(wb, [{"prompt": p, "seed": s, "set": track(q, j), "read": ["Studio", "Prompt"]}
+                      for p, s, q, j in cases])
     vi = TK.index_vocab(vocab)
-    for (p, s, q), r in zip(cases, out["runs"]):
+    for (p, s, q, _), r in zip(cases, out["runs"]):
         g = r["values"]["Studio"]
         ids = TK.encode(p, vi)
         f = RP.forward(ids, s, w, cfg, keep=True)
@@ -177,26 +181,31 @@ def test_studio_panels(render, kind):
                 k = L + S + i * Gd + j
                 want = np.mean([a[k] if k < len(a) else 0.0 for a in A])
                 assert abs(g[r_p - 1 + i][j] - want) < 1e-9
-        if render:   # whole-grid panels: filmstrip frames, the partial sprite and the upsampled heat map
+        if render:   # whole-grid panels (D-71): the overlay (sprite so far + attention level) and the certainty bars
             pv, px, P_ = r["values"]["Prompt"], f["pixels"], cfg["P"]
             n = px.shape[0]
             qi = np.array([[(y // P_) * Gd + x // P_ + 1 for x in range(n)] for y in range(n)])
             grab = lambda b: np.array([[pv[b["r0"] - 1 + y][b["c0"] - 1 + x] for x in range(n)] for y in range(n)], object)
-            mask = info["mask_class"]
-            for k, fb in enumerate(info["film"]):
-                upto = (k + 1) * NP // len(info["film"])
-                assert (grab(fb) == np.where(qi <= upto, px, mask)).all()
-            assert (grab(info["partial"]) == np.where(qi <= q, px, mask)).all()
-            hv = grab(info["heat"])
+            mask, tint = info["mask_class"], info["tint"]
+            patt = np.array([[g[r_p - 1 + i][j] for j in range(Gd)] for i in range(Gd)])
+            earlier = patt.ravel()[:q - 1]
+            mx = earlier.max() if len(earlier) else 0.0
+            ov = grab(info["overlay"])
             for y in range(n):
                 for x in range(n):
                     k = int(qi[y, x])
-                    if k == q:
-                        assert hv[y, x] == -1
-                    elif k > q:
-                        assert hv[y, x] in ("", None)
+                    if k > q:
+                        assert ov[y, x] == mask
+                    elif k == q:
+                        assert ov[y, x] == px[y, x] + tint * info["cur"]
                     else:
-                        assert abs(hv[y, x] - g[r_p - 1 + (k - 1) // Gd][(k - 1) % Gd]) < 1e-12
+                        lvl = int(3 * patt.ravel()[k - 1] / max(mx, 1e-12) + 0.5)
+                        assert ov[y, x] == px[y, x] + tint * lvl, (p, y, x, ov[y, x], lvl)
+            b = info["bars"]
+            bars = np.array([[pv[b["r0"] - 1 + i][b["c0"] - 1 + j] for j in range(b["cols"])] for i in range(b["rows"])])
+            want = np.array([[(2 if j + 1 == q else 0) + (1 if cert[j] >= (b["rows"] - i - 0.5) / b["rows"] else 0)
+                              for j in range(b["cols"])] for i in range(b["rows"])])
+            assert (bars == want).all()
         bad = [(sh, i, j, v) for sh in ("Studio", "Prompt") for i, row in enumerate(r["values"][sh]) for j, v in
-               enumerate(row) if isinstance(v, str) and v.startswith("#") and not (sh == "Prompt" and (i + 1, j + 1) == info["cert_cell"])]
+               enumerate(row) if isinstance(v, str) and v.startswith("#")]
         assert not bad, bad[:5]

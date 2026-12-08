@@ -366,39 +366,61 @@ def format_prompt(cl: Client, wb: Workbook, gid: int, pixel=PIXEL) -> dict:
                 "format": {"backgroundColor": rgb(hx)}}}}})
         reqs.append(dim("ROWS", pr["r0"], pr["r0"], pixel))
     st = wb.meta.get("studio")
-    if st:   # D-65 Studio panels: heat map colours, sparkline row, bold titles, the editable patch # cell
-        h = st["heat"]
-        hg = grid(h["r0"], h["c0"], h["n"], h["n"])
-        reqs.append({"repeatCell": {"range": hg, "cell": hide, "fields": "userEnteredFormat.numberFormat"}})
-        reqs.append({"addConditionalFormatRule": {"index": 0, "rule": {"ranges": [hg], "booleanRule": {
-            "condition": {"type": "NUMBER_EQ", "values": [{"userEnteredValue": "-1"}]},
-            "format": {"backgroundColor": rgb("#1d1b20")}}}}})
-        reqs.append({"addConditionalFormatRule": {"index": 1, "rule": {"ranges": [hg], "gradientRule": {
-            "minpoint": {"color": rgb("#f4f1f6"), "type": "NUMBER", "value": "0"},
-            "maxpoint": {"color": rgb("#1f7a45"), "type": "MAX"}}}}})
-        reqs.append(dim("ROWS", st["cert_cell"][0], st["cert_cell"][0], 64))
-        for r in st["title_rows"]:
-            reqs.append({"repeatCell": {"range": grid(r, 2, 1, 1), "cell": {"userEnteredFormat": {
+    if st:   # D-65 Studio panels, D-71 layout: overlay tints, certainty bars, step track, panel text
+        from .emit_studio import CUR_RGB, TINT_ALPHA, TINT_RGB
+        reqs.append(dim("COLUMNS", 2, 2, 220))     # narrower input column so the panels fit beside the sprite
+        reqs += [dim("ROWS", r, r, 20) for r in st["title_rows"]]
+
+        def blend(hx, top, a):
+            c, t = rgb(hx), rgb(top)
+            return {k: (1 - a) * c[k] + a * t[k] for k in c}
+        o = st["overlay"]
+        og = grid(o["r0"], o["c0"], o["n"], o["n"])
+        n_rules = len(sp["classes"])
+        for lvl, a in TINT_ALPHA.items():   # overlay value = class + TINT * level, pre-blended "fake transparency"
+            for k, hx in sp["classes"]:
+                if k == wb.meta.get("mask_class"):
+                    continue
+                reqs.append({"addConditionalFormatRule": {"index": n_rules, "rule": {"ranges": [og], "booleanRule": {
+                    "condition": {"type": "NUMBER_EQ", "values": [{"userEnteredValue": str(k + st["tint"] * lvl)}]},
+                    "format": {"backgroundColor": blend(hx, CUR_RGB if lvl == st["cur"] else TINT_RGB, a)}}}}})
+                n_rules += 1
+        b = st["bars"]
+        bg = grid(b["r0"], b["c0"], b["rows"], b["cols"])
+        reqs.append({"repeatCell": {"range": bg, "cell": hide, "fields": "userEnteredFormat.numberFormat"}})
+        for k, hx in ((0, "#f1eef4"), (1, "#3f8f5c"), (2, "#fdebc2"), (3, "#e08a00")):
+            reqs.append({"addConditionalFormatRule": {"index": n_rules, "rule": {"ranges": [bg], "booleanRule": {
+                "condition": {"type": "NUMBER_EQ", "values": [{"userEnteredValue": str(k)}]},
+                "format": {"backgroundColor": rgb(hx)}}}}})
+            n_rules += 1
+        t = st["track"]
+        tg = grid(t["r"], t["c0"], 1, t["n"])
+        reqs.append({"setDataValidation": {"range": tg, "rule": {"condition": {"type": "BOOLEAN"}, "showCustomUi": True,
+                                                                  "inputMessage": "Tick to move the step here; untick to go back"}}})
+        reqs.append({"repeatCell": {"range": tg, "cell": {"userEnteredFormat": {
+            "horizontalAlignment": "CENTER", "textFormat": {"foregroundColor": rgb("#2e7d4f")}}},
+            "fields": "userEnteredFormat(horizontalAlignment,textFormat.foregroundColor)"}})
+        reqs.append({"repeatCell": {"range": grid(t["r"], 2, 1, 1), "cell": {"userEnteredFormat": {
+            "horizontalAlignment": "RIGHT", "backgroundColor": rgb("#fff6d6")}},
+            "fields": "userEnteredFormat(horizontalAlignment,backgroundColor)"}})
+        # panel text in the 12 px pixel rows: small type
+        pc = st["panel_c0"]
+        reqs.append({"repeatCell": {"range": grid(o["r0"], pc, o["n"], 60), "cell": {"userEnteredFormat": {
+            "textFormat": {"fontSize": 7}, "verticalAlignment": "MIDDLE"}},
+            "fields": "userEnteredFormat(textFormat.fontSize,verticalAlignment)"}})
+        w0, nw = st["word_rows"]
+        wc, wn = st["word_cols"]
+        for i in range(nw):
+            reqs.append({"mergeCells": {"range": grid(w0 + i, wc, 1, wn), "mergeType": "MERGE_ALL"}})
+        reqs.append({"repeatCell": {"range": grid(w0, wc, nw, 1), "cell": {"userEnteredFormat": {
+            "horizontalAlignment": "RIGHT", "textFormat": {"bold": True, "fontSize": 7}}},
+            "fields": "userEnteredFormat(horizontalAlignment,textFormat.bold,textFormat.fontSize)"}})
+        reqs.append({"repeatCell": {"range": grid(w0, wc + wn, nw, 1), "cell": {"userEnteredFormat": {
+            "textFormat": {"foregroundColor": rgb("#2e7d4f"), "fontSize": 7}}},
+            "fields": "userEnteredFormat(textFormat.foregroundColor,textFormat.fontSize)"}})
+        for r, c in st["bold"]:
+            reqs.append({"repeatCell": {"range": grid(r, c, 1, 1), "cell": {"userEnteredFormat": {
                 "textFormat": {"bold": True}}}, "fields": "userEnteredFormat.textFormat.bold"}})
-        if "word_rows" in st:   # attention bars in the "computed" green
-            w0, nw = st["word_rows"]
-            reqs.append({"repeatCell": {"range": grid(w0, 2, nw, 1), "cell": {"userEnteredFormat": {
-                "textFormat": {"foregroundColor": rgb("#2e7d4f")}}}, "fields": "userEnteredFormat.textFormat.foregroundColor"}})
-            reqs.append({"repeatCell": {"range": grid(w0, 1, nw, 1), "cell": {"userEnteredFormat": {
-                "horizontalAlignment": "RIGHT", "textFormat": {"bold": True}}},
-                "fields": "userEnteredFormat(horizontalAlignment,textFormat.bold)"}})
-        sr, scol = st["sel_cell"]
-        reqs.append({"repeatCell": {"range": grid(sr, scol, 1, 1), "cell": {"userEnteredFormat": {
-            "backgroundColor": rgb("#fff6d6"), "horizontalAlignment": "LEFT"}},
-            "fields": "userEnteredFormat(backgroundColor,horizontalAlignment)"}})
-        n_steps = st.get("steps", 64)
-        # D-69 replay: a step dropdown. Labels are zero-padded text ("01".."64") because Sheets lists dropdown
-        # items in text order; the cell is formatted as text and Studio!A1 reads it with VALUE().
-        reqs.append({"repeatCell": {"range": grid(sr, scol, 1, 1), "cell": {"userEnteredFormat": {
-            "numberFormat": {"type": "TEXT"}}}, "fields": "userEnteredFormat.numberFormat"}})
-        reqs.append({"setDataValidation": {"range": grid(sr, scol, 1, 1), "rule": {
-            "condition": {"type": "ONE_OF_LIST", "values": [{"userEnteredValue": "%02d" % i} for i in range(1, n_steps + 1)]},
-            "strict": False, "showCustomUi": True, "inputMessage": f"Pick a step 01-{n_steps} to replay the drawing"}}})
     cl.batch_update(reqs)
     # read back the achieved sizes (display corner, and the last thumbnail's corner when there is a filmstrip)
     out = {"requested_px": pixel, "grids": len(sp["grids"]), "cf_rules": len(sp["classes"])}

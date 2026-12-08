@@ -262,8 +262,7 @@ def compile_p(w, cfg, vocab_words, palette_hex, default_prompt="a red frog", def
         emit_tour(wb, w, cfg, L, T, S, N, g)
     from .emit_studio import emit_studio, studio_supported
     if cfg.get("studio", True) and studio_supported(wb, cfg):
-        from .emit import DISPLAY_R0
-        emit_studio(wb, cfg, L, T, S, render, DISPLAY_R0 + NPX + 2)
+        emit_studio(wb, cfg, L, T, S, render)
     return wb
 
 
