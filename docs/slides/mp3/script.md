@@ -1,14 +1,14 @@
-# MP3 narration (13 slides, 4 speakers, under 5 minutes)
+# MP3 narration (12 slides, 4 speakers, under 5 minutes)
 
 The working copy is the Notion page "MP3 video script (source of truth)"; this file mirrors it. Every number is on a slide and comes from `artifacts/metrics` (sources at the end). Budget: 150 words a minute. 
 
 | Speaker | Slides | Words | Time |
 |---|---|---|---|
 | Brian | 1 Cover · 2 Since MP2 · 3 Generations · 4 Training | 213 | 1:25 |
-| Sabrina | 5 How it draws · 6 Compiler · 7 Judging | 182 | 1:13 |
-| Adrian | 8 Gallery · 9 Studio · 10 Critiques | 159 | 1:04 |
-| Mayank | 11 How we worked · 12 Use of AI · 13 Lessons | 182 | 1:13 |
-| **Total** | | **~736** | **~4:54** |
+| Sabrina | 5 How it draws · 6 Compiler · 7 Judging | 183 | 1:13 |
+| Adrian | 8 Gallery · 9 Critiques and Studio | 139 | 0:56 |
+| Mayank | 10 How we worked · 11 Use of AI · 12 Lessons | 182 | 1:13 |
+| **Total** | | **~717** | **~4:47** |
 
 ## 1 · Cover (Brian)
 Hi, we're Team Whiplash. SpriteSheet turns a text prompt into pixel art, and every step of the model is a Google Sheets formula. Every sprite behind me was drawn by this term's model.
@@ -35,20 +35,17 @@ Critics said best-of-eight hides typical quality, so we built two blind tests. G
 ## 8 · Gallery (Adrian)
 We trained thirteen model variants. Here's the history, one prompt per column. On the right, Mosaic seven on word pairs it never saw together, like a magic golem, and every seed, none picked. All seven thousand prompts are in our online bank; four-legged animals are still weak.
 
-## 9 · Studio (Adrian)
-Critics said a newcomer needs a path through the tabs, so we built Studio beside the sprite. Type a step number. You see the sprite so far, green where the model looked, the five shapes it weighed, and how much it listened to each word. Still pure formulas.
+## 9 · Critiques and Studio (Adrian)
+Three critiques changed the project. The biggest: a newcomer needs a path through the tabs. So we built Studio right beside the sprite, still pure formulas. Type a step number: green shows the patches the model looked at, then the five shapes it weighed, how much it listened to each word, and how sure it was at every step. The sheet was too slow, so we profiled it and cut the first redraw to thirty-two seconds. And guidance, which pushes each pick toward the prompt, added nothing for Mosaic five after distillation.
 
-## 10 · Critiques (Adrian)
-Three critiques changed the project. Studio was the biggest: at step fifty, green shows the patches the model is looking at. The sheet was too slow, so we profiled it and cut the first redraw to thirty-two seconds. And when we tested guidance, it added nothing after distillation, so a build can drop a third of its tabs.
-
-## 11 · How we worked (Mayank)
+## 10 · How we worked (Mayank)
 Same set-up as MP2: we met weekly to pick the next idea, and Claude Code ran it in between, now with parallel agents and AI judges. Here's one idea, start to finish. Our big model drew the best crabs but was too big for a sheet, so it drew training data for a small student. The first student got clearer; a wider one fit the sheet as Mosaic five, and more drawings made Mosaic six.
 
 
-## 12 · Use of AI (Mayank)
+## 11 · Use of AI (Mayank)
 We decided, Claude Code built and ran, and AI judges scored blind. The checks caught three claims. Size control was "done", but never trained into the students; now tiny is a third the size. CLIP liked our MP2 model more than real sprites, so we dropped it. And loss said the teacher overfit, but it drew our best snakes.
 
-## 13 · Lessons and where it could go (Mayank)
+## 12 · Lessons and where it could go (Mayank)
 We learned to grade what people see, measure the real product, and that a good teacher beats a bigger student. Next time, we'd ask people sooner. Where it could go: Pixcell could compile any small model into a sheet you learn from, cell by cell. Thanks for watching.
 
 ## Sources
