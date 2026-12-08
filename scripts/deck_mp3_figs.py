@@ -140,7 +140,7 @@ for m, bank in (("v3", "v3"), ("v4skd256mtl_g3", "v4skd256mtl")):
 figs["vlm_mc"] = vlm
 
 # 6 · critique evidence: all 8 seeds, MP2 model vs Mosaic 7
-CRIT = "treasure chest"
+CRIT = "brick"
 save("crit_seeds.png", tile([[sprite(g, CRIT, s) for s in range(1, 9)] for g in ("v3", "v4skd256mtl")], gap=2, rgap=4), 3)
 figs["crit"] = {"prompt": CRIT, "rows": ["v3", "v4skd256mtl"]}
 

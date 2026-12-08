@@ -6,9 +6,9 @@ The working copy is the Notion page "MP3 video script (source of truth)"; this f
 |---|---|---|---|
 | Brian | 1 Cover · 2 Since MP2 · 3 Generations · 4 Training | 213 | 1:25 |
 | Sabrina | 5 How it draws · 6 Compiler · 7 Judging | 183 | 1:13 |
-| Adrian | 8 Gallery · 9 Critiques and Studio | 139 | 0:56 |
+| Adrian | 8 Gallery · 9 Critiques and Studio | 137 | 0:55 |
 | Mayank | 10 How we worked · 11 Use of AI · 12 Lessons | 182 | 1:13 |
-| **Total** | | **~717** | **~4:47** |
+| **Total** | | **~715** | **~4:46** |
 
 ## 1 · Cover (Brian)
 Hi, we're Team Whiplash. SpriteSheet turns a text prompt into pixel art, and every step of the model is a Google Sheets formula. Every sprite behind me was drawn by this term's model.
@@ -36,7 +36,7 @@ Critics said best-of-eight hides typical quality, so we built two blind tests. G
 We trained thirteen model variants. Here's the history, one prompt per column. On the right, Mosaic seven on word pairs it never saw together, like a magic golem, and every seed, none picked. All seven thousand prompts are in our online bank; four-legged animals are still weak.
 
 ## 9 · Critiques and Studio (Adrian)
-Three critiques changed the project. The biggest: a newcomer needs a path through the tabs. So we built Studio right beside the sprite, still pure formulas. Type a step number: green shows the patches the model looked at, then the five shapes it weighed, how much it listened to each word, and how sure it was at every step. The sheet was too slow, so we profiled it and cut the first redraw to thirty-two seconds. And guidance, which pushes each pick toward the prompt, added nothing for Mosaic five after distillation.
+Three critiques changed the project. The biggest: a newcomer needs a path through the tabs. So we built Studio right beside the sprite, still pure formulas. Type a step number: green shows the patches the model looked at, then the five shapes it weighed, how much it listened to each word, and how sure it was at every step. The sheet was too slow, so we profiled it and cut the first redraw to thirty-two seconds. And best-of-eight hid the typical sprite, so now we judge and show every seed.
 
 ## 10 · How we worked (Mayank)
 Same set-up as MP2: we met weekly to pick the next idea, and Claude Code ran it in between, now with parallel agents and AI judges. Here's one idea, start to finish. Our big model drew the best crabs but was too big for a sheet, so it drew training data for a small student. The first student got clearer; a wider one fit the sheet as Mosaic five, and more drawings made Mosaic six.
@@ -58,7 +58,7 @@ We learned to grade what people see, measure the real product, and that a good t
 - Parameter counts: `artifacts/model/*/config.json`.
 - Size words before/after (tiny ÷ plain area 0.93× → 0.34×): `size_words_m7.json` and docs/09 "scale words". Folded attention 12,012 formulas, 12.1–14.5 s warm vs 9.4–9.6 s: docs/09 D-61 A/B.
 - Teacher validation loss (lowest 2.456 at 12.5k, 2.635 at 50k): `artifacts/runs/v4s_b/train_log.jsonl`. First student clear +5 points: docs/09 "Distilled sheet-size student v4s_kd".
-- Guidance adds nothing after distillation (0.687 vs 0.687): docs/09 "Peer feedback re-check". CLIP ranks MP2 above real (R@5 0.443 vs 0.396): `e1_v3.json`, `e1_real.json`.
+- Critiques slide "brick" row: MP2 model 2/8 recognisable in `bank_blind_base3` (row picked from rows with MP2 ≤ 2/8 and Mosaic 5 8/8); all 8 seeds shown. CLIP ranks MP2 above real (R@5 0.443 vs 0.396): `e1_v3.json`, `e1_real.json`.
 - Near-copies 0.7%: `e1_v4skd256mtl_g3.json` (`neardup_share_lt5pct` 0.0074).
 - Studio checks (main sprite pixel-identical, top-5 max error 1.1e-14, 3 prompts × 3 steps): `studio_sheet_v3.json`; design D-71.
 - Replay: `img/replay.json` (values read back from the v3 sheet).

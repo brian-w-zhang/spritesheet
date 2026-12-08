@@ -253,8 +253,8 @@
     const did = (t, x, y, w) => H(d, `<div style="display:flex;gap:10px;align-items:baseline;font:400 15px/1.4 var(--sans);color:var(--muted)"><span style="color:var(--acc);font-weight:600">→</span><span>${t}</span></div>`, x, y, w);
     // hero: Studio (D-72: the step is one number cell); speed and guidance beside it
     box(s, 0, 0, 920, 600, { fill: "#fff" });
-    Q("A newcomer needs a path through 84 tabs.", 26, 20, 860, 30);
-    did("We built <b style=\"color:var(--ink)\">Studio</b> right beside the sprite, all formulas. Type a step, and every panel redraws for it.", 26, 70, 860);
+    Q("Make it something people can learn from.", 26, 20, 860, 30);
+    did("84 tabs is a lot to follow, so we built <b style=\"color:var(--ink)\">Studio</b> right beside the sprite, all formulas. Type a step, and every panel redraws for it.", 26, 70, 860);
     H(d, `<img src="img/studio_crit.png" style="width:868px;display:block;border:1px solid ${LINE}">`, 26, 112, 868);
     const cap = [["Attention", "the sprite so far; green = the patches it looked at, amber = the one it is drawing."],
                  ["Choices", "the 5 shapes it weighed, with odds, and how much it listened to each word."],
@@ -263,18 +263,19 @@
     H(d, `<div style="font:400 13px var(--sans);color:var(--faint)">"cute jellyfish", seed 1, step 50, on the live Mosaic 7 sheet.</div>`, 26, 560, 868);
     // speed
     const X = 960, W = 480;
-    Q("2–3 minutes per prompt is too slow.", X, 4, W, 22);
+    Q("Too slow to play with.", X, 4, W, 22);
     did("Profiled the real sheet in Chrome, then wrote one formula per row instead of one per multiply-add.", X, 44, W);
     lab(s, X, 128, "First redraw after opening the sheet");
     E(s, "rect", { x: X, y: 138, width: 400, height: 30, fill: GREY }); txt(s, X + 410, 159, "378 s", { size: 18, weight: 600, fill: MUT });
     E(s, "rect", { x: X, y: 176, width: 400 * 32 / 378, height: 30, fill: ACC }); txt(s, X + 400 * 32 / 378 + 10, 199, "32 s", { size: 24, weight: 700, fill: ACC });
     txt(s, X + 120, 199, "then about 10 s per new prompt", { size: 13.5, fill: MUT });
     E(s, "line", { x1: X, x2: X + W, y1: 260, y2: 260, stroke: LINE });
-    // guidance
-    Q("Show what the guidance helper adds.", X, 282, W, 22);
-    did("Guidance pushes each pick toward the prompt and away from a prompt-free helper model. We drew the same 187 prompts with and without it.", X, 322, W);
-    H(d, `<div style="display:flex;gap:36px;align-items:flex-end"><div><div class="lab">Mosaic 5 named, with it</div><div style="font:600 44px var(--sans)">69%</div></div><div style="font:500 30px var(--sans);color:var(--faint);padding-bottom:8px">=</div><div><div class="lab">without it</div><div style="font:600 44px var(--sans)">69%</div></div></div>`, X, 410, W);
-    H(d, `<div style="font:600 17px var(--sans);color:var(--acc)">After distillation it adds nothing.</div><div style="font:400 15px/1.4 var(--sans);color:var(--muted);margin-top:4px">The teacher's drawings were guided, so the students learned it. The live sheet still has the knob; a build without it needs 59 tabs instead of 85.</div>`, X, 500, W);
+    // best of 8 (replaces the guidance check, which only covered Mosaic 5)
+    Q("Best of 8 hides the typical sprite.", X, 282, W, 22);
+    did("We now judge every seed, blind (slide 7), and show whole rows of seeds, not just the best one.", X, 322, W);
+    lab(s, X, 398, "\"brick\", all 8 seeds, none picked");
+    txt(s, X, 438, "MP2 model", { size: 13.5, weight: 500, fill: MUT }); txt(s, X, 489, "Mosaic 7", { size: 13.5, weight: 500, fill: MUT });
+    H(d, `<img class="pix" src="img/crit_seeds.png" style="width:390px;display:block">`, X + 90, 410, 390);
   })();
 
   // ---------- 12: how we worked (same structure as MP2, what's new, and one idea start to finish) ----------
