@@ -60,9 +60,9 @@
       ["MP2", "Diffusion", "Starts from blank pixels and fills them in over a few steps.", "0.68M weights", ""],
       ["MP2 demo", "Patch transformer", "Picks 64 coloured 3×3 patches, one after another.", "0.81M weights", ""],
       ["MP3", "Colours, then shapes", "Picks 4 colours first, then 64 colour-free shapes that can take any colour.", "0.82M weights", "4 Large: 5.3M, the teacher"],
-      ["MP3", "Teacher → student", "The 5.3M teacher drew 200k sprites for a 2.7M student to learn from.", "2.7M weights", "5 Mini 0.8M · 5 Small 1.6M"],
-      ["MP3", "More teacher drawings", "1M drawings instead of 200k. 2M (Mosaic 6.1) added nothing.", "2.7M weights", "6 Small · 6.1"],
-      ["MP3 · in the sheet", "Scale words", "Fine-tuned on shrunk sprites captioned tiny, small or little.", "2.7M weights", "7 Preview: shorter fine-tune"],
+      ["MP3", "Distillation", "Teacher → student: the 5.3M teacher drew 200k sprites for a 2.7M student to learn from.", "2.7M weights", "5 Mini 0.8M · 5 Small 1.6M"],
+      ["MP3", "Scaling teacher drawings", "1M drawings instead of 200k. 2M (Mosaic 6.1) added nothing.", "2.7M weights", "6 Small · 6.1"],
+      ["MP3 · in the sheet", "Size adjectives", "Fine-tuned on shrunk sprites captioned tiny, small or little.", "2.7M weights", "7 Preview: shorter fine-tune"],
     ];
     const NAME = [null, null, 54, 60, 69, 69, 67], CLEAR = [null, null, 22, 32, 42, 47, 46];
     C.forEach((c, i) => {
@@ -75,7 +75,7 @@
       H(d, `<span class="mono" style="font-size:12.5px;color:var(--ink)">${c[3]}</span>${c[4] ? `<br><span style="font-size:12px;color:var(--faint)">Variants: ${c[4]}</span>` : ""}`, x + 14, 300, W - 28, "", "line-height:1.45");
       [[NAME, 0, 66], [CLEAR, 1, 42]].forEach(([v, k, real]) => {
         const y = 452 + k * 62, tw = W - 28, x0 = x + 14;
-        if (v[i] == null) { txt(s, x0, y + 15, i === 0 ? "not on this test" : "", { size: 12, fill: FAINT }); return; }
+        if (v[i] == null) { txt(s, x0, y + 15, "n/a", { size: 12, fill: FAINT }); return; }
         E(s, "rect", { x: x0, y, width: tw, height: 20, fill: BG0 });
         E(s, "rect", { x: x0, y, width: tw * v[i] / 100, height: 20, fill: last ? ACC : (i === 2 ? GREY : ACCL) });
         E(s, "line", { x1: x0 + tw * real / 100, x2: x0 + tw * real / 100, y1: y - 4, y2: y + 24, stroke: INK, "stroke-width": 1.5, "stroke-dasharray": "3 2" });
@@ -94,7 +94,7 @@
     card(d, s, 310, 0, 270, 116, "Teacher · Mosaic 4 Large", "5.3M weights, 6 layers. Draws well, but too big for a sheet.", { k: "trained on real sprites" });
     card(d, s, 640, 0, 250, 116, "Teacher drawings", "One sprite per training caption. 200k, then 1M, then 2M.", { k: "data it made", kind: "new" });
     card(d, s, 640, 176, 250, 116, "Student · Mosaic 5–7", "2.7M weights, 4 layers. Each batch: ¾ teacher drawings, ¼ real sprites.", { k: "goes in the sheet", kind: "new" });
-    card(d, s, 310, 176, 270, 116, "Scale words (Mosaic 7)", "10% of the real sprites shrunk 2× and captioned tiny, small or little.", { k: "augmentation", kind: "new" });
+    card(d, s, 310, 176, 270, 116, "Size adjectives (Mosaic 7)", "10% of the real sprites shrunk 2× and captioned tiny, small or little.", { k: "augmentation", kind: "new" });
     arrow(s, "M250 58 L304 58"); arrow(s, "M580 58 L634 58"); arrow(s, "M765 116 L765 170"); arrow(s, "M125 116 L125 234 L304 234"); arrow(s, "M580 234 L634 234");
     // more data chart
     const X0 = 980; lab(s, X0, 10, "Recognisable seeds, blind review");
@@ -108,7 +108,7 @@
     // scale words
     const sc = 250 / 576, P = 120 * sc;
     [["plain", "1×"], ["tiny", "0.34×"], ["small", "0.30×"], ["little", "0.32×"], ["giant", "1.18×"]].forEach(([w, r], k) => H(d, `<b>${w}</b>${r} area`, 0, 342 + k * P + 6, 86, "rowlab", "font-size:11.5px"));
-    H(d, `<div class="colh" style="font-size:18px">Scale words: what the area ratios mean</div><ul class="plain"><li>All three trained words shrink the sprite to about a third of its area (20 objects × 8 seeds).</li><li>A tiny sprite is 12×12 pixels: an apple still reads, a sword doesn't.</li><li>"Giant" was never trained, and a normal sprite already fills the frame, so it barely changes.</li></ul>`, 440, 342, 460);
+    H(d, `<div class="colh" style="font-size:18px">Size adjectives: what the area ratios mean</div><ul class="plain"><li>All three trained words shrink the sprite to about a third of its area (20 objects × 8 seeds).</li><li>A tiny sprite is 12×12 pixels: an apple still reads, a sword doesn't.</li><li>"Giant" was never trained, and a normal sprite already fills the frame, so it barely changes.</li></ul>`, 440, 342, 460);
     H(d, `<div class="colh" style="font-size:18px">Tried, didn't help</div><ul class="plain"><li>A wider student (1.6M vs 2.7M): same blind score, within 1.2 points.</li><li>Longer training on the same drawings: validation loss flat.</li><li>An early-stopped teacher: not clearly better.</li></ul>`, X0, 342, 460);
   })();
 
