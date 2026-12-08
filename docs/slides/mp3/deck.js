@@ -313,7 +313,7 @@
     // one idea, start to finish
     lab(s, 0, 236, "One idea, start to finish: distillation (Mosaic 4 → 6)");
     const S = [
-      ["Meeting", "Mosaic 4 Large: the teacher", "Our big model (5.3M weights) draws the best sprites, but it's far too big for a sheet.", "kd_crab_v4sb.png"],
+      ["Meeting", "Mosaic 4 Large: the teacher", "Our big model (5.3M weights) draws higher-quality sprites, but it's far too big for a sheet.", "kd_crab_v4sb.png"],
       ["Idea", "Mosaic 4: the student before", "Let the big model draw training data, and train a small student on its drawings.", "kd_crab_v4s.png"],
       ["First try", "Mosaic 5 Mini", "200k drawings, 0.8M student: clearer shapes (+5 points), but not the teacher yet.", "kd_crab_v4skd.png"],
       ["Check the sheet", "Mosaic 5", "Formulas were now cheap, so a 2.7M student fits: about 10 s per prompt.", "kd_crab_v4skd256.png"],

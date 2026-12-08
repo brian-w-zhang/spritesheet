@@ -39,7 +39,7 @@ We trained thirteen model variants. Here's the history, one prompt per column. O
 Three critiques changed the project. The biggest: a newcomer needs a path through the tabs. So we built Studio right beside the sprite, still pure formulas. Type a step number: green shows the patches the model looked at, then the five shapes it weighed, how much it listened to each word, and how sure it was at every step. The sheet was too slow, so we profiled it: a new prompt now draws in about ten seconds. And best-of-eight hid the typical sprite, so now we judge and show every seed.
 
 ## 10 · How we worked (Mayank)
-Same set-up as MP2: we met weekly to pick the next idea, and Claude Code ran it in between. Here's one idea, start to finish. Our big model drew the best crabs but was too big for a sheet, so it drew training data for a small student. The first student got clearer; a wider one fit the sheet as Mosaic five, and more drawings made Mosaic six.
+Same set-up as MP2: we met weekly to pick the next idea, and Claude Code ran it in between. Here's one idea, start to finish. Our big model drew higher-quality crabs but was too big for a sheet, so it drew training data for a small student. The first student got clearer; a wider one fit the sheet as Mosaic five, and more drawings made Mosaic six.
 
 
 ## 11 · Use of AI (Mayank)
