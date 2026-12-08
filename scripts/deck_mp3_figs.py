@@ -154,10 +154,10 @@ for g, nm in (("v4skd256m", "tiny_m6.png"), ("v4skd256mtl", "tiny_m7.png")):
     save(nm, tile([[sprite(g, p, sd) for p in TINY for sd in range(1, 5)]], gap=2))
 figs["tiny"] = {"prompts": TINY, "seeds": [1, 2, 3, 4], "rows": ["v4skd256m", "v4skd256mtl"]}
 
-# 9 · how-we-worked story: "fox", seeds 1-4, before / teacher / after distillation / more drawings
+# 9 · how-we-worked story: "crab", seeds 1-4, before / teacher / after distillation / more drawings
 for g in ("v4s", "v4sb", "v4skd", "v4skd256", "v4skd256m"):
-    save(f"kd_fox_{g}.png", tile([[sprite(g, "fox", sd) for sd in range(1, 5)]], gap=2))
-figs["kd_fox"] = {"prompt": "fox", "seeds": [1, 2, 3, 4], "models": ["v4s", "v4sb", "v4skd", "v4skd256", "v4skd256m"]}
+    save(f"kd_crab_{g}.png", tile([[sprite(g, "crab", sd) for sd in range(1, 5)]], gap=2))
+figs["kd_crab"] = {"prompt": "crab", "seeds": [1, 2, 3, 4], "models": ["v4s", "v4sb", "v4skd", "v4skd256", "v4skd256m"]}
 
 # 10 · AI slide: the teacher's sprites at the end of training (loss said "overfit")
 save("teacher_snake.png", tile([[sprite("v4sb", "snake", sd) for sd in range(1, 5)]], gap=2))

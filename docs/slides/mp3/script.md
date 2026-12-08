@@ -1,14 +1,14 @@
 # MP3 narration (13 slides, 4 speakers, under 5 minutes)
 
-The working copy is the Notion page "MP3 video script (source of truth)"; this file mirrors it. Every number is on a slide and comes from `artifacts/metrics` (sources at the end). Budget: 150 words a minute. Bracketed lines are for the team to fill in.
+The working copy is the Notion page "MP3 video script (source of truth)"; this file mirrors it. Every number is on a slide and comes from `artifacts/metrics` (sources at the end). Budget: 150 words a minute. 
 
 | Speaker | Slides | Words | Time |
 |---|---|---|---|
 | Brian | 1 Cover · 2 Since MP2 · 3 Generations · 4 Training | 213 | 1:25 |
 | Sabrina | 5 How it draws · 6 Compiler · 7 Judging | 182 | 1:13 |
-| Adrian | 8 Gallery · 9 Studio · 10 Critiques | 164 | 1:06 |
-| Mayank | 11 How we worked · 12 Use of AI · 13 Lessons | 166 + team line | 1:06 + ~0:08 |
-| **Total** | | **~725** | **~4:50** (with the team line ≈ 4:58) |
+| Adrian | 8 Gallery · 9 Studio · 10 Critiques | 159 | 1:04 |
+| Mayank | 11 How we worked · 12 Use of AI · 13 Lessons | 182 | 1:13 |
+| **Total** | | **~736** | **~4:54** |
 
 ## 1 · Cover (Brian)
 Hi, we're Team Whiplash. SpriteSheet turns a text prompt into pixel art, and every step of the model is a Google Sheets formula. Every sprite behind me was drawn by this term's model.
@@ -33,7 +33,7 @@ Critics said best-of-eight hides typical quality, so we built two blind tests. G
 
 
 ## 8 · Gallery (Adrian)
-We trained thirteen model variants: the seven generations, plus a bigger teacher, smaller students and more data. Here's the history, one prompt per column. On the right, Mosaic seven on word pairs it never saw together, like a glass demon or a burning mushroom, and every seed, none picked. All seven thousand prompts are in our online bank. Four-legged animals are still weak.
+We trained thirteen model variants. Here's the history, one prompt per column. On the right, Mosaic seven on word pairs it never saw together, like a glass demon, and every seed, none picked. All seven thousand prompts are in our online bank; four-legged animals are still weak.
 
 ## 9 · Studio (Adrian)
 Critics said a newcomer needs a path through the tabs, so we built Studio beside the sprite. Tick a box on the track to pick a step. You see the sprite so far, green where the model looked, the five shapes it weighed, and how much it listened to each word. Still pure formulas.
@@ -42,7 +42,7 @@ Critics said a newcomer needs a path through the tabs, so we built Studio beside
 Three critiques changed the project. Studio was the biggest: at step fifty, green shows the patches the model is looking at. The sheet was too slow, so we profiled it and cut the first redraw to thirty-two seconds. And when we tested guidance, it added nothing after distillation, so a build can drop a third of its tabs.
 
 ## 11 · How we worked (Mayank)
-Same set-up as MP2, plus parallel agents and AI judges. Here's one idea, start to finish. Our big model drew the best foxes but was too big for a sheet, so it drew training data for a small student. The first student got clearer; a wider one fit the sheet as Mosaic five, and more drawings made Mosaic six. **[Team: one sentence on who owned what.]**
+Same set-up as MP2: we met weekly to pick the next idea, and Claude Code ran it in between, now with parallel agents and AI judges. Here's one idea, start to finish. Our big model drew the best crabs but was too big for a sheet, so it drew training data for a small student. The first student got clearer; a wider one fit the sheet as Mosaic five, and more drawings made Mosaic six.
 
 
 ## 12 · Use of AI (Mayank)
@@ -52,7 +52,7 @@ We decided, Claude Code built and ran, and AI judges scored blind. The checks ca
 We learned to grade what people see, measure the real product, and that a good teacher beats a bigger student. Next time, we'd ask people sooner. Where it could go: Pixcell could compile any small model into a sheet you learn from, cell by cell. Thanks for watching.
 
 ## Sources
-- Progress grid, generation cards, gallery (history, unseen pairs n_train = 0, wall), blind row, vision-judge example (E1 item 28, seed 2, raw answers in `artifacts/eval/e1/*/vlm.json`), fox story, teacher snake: `scripts/deck_mp3_figs.py` → `img/figs.json` (prompts, seeds, models).
+- Progress grid, generation cards, gallery (history, unseen pairs n_train = 0, wall), blind row, vision-judge example (E1 item 28, seed 2, raw answers in `artifacts/eval/e1/*/vlm.json`), crab story, teacher snake: `scripts/deck_mp3_figs.py` → `img/figs.json` (prompts, seeds, models).
 - Naming 54 → 67%, clear 22 → 46%, per-generation bars, real sprites 66% / 42%: `e1_v3.json`, `e1_real.json` (local), `e1_v4s.json`, `e1_v4skd256_g3.json`, `e1_v4skd256m_g3.json`, `e1_v4skd256mtl_g3.json` (Qwen3-VL-8B, 187 prompts, seeds 1–4).
 - Blind review 36 → 61%: `bank_blind_base3.json`; grader agreement r 0.92: `bank_blind_agreement_base3_dup.json`; 200k → 1M (+4.3 [3.1, 5.5]): `bank_blind_base_m.json`; 1M → 2M (+0.9 [−0.5, 2.2]): `bank_blind_base_m2.json`.
 - Size adjectives (tiny 0.34×, small 0.30×, little 0.32×, giant 1.18× of plain area): `size_words_m7.json` (`scripts/deck_mp3_sizewords.py`).

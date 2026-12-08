@@ -277,7 +277,7 @@
   (function () {
     const d = el("work"); if (!d) return; const s = svg(d, 1440, 600);
     box(s, 0, 0, 300, 96, { fill: ACCBG, stroke: ACCL, sw: 1.5 });
-    H(d, `<b style="font:600 17px var(--sans);color:var(--acc)">Weekly team meeting</b><div style="font:400 14px/1.4 var(--sans);margin-top:4px">Look at the new sprites, pick the next idea. <span class="todo">who owned what</span></div>`, 14, 12, 276);
+    H(d, `<b style="font:600 17px var(--sans);color:var(--acc)">Weekly team meeting</b><div style="font:400 14px/1.4 var(--sans);margin-top:4px">Every week we looked at the new sprites and numbers together, and picked the next idea.</div>`, 14, 12, 276);
     arrow(s, "M304 34 L346 34"); arrow(s, "M346 62 L304 62");
     box(s, 350, 0, 300, 96, { sw: 1.5, stroke: INK });
     H(d, `<b style="font:600 17px var(--sans)">Claude Code</b><div style="font:400 14px/1.4 var(--sans);margin-top:4px">Runs each idea between meetings, logs every run, checks every number.</div>`, 364, 12, 276);
@@ -286,11 +286,11 @@
       <div class="lab" style="margin:8px 0 6px;color:var(--acc)">New this term</div>${chips(["background agents in parallel", "vision judge on the laptop", "blind reviewer agents", "bank website", "profiling in Chrome"], " acc")}`, 700, 0, 740);
     lab(s, 0, 140, "One idea, start to finish: distillation (Mosaic 4 → 6)");
     const S = [
-      ["Meeting", "Our big model (5.3M weights) draws the best sprites, but it's far too big for a sheet.", "kd_fox_v4sb.png", "Mosaic 4 Large: the teacher"],
-      ["Idea", "Let the big model draw training data, and train a small student on its drawings.", "kd_fox_v4s.png", "Mosaic 4: the student before"],
-      ["First try", "200k drawings, 0.8M student: clearer shapes (+5 points), but not the teacher yet.", "kd_fox_v4skd.png", "Mosaic 5 Mini"],
-      ["Check the sheet", "Formulas were now cheap, so a 2.7M student fits: about 10 s per prompt.", "kd_fox_v4skd256.png", "Mosaic 5"],
-      ["More drawings", "1M: +4.3 points, blind. 2M: no gain, so we stopped.", "kd_fox_v4skd256m.png", "Mosaic 6"]];
+      ["Meeting", "Our big model (5.3M weights) draws the best sprites, but it's far too big for a sheet.", "kd_crab_v4sb.png", "Mosaic 4 Large: the teacher"],
+      ["Idea", "Let the big model draw training data, and train a small student on its drawings.", "kd_crab_v4s.png", "Mosaic 4: the student before"],
+      ["First try", "200k drawings, 0.8M student: clearer shapes (+5 points), but not the teacher yet.", "kd_crab_v4skd.png", "Mosaic 5 Mini"],
+      ["Check the sheet", "Formulas were now cheap, so a 2.7M student fits: about 10 s per prompt.", "kd_crab_v4skd256.png", "Mosaic 5"],
+      ["More drawings", "1M: +4.3 points, blind. 2M: no gain, so we stopped.", "kd_crab_v4skd256m.png", "Mosaic 6"]];
     const w = 262, g = 32;
     S.forEach((st, k) => {
       const x = k * (w + g), hi = k === 1;
@@ -300,7 +300,7 @@
       if (st[2]) H(d, `<img class="pix" src="img/${st[2]}" style="width:${w - 28}px;display:block"><div class="lab" style="margin-top:5px">${st[3]}</div>`, x + 14, 300, w - 28);
       if (k < S.length - 1) arrow(s, `M${x + w + 4} 286 L${x + w + g - 4} 286`);
     });
-    H(d, `Each step was one loop: propose at the meeting, Claude Code trains overnight, blind judges score every seed, we look at the sprites, then keep or drop. Fox, seeds 1–4, from the bank.`, 0, 440, 1440, "", "font:400 15px/1.45 var(--sans);color:var(--muted)");
+    H(d, `Each step was one loop: propose at the meeting, Claude Code trains overnight, blind judges score every seed, we look at the sprites, then keep or drop. "Crab", seeds 1–4, from the bank.`, 0, 440, 1440, "", "font:400 15px/1.45 var(--sans);color:var(--muted)");
   })();
 
   // ---------- 13: use of AI (roles, then three claims the checks caught) ----------
