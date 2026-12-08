@@ -1,16 +1,18 @@
 """Assemble the MP3 video: each slide of the deck (1920x1080, rendered from docs/slides/mp3 served on :8765) is shown for
 exactly as long as its narration, with the clips cut in:
   slide 5: img/slide05_anim.mp4 (the whole slide, "a red mushroom" drawn step by step from the live sheet; made by
-           scripts/deck_mp3_slide5_anim.py) from the first frame, looped;
+           scripts/deck_mp3_slide5_anim.py), slowed so its 64 steps play once and end ~1 s before the slide does;
   slide 8: img/bank_zoom.mp4 full-screen from the words "Looking through the bank" to the end of the slide
            (it holds on its last frame, the whole bank, if the take is longer than the clip);
-  slide 9: img/studio_steps.mp4 over the Studio image (same box as the static image) from the first frame, looped.
+  slide 9: img/studio_steps.mp4 over the Studio image (same box as the static image) from the first frame, slowed so it
+           plays exactly twice over the slide.
 The slide-8 cue comes from the word position in script.md (the take is assumed to be read at an even pace), unless
 given with --cue8 in seconds from the start of the trimmed take.
 
   uv run --with playwright python scripts/build_mp3_video.py AUDIO_DIR [--out video.mp4]
 AUDIO_DIR holds one file per slide whose name starts with the slide number: 01_brian.m4a ... 12_mayank.m4a.
-Every take is trimmed of leading/trailing silence, given 0.25 s of air on each side, and the whole mix is loudness-normalised.
+Every take is levelled to -18 LUFS on its own (recordings differ by ~20 dB), lightly de-noised (80 Hz high-pass, mild FFT
+de-noise), trimmed of leading/trailing silence and given 0.25 s of air on each side; the whole mix is then normalised.
 """
 import argparse, glob, json, os, re, subprocess, sys, tempfile, time
 
@@ -59,7 +61,18 @@ def main():
     for k in range(1, n + 1):
         wav = os.path.join(tmp, f"a{k:02d}.wav")
         trim = "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05"
-        run(FF, "-y", "-i", takes[k], "-af", f"{trim},areverse,{trim},areverse", "-ar", "48000", "-ac", "1", wav)
+        lvl = os.path.join(tmp, f"l{k:02d}.wav"); pre = "highpass=f=80,afftdn=nr=8:nf=-40"
+        # two-pass loudnorm (linear gain): measure, then apply, so every take lands on -18 LUFS
+        o = subprocess.run([FF, "-hide_banner", "-i", takes[k], "-af", f"{pre},loudnorm=I=-18:TP=-2:LRA=11:print_format=json", "-f", "null", "-"],
+                           capture_output=True, text=True).stderr
+        m = json.loads(o[o.rindex("{"):o.rindex("}") + 1])
+        ln = (f"loudnorm=I=-18:TP=-2:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
+              f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+        run(FF, "-y", "-i", takes[k], "-af", f"{pre},{ln}", "-ar", "48000", "-ac", "1", lvl + ".a.wav")
+        o = subprocess.run([FF, "-hide_banner", "-nostats", "-i", lvl + ".a.wav", "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+        got = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", o)[-1])   # loudnorm can fall short when peaks limit it; top up and limit
+        run(FF, "-y", "-i", lvl + ".a.wav", "-af", f"volume={-18 - got:.2f}dB,alimiter=limit=0.89:level=false", lvl)
+        run(FF, "-y", "-i", lvl, "-af", f"{trim},areverse,{trim},areverse", "-ar", "48000", "-ac", "1", wav)
         speech = dur(wav); d = speech + 2 * PAD
         img = os.path.join(tmp, f"slide{k:02d}.png"); seg = os.path.join(tmp, f"seg{k:02d}.mp4")
         audio_f = f"[{{a}}:a]adelay={int(PAD * 1000)},apad,atrim=0:{d:.3f}[aout]"
@@ -76,12 +89,15 @@ def main():
             ins = ["-i", clip, "-i", wav]
         elif k == 9:
             x, y, w, h = STUDIO_BOX; clip = os.path.join(DECK, "img", "studio_steps.mp4")
-            vf = f"[1:v]scale={w}:{h}:flags=lanczos[c];[0:v][c]overlay={x}:{y},format=yuv420p[v];" + audio_f.format(a=2)
-            ins = ["-stream_loop", "-1", "-i", clip, "-i", wav]
+            f = (d / 2) / dur(clip)                  # two full passes over the slide
+            vf = (f"[1:v]setpts=PTS*{f:.4f},scale={w}:{h}:flags=lanczos,fps=30,tpad=stop_mode=clone:stop_duration=30[c];"
+                  f"[0:v][c]overlay={x}:{y},format=yuv420p[v];") + audio_f.format(a=2)
+            ins = ["-stream_loop", "1", "-i", clip, "-i", wav]
         elif k == 5:
             clip = os.path.join(DECK, "img", "slide05_anim.mp4")
-            vf = "[1:v]scale=1920:1080,fps=30,format=yuv420p[v];" + audio_f.format(a=2)
-            ins = ["-stream_loop", "-1", "-i", clip, "-i", wav]
+            f = (d - 1.0) / (dur(clip) - 1.5)      # the clip is 64 steps then a 1.5 s hold; the steps end 1 s before the slide
+            vf = f"[1:v]setpts=PTS*{f:.4f},scale=1920:1080,fps=30,tpad=stop_mode=clone:stop_duration=30,format=yuv420p[v];" + audio_f.format(a=2)
+            ins = ["-i", clip, "-i", wav]
         else:
             vf = "[0:v]format=yuv420p[v];" + audio_f.format(a=1); ins = ["-i", wav]
         run(FF, "-y", "-loop", "1", "-framerate", "30", "-t", f"{d:.3f}", "-i", img, *ins, "-filter_complex", vf,
