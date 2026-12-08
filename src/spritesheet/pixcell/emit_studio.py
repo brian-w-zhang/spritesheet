@@ -9,7 +9,7 @@ Prompt tab (D-71: everything beside the sprite or right under it):
     weighed (drawn in the sprite's colours, with probabilities, side by side), the pick, and how much attention each
     prompt word got (mean and per layer);
   * right under the sprite: certainty bars, one column per drawing step (p(picked shape)), the selected step in amber,
-    standing on the step track: one checkbox per step, step = the furthest ticked box (pure formulas, no script).
+    with the step input right beside them: one number cell, 1-64 (D-72; pure formulas, no script).
 The computations sit on a "Studio" helper tab. Probabilities are softmax(guided logits / tau) over the shape tokens:
 the Score row minus its Gumbel noise row (exact up to one rounding of the noise).
 Needs the MMULT build (Gum block) and D-59 attention (Z block); slot models only (palette tokens first).
@@ -29,8 +29,8 @@ TINT_ALPHA = {1: 0.25, 2: 0.45, 3: 0.65, CUR: 0.55}
 
 
 def track_values(info: dict, step: int) -> list:
-    """Checkbox values (one row) that select `step` on the D-71 step track: boxes 1..step ticked."""
-    return [k < step for k in range(info["track"]["n"])]
+    """Values (one row) for info["track"] that select `step`: since D-72 the track is one number cell."""
+    return [float(step)]
 
 
 def studio_supported(wb: Workbook, cfg) -> bool:
@@ -62,7 +62,8 @@ def emit_studio(wb: Workbook, cfg, L: int, T: int, S: int, render: bool) -> dict
     d = wb.meta["display"]
     d_r0, d_c0 = d["r0"], d["c0"]
     default = DEFAULT_PATCH if S else (2 * Gd // 3) * Gd + Gd // 3 + 1
-    TRACK = Block(P, d_r0 + NPX + 1 + BARS, d_c0, 1, NP).range(P, absolute=True)
+    r_tr = d_r0 + NPX + 1 + BARS                 # D-72: the step input, column B of the row under the bars
+    STEP = f"{P}!$B${r_tr}"
 
     # ------------------------------------------------------------------ Studio helper tab
     # row 1: patch #, token t+1 (Score row), attention row n+1, max, Z, picked code, p(picked), rank
@@ -71,8 +72,8 @@ def emit_studio(wb: Workbook, cfg, L: int, T: int, S: int, render: bool) -> dict
     SI = wb.add_block("Studio.sidx", St, 2, 10, 1, NP)        # constant 1..NP (step index row)
     wb.fill(SI, lambda _, j: float(j + 1))
     SIR = SI.row_range(0, sheet=St, absolute=True)
-    # D-71: step = the furthest ticked box of the track (a 1x1 array formula, so xlsx engines evaluate it as an array)
-    wb.set(St, 1, 1, Spill(f"=ARRAYFORMULA(MAX(1,MAX({SIR}*{TRACK})))", 1, 1))
+    # D-72: step = the number typed in the step cell, clamped to 1..NP (blank or text -> 1; IFERROR keeps to the docs/05 subset)
+    wb.set(St, 1, 1, f"=MIN({NP},MAX(1,IFERROR(INT({STEP}),1)))")
     wb.set(St, 1, 2, f"=$A$1+{S}")                           # Score / Codes row (1-based) of the picked shape
     wb.set(St, 1, 3, f"=$A$1+{S + L - 1}")                   # attention row (1-based) whose output picked it
     TI = wb.add_block("Studio.tidx", St, 3, 1, 1, T)          # constant 1..T (one-hot row selector)
@@ -149,7 +150,7 @@ def emit_studio(wb: Workbook, cfg, L: int, T: int, S: int, render: bool) -> dict
     # ------------------------------------------------------------------ Prompt panels (D-71 layout)
     # Right of the sprite (rows of the display): the sprite so far with attention tinted on it, then a panel with the
     # top-5 shapes (horizontal), the pick, and per-word attention. One row under the sprite: certainty bars, one column
-    # per step, sitting right on the step track (one checkbox per step; step = the furthest ticked box).
+    # per step, with the step input cell right under them (D-72).
     def label(r, c, s):
         wb.set(P, r, c, Text(s))
     bold = []
@@ -207,16 +208,15 @@ def emit_studio(wb: Workbook, cfg, L: int, T: int, S: int, render: bool) -> dict
     if render:
         wb.set(P, r_b, d_c0, Spill(f"=ARRAYFORMULA((MMULT({ON8},{SIR})={sel})*2+(MMULT({ON8},TRANSPOSE({cs}))>=MMULT({LVR},{ONR}))*1)",
                                    BARS, NP))
-    r_tr = r_b + BARS
-    for k in range(NP):
-        wb.set(P, r_tr, d_c0 + k, k < default)
-    wb.set(P, r_tr, 2, f'={step_s} ▸"')
-    bold.append((r_tr, 2))
-    label(r_tr + 1, d_c0, "The step is the furthest ticked box. Tick the next box to go forward, untick the last one to go "
-                          f"back, or tick any box to jump. Keyboard: click a box, then → and Space.")
+    assert r_tr == r_b + BARS
+    label(r_tr, 1, f"Step (1-{NP})")
+    bold.append((r_tr, 1))
+    wb.set(P, r_tr, 2, float(default))
+    label(r_tr, d_c0, f"◂ Type a step from 1 to {NP} in the yellow cell: every panel redraws for that step "
+                      f"(amber in the bars above).")
     info = {"overlay": {"r0": d_r0, "c0": c_ov, "n": NPX, "label_row": r_t}, "cands": cands,
             "bars": {"r0": r_b, "c0": d_c0, "rows": BARS, "cols": NP},
-            "track": {"r": r_tr, "c0": d_c0, "n": NP}, "tint": TINT, "cur": CUR,
+            "track": {"r": r_tr, "c0": 2, "n": 1}, "tint": TINT, "cur": CUR,
             "pick_row": r_pick, "word_rows": (r_w0, L), "word_cols": (c_pn, WN), "panel_c0": c_pn,
             "bold": bold, "title_rows": [r_t, r_ct], "mask_class": MASK, "steps": NP}
     wb.meta["studio"] = info

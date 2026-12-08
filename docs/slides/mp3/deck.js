@@ -254,7 +254,7 @@
     // hero: Studio
     box(s, 0, 0, 840, 470, { fill: "#fff" });
     Q("A newcomer needs a path through 84 tabs.", 26, 22, 780, 30);
-    did("We built <b style=\"color:var(--ink)\">Studio</b>: panels beside the sprite, all formulas. Tick a step and the sheet shows what the model looked at.", 26, 74, 780);
+    did("We built <b style=\"color:var(--ink)\">Studio</b>: panels beside the sprite, all formulas. Type a step and the sheet shows what the model looked at.", 26, 74, 780);
     H(d, `<img src="img/studio_crit.png" style="width:792px;display:block;border:1px solid ${LINE}">`, 24, 136, 792);
     H(d, `<div style="display:flex;gap:28px;font:400 14.5px/1.4 var(--sans);color:var(--muted)"><div><b style="color:var(--ink)">Green</b> = the earlier patches it paid attention to; amber is the patch it is drawing at step 50. Beside it: the 5 shapes it weighed, and how much it listened to each word.</div><div style="flex:0 0 250px">"cute jellyfish", seed 1, on the live Mosaic 7 sheet. Every panel is formulas.</div></div>`, 26, 380, 790);
     // speed

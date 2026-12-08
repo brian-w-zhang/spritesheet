@@ -395,14 +395,14 @@ def format_prompt(cl: Client, wb: Workbook, gid: int, pixel=PIXEL) -> dict:
             n_rules += 1
         t = st["track"]
         tg = grid(t["r"], t["c0"], 1, t["n"])
-        reqs.append({"setDataValidation": {"range": tg, "rule": {"condition": {"type": "BOOLEAN"}, "showCustomUi": True,
-                                                                  "inputMessage": "Tick to move the step here; untick to go back"}}})
+        n_st = st.get("steps", 64)   # D-72: one number cell, 1..steps
+        reqs.append({"setDataValidation": {"range": tg, "rule": {"condition": {"type": "NUMBER_BETWEEN", "values": [
+            {"userEnteredValue": "1"}, {"userEnteredValue": str(n_st)}]}, "strict": True,
+            "inputMessage": f"Type a step from 1 to {n_st}"}}})
         reqs.append({"repeatCell": {"range": tg, "cell": {"userEnteredFormat": {
-            "horizontalAlignment": "CENTER", "textFormat": {"foregroundColor": rgb("#2e7d4f")}}},
-            "fields": "userEnteredFormat(horizontalAlignment,textFormat.foregroundColor)"}})
-        reqs.append({"repeatCell": {"range": grid(t["r"], 2, 1, 1), "cell": {"userEnteredFormat": {
-            "horizontalAlignment": "RIGHT", "backgroundColor": rgb("#fff6d6")}},
-            "fields": "userEnteredFormat(horizontalAlignment,backgroundColor)"}})
+            "horizontalAlignment": "CENTER", "backgroundColor": rgb("#ffe08a"), "textFormat": {"bold": True, "fontSize": 12},
+            "borders": {k: {"style": "SOLID_MEDIUM", "color": rgb("#e08a00")} for k in ("top", "bottom", "left", "right")}}},
+            "fields": "userEnteredFormat(horizontalAlignment,backgroundColor,textFormat.bold,textFormat.fontSize,borders)"}})
         # panel text in the 12 px pixel rows: small type
         pc = st["panel_c0"]
         reqs.append({"repeatCell": {"range": grid(o["r0"], pc, o["n"], 60), "cell": {"userEnteredFormat": {

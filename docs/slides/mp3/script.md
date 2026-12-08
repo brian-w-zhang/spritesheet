@@ -36,7 +36,7 @@ Critics said best-of-eight hides typical quality, so we built two blind tests. G
 We trained thirteen model variants. Here's the history, one prompt per column. On the right, Mosaic seven on word pairs it never saw together, like a magic golem, and every seed, none picked. All seven thousand prompts are in our online bank; four-legged animals are still weak.
 
 ## 9 · Studio (Adrian)
-Critics said a newcomer needs a path through the tabs, so we built Studio beside the sprite. Tick a box on the track to pick a step. You see the sprite so far, green where the model looked, the five shapes it weighed, and how much it listened to each word. Still pure formulas.
+Critics said a newcomer needs a path through the tabs, so we built Studio beside the sprite. Type a step number. You see the sprite so far, green where the model looked, the five shapes it weighed, and how much it listened to each word. Still pure formulas.
 
 ## 10 · Critiques (Adrian)
 Three critiques changed the project. Studio was the biggest: at step fifty, green shows the patches the model is looking at. The sheet was too slow, so we profiled it and cut the first redraw to thirty-two seconds. And when we tested guidance, it added nothing after distillation, so a build can drop a third of its tabs.

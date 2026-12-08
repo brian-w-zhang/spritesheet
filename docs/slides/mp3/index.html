@@ -101,15 +101,15 @@
 </section>
 
 <!-- 10 · studio -->
-<section class="slide" data-tab="Studio" data-ref="Prompt!C38:BN38" data-f="=MAX(IF(Prompt!C38:BN38, COLUMN(Prompt!C38:BN38)−2))   ← the furthest ticked box is the step">
+<section class="slide" data-tab="Studio" data-ref="Prompt!B38" data-f="=MIN(64, MAX(1, IFERROR(INT(Prompt!B38), 1)))   ← type a step, 1 to 64">
   <div class="body">
     <h2>Studio: <em>watch it draw, one patch at a time</em></h2>
-    <p class="sub">Right beside the sprite in the sheet, all formulas. Tick a box on the track and every panel redraws for that step.</p>
+    <p class="sub">Right beside the sprite in the sheet, all formulas. Type a step number and every panel redraws for that step.</p>
     <img class="abs frame" src="img/studio_new.png" style="left:0;top:140px;height:440px" alt="Studio panels in the sheet at step 28">
     <div class="step" style="left:0;top:600px;width:340px"><b>Where it looked</b>The sprite so far, tinted green where the model paid attention; amber is the patch being drawn.</div>
     <div class="step" style="left:366px;top:600px;width:340px"><b>What it weighed</b>The 5 shapes it considered, with odds, and how much it listened to each word.</div>
     <div class="step" style="left:732px;top:600px;width:340px"><b>How sure it was</b>One bar per step. The step you chose is amber.</div>
-    <div class="step" style="left:1098px;top:600px;width:342px"><b>The track</b>64 checkboxes: tick the next box to step forward, untick to go back, tick any box to jump.</div>
+    <div class="step" style="left:1098px;top:600px;width:342px"><b>The step cell</b>One yellow cell beside the bars: type any step from 1 to 64.</div>
   </div>
 </section>
 

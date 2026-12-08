@@ -142,8 +142,8 @@ def test_studio_panels(render, kind):
     NP, Gd = T - S, int(round((T - S) ** 0.5))
     from spritesheet.pixcell.emit_studio import track_values
     tr = info["track"]
-    def track(q, jump=False):   # D-71: step = the furthest ticked box (jump: only that box ticked, plus box 1)
-        v = [k == 0 or k == q - 1 for k in range(tr["n"])] if jump else track_values(info, q)
+    def track(q, jump=False):   # D-72: the step is one number cell (jump: typed with a fraction, INT clamps it)
+        v = [q + 0.4] if jump else track_values(info, q)
         return [("Prompt", tr["r"], tr["c0"] + k, x) for k, x in enumerate(v)]
     cases = [("a red apple", 1, 3, False), ("Big blue CAT with a hat!!", 7, 16, True), ("zzzunknown", 2, 1, False)]
     out = HF.run(wb, [{"prompt": p, "seed": s, "set": track(q, j), "read": ["Studio", "Prompt"]}

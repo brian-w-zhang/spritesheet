@@ -1,5 +1,5 @@
-"""Check the D-65 Studio panels (D-71 layout) on a deployed v4 sheet: for each (prompt, seed, step) tick the step
-track, write the inputs, wait for the sprite, read Studio + Prompt back and compare p(picked), top-5, certainty,
+"""Check the D-65 Studio panels (D-71 layout) on a deployed v4 sheet: for each (prompt, seed, step) type the step
+(D-72 step cell), write the inputs, wait for the sprite, read Studio + Prompt back and compare p(picked), top-5, certainty,
 word/patch attention, the overlay (sprite so far + attention level) and the certainty bars with reference_p. Also
 times how long a one-box step edit takes to show, and restores the sheet's prompt, seed and step afterwards.
 
@@ -100,13 +100,12 @@ def main():
                     "top5_match": ok_top, "max_abs_err": float(max(err)), "grids_match": bool(grids_ok),
                     "error_cells": errs, "studio_lag_s": round(time.time() - t0, 1), "sprite_s": round(got["elapsed_s"], 1)})
         print(res[-1], flush=True)
-    # a one-box step edit alone (no prompt change): time until Studio!A1 shows it
+    # a step edit alone (no prompt change; D-72 one number cell): time until Studio!A1 shows it
     q2 = 40
     set_step(q2 - 1)
     time.sleep(5)
     t0 = time.time()
-    cl.values_batch_update([{"range": f"'Prompt'!{rng(tr['r'], tr['c0'] + q2 - 1, tr['r'], tr['c0'] + q2 - 1)}",
-                             "values": [[True]]}], "USER_ENTERED")
+    set_step(q2)
     while time.time() - t0 < 300:
         v = sheets.read_ranges(cl, ["'Studio'!A1:H1"])[0]
         if v and v[0][0] == q2:
@@ -118,7 +117,7 @@ def main():
     out = {"model": src.get("source"), "sheet": a.sheet, "cases": res, "step_edit_s": sel_s,
            "pass": all(r["sprite_match"] and r["top5_match"] and r["grids_match"] and r["max_abs_err"] < 1e-9
                        and r["error_cells"] == 0 for r in res), "time": time.strftime("%Y-%m-%d %H:%M"),
-           "note": "API timings include read latency; layout D-71 (overlay, certainty bars, step track)"}
+           "note": "API timings include read latency; layout D-71 (overlay, certainty bars) + D-72 step cell"}
     json.dump(out, open(os.path.join(ROOT, "artifacts", "metrics", f"studio_sheet_{a.sheet}.json"), "w"), indent=1)
     print("pass:", out["pass"], "step edit:", sel_s, "s")
 
