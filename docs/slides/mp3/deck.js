@@ -252,11 +252,11 @@
     const Q = (t, x, y, w, size) => H(d, `<div style="font:500 ${size}px/1.25 var(--sans);letter-spacing:-0.01em">“${t}”</div>`, x, y, w);
     const did = (t, x, y, w) => H(d, `<div style="display:flex;gap:10px;align-items:baseline;font:400 15px/1.4 var(--sans);color:var(--muted)"><span style="color:var(--acc);font-weight:600">→</span><span>${t}</span></div>`, x, y, w);
     // hero: Studio
-    box(s, 0, 0, 840, 590, { fill: "#fff" });
+    box(s, 0, 0, 840, 470, { fill: "#fff" });
     Q("A newcomer needs a path through 84 tabs.", 26, 22, 780, 30);
-    did("We built <b style=\"color:var(--ink)\">Studio</b>: panels under the sprite, all formulas. Pick a step and the sheet shows what the model looked at.", 26, 74, 780);
-    H(d, `<img src="img/replay/f040.png" style="width:792px;display:block">`, 24, 130, 792);
-    H(d, `<div style="display:flex;gap:28px;font:400 14.5px/1.4 var(--sans);color:var(--muted)"><div><b style="color:var(--ink)">Green</b> = earlier patches it paid attention to. At step 40 it looks hardest at the patches it just drew beside the current one (blue box).</div><div style="flex:0 0 250px">Also in Studio: certainty per pick, the 5 shapes it weighed, attention per word.</div></div>`, 26, 460, 790);
+    did("We built <b style=\"color:var(--ink)\">Studio</b>: panels beside the sprite, all formulas. Tick a step and the sheet shows what the model looked at.", 26, 74, 780);
+    H(d, `<img src="img/studio_crit.png" style="width:792px;display:block;border:1px solid ${LINE}">`, 24, 136, 792);
+    H(d, `<div style="display:flex;gap:28px;font:400 14.5px/1.4 var(--sans);color:var(--muted)"><div><b style="color:var(--ink)">Green</b> = the earlier patches it paid attention to; amber is the patch it is drawing at step 50. Beside it: the 5 shapes it weighed, and how much it listened to each word.</div><div style="flex:0 0 250px">"a red potion", seed 5, on the live Mosaic 7 sheet. Every panel is formulas.</div></div>`, 26, 380, 790);
     // speed
     const X = 880, W = 560;
     Q("2–3 minutes per prompt is too slow.", X, 4, W, 22);

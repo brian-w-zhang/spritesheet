@@ -36,10 +36,10 @@ Critics said best-of-eight hides typical quality, so we built two blind tests. G
 Here's the history: each column is one prompt, every generation at the same seed. On the right, Mosaic seven on word pairs it never saw together, like a glass demon or a burning mushroom, and every seed, none picked. All seven thousand prompts are in our online bank. Four-legged animals are still weak.
 
 ## 9 · Studio (Adrian)
-Critics said a newcomer needs a path through the tabs, so we built Studio under the sprite. Pick any step from one to sixty-four. You see the sprite so far, where the model looked, the five shapes it weighed, and how much it listened to each word. It's still pure formulas.
+Critics said a newcomer needs a path through the tabs, so we built Studio beside the sprite. Tick a box on the track to pick a step. You see the sprite so far, green where the model looked, the five shapes it weighed, how much it listened to each word, and how sure it was. Still pure formulas.
 
 ## 10 · Critiques (Adrian)
-Three critiques changed the project. Studio was the biggest: at step forty, green shows the patches the model is looking at. The sheet was too slow, so we profiled it and cut the first redraw to thirty-two seconds. And when we tested guidance, it added nothing after distillation, so a build can drop a third of its tabs.
+Three critiques changed the project. Studio was the biggest: at step fifty, green shows the patches the model is looking at. The sheet was too slow, so we profiled it and cut the first redraw to thirty-two seconds. And when we tested guidance, it added nothing after distillation, so a build can drop a third of its tabs.
 
 ## 11 · How we worked (Mayank)
 Same set-up as MP2, plus parallel agents and AI judges. Here's one idea, start to finish. Our big model drew the best foxes but was too big for a sheet, so it drew training data for a small student. The first student got clearer; a wider one fit the sheet as Mosaic five, and more drawings made Mosaic six. **[Team: one sentence on who owned what.]**
@@ -63,4 +63,5 @@ We learned to grade what people see, measure the real product, and that a good t
 - Teacher validation loss (lowest 2.456 at 12.5k, 2.635 at 50k): `artifacts/runs/v4s_b/train_log.jsonl`. First student clear +5 points: docs/09 "Distilled sheet-size student v4s_kd".
 - Guidance adds nothing after distillation (0.687 vs 0.687): docs/09 "Peer feedback re-check". CLIP ranks MP2 above real (R@5 0.443 vs 0.396): `e1_v3.json`, `e1_real.json`.
 - Near-copies 0.7%: `e1_v4skd256mtl_g3.json` (`neardup_share_lt5pct` 0.0074).
+- Studio checks (main sprite pixel-identical, top-5 max error 1.1e-14, 3 prompts × 3 steps): `studio_sheet_v3.json`; design D-71.
 - Replay: `img/replay.json` (values read back from the v3 sheet).
