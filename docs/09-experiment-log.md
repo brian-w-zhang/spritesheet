@@ -1293,3 +1293,14 @@ The paired difference is +0.009 [−0.005, 0.022]. The 2M student was better on 
 - **A4:** every read-back prompt matched the Python reference pixel for pixel.
 - **Studio:** 3/3 cases match (sprite, top-5 and grids), max abs error ≤ 6.4e-15, 0 error cells; a patch edit recalculates the panels in 1.6 s.
 - The probe sheet now carries Mural 3. The browser redraw timing on the slide (7 s warm) is still Mural 2's measurement (same architecture and formula count).
+
+### Studio replay on the live Mosaic 7 sheet (2026-12-07) [docs/slides/mp3/img/replay.json; D-69]
+- `scripts/studio_replay.py` stepped the v3 sheet's Studio cell from 1 to 64 for "a red potion", seed 5. At each step it read back "the sprite up to this patch" and the attention heat map from Google Sheets.
+- All 64 frames match the sheet's own finished sprite (`all_frames_match_sheet_sprite: true`). Frames, an MP4 and a 6-step strip are on deck slide 9.
+- The step cell is now a dropdown "01"–"64". Sheets lists dropdown items in text order, so plain 1–64 came out as 1, 10, 11, …; zero-padded labels fix that, and Studio reads the cell with `1*`.
+- **Not done:** a true screen recording of the sheet. My browser tab did not show edits made through the API without a reload, so the video renders the read-back values instead.
+
+### Mural 4 run 1: data (2026-12-07) [data/build/mural4/prep.json, local]
+- 18,132 pictures: 14,960 CC0 artworks with metadata captions, plus 3,172 SD-Turbo teacher drawings (the teacher was paused at ~3k of 6k so training could have the GPU). With mirrors, 36,264 training grids.
+- 64×64, 64 colours, 1,024 learned 4×4 patches. Reconstruction error 11.44 (mean abs RGB); 1,021 of the 1,024 codes are used.
+- Training: PatchGPT dm128 L5 H4, 10k steps, batch 48, 40% teacher drawings per batch (`artifacts/runs/mural4/`).
