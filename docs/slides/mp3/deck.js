@@ -213,7 +213,7 @@
     H(d, `<ul class="plain" style="margin-top:0"><li style="font-size:15px">187 fixed prompts, seeds 1–4, every model</li><li style="font-size:15px">Qwen3-VL-8B, run on our laptop</li><li style="font-size:15px">Also asks: clear shape, or a blob?</li></ul>
       <div class="ft" style="font-size:44px;margin-top:14px"><span class="was" style="font-size:24px">54%</span><span class="arr">→</span><span class="now">67%</span></div>
       <p style="font:400 14px/1.4 var(--sans);color:var(--muted);margin-top:4px">named correctly, MP2 model → Mosaic 7.<br>Real training sprites: 66%.</p>`, 0, 336, 400);
-    const OPT = ["house", "frog", "pig", "wand", "book"], ANS = 4;
+    const OPT = ["cake", "fish", "house", "potion", "horse"], ANS = 2;
     const mc = (x, img, who, pick) => {
       box(s, x, 300, 500, 262, { fill: "#fff" });
       H(d, `<div class="lab" style="margin-bottom:8px">${who}</div><img class="pix" src="img/${img}" style="width:144px;display:block;border:1px solid ${LINE}">`, x + 18, 316, 160);
@@ -224,9 +224,9 @@
           <span style="width:14px;height:14px;border-radius:50%;border:2px solid ${c};display:inline-flex;align-items:center;justify-content:center">${sel ? `<span style="width:6px;height:6px;border-radius:50%;background:${c}"></span>` : ""}</span>
           <span class="mono" style="color:var(--faint);font-size:12px">${"ABCDE"[k]}</span><span style="${sel ? "font-weight:600" : ""}">${o}</span>${sel ? `<span style="margin-left:auto;font-weight:600;color:${c}">${ok ? "✓ right" : "✗ wrong"}</span>` : ""}${k === ANS && !sel ? `<span style="margin-left:auto;color:var(--faint);font-size:12.5px">the prompt</span>` : ""}</div>`; }).join(""), x + 184, 316, 300);
     };
-    mc(440, "vlm_v3.png", "MP2 model", 1);
-    mc(960, "vlm_v4skd256mtl.png", "Mosaic 7", 4);
-    H(d, `Prompt "book", seed 1. Options are the prompt's noun plus 4 fixed decoys, shuffled. Both judges are AI; a human naming test is written but not run yet.`, 440, 572, 1000, "note");
+    mc(440, "vlm_v3.png", "MP2 model", 3);
+    mc(960, "vlm_v4skd256mtl.png", "Mosaic 7", 2);
+    H(d, `Prompt "giant house", seed 2. Options are the prompt's noun plus 4 fixed decoys, shuffled. Both judges are AI; a human naming test is written but not run yet.`, 440, 572, 1000, "note");
   })();
 
   // ---------- 9: range labels ----------
@@ -256,7 +256,7 @@
     Q("A newcomer needs a path through 84 tabs.", 26, 22, 780, 30);
     did("We built <b style=\"color:var(--ink)\">Studio</b>: panels beside the sprite, all formulas. Tick a step and the sheet shows what the model looked at.", 26, 74, 780);
     H(d, `<img src="img/studio_crit.png" style="width:792px;display:block;border:1px solid ${LINE}">`, 24, 136, 792);
-    H(d, `<div style="display:flex;gap:28px;font:400 14.5px/1.4 var(--sans);color:var(--muted)"><div><b style="color:var(--ink)">Green</b> = the earlier patches it paid attention to; amber is the patch it is drawing at step 50. Beside it: the 5 shapes it weighed, and how much it listened to each word.</div><div style="flex:0 0 250px">"a red potion", seed 5, on the live Mosaic 7 sheet. Every panel is formulas.</div></div>`, 26, 380, 790);
+    H(d, `<div style="display:flex;gap:28px;font:400 14.5px/1.4 var(--sans);color:var(--muted)"><div><b style="color:var(--ink)">Green</b> = the earlier patches it paid attention to; amber is the patch it is drawing at step 50. Beside it: the 5 shapes it weighed, and how much it listened to each word.</div><div style="flex:0 0 250px">"a magic lantern", seed 8, on the live Mosaic 7 sheet. Every panel is formulas.</div></div>`, 26, 380, 790);
     // speed
     const X = 880, W = 560;
     Q("2–3 minutes per prompt is too slow.", X, 4, W, 22);

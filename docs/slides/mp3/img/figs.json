@@ -196,19 +196,19 @@
   "source": "artifacts/bank/blind/base3"
  },
  "vlm_mc": {
-  "prompt": "a book",
-  "seed": 1,
+  "prompt": "a giant house",
+  "seed": 2,
   "options": [
+   "cake",
+   "fish",
    "house",
-   "frog",
-   "pig",
-   "wand",
-   "book"
+   "potion",
+   "horse"
   ],
-  "answer": "E",
+  "answer": "C",
   "picked": {
-   "v3": "B",
-   "v4skd256mtl": "E"
+   "v3": "D",
+   "v4skd256mtl": "C"
   }
  },
  "crit": {

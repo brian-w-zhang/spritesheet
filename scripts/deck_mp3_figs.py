@@ -124,10 +124,10 @@ for L in "ABC":
     save(f"blind_{L}.png", tile([[sprite(m, pr[I], s) for s in range(1, 9)]], gap=2), 3)
 figs["blind"] = {"prompt": pr[I], "i": I, "blocks": blocks, "best": rev[I]["best"], "source": "artifacts/bank/blind/base3"}
 
-# 5b · vision-judge example: E1 item "a book" (i 40), seed 1, MP2 model vs Mosaic 7, as the judge saw them
+# 5b · vision-judge example: E1 item "a house" (i 112), seed 2, MP2 model vs Mosaic 7, as the judge saw them
 E1P = json.load(open(os.path.join(ROOT, "eval", "prompts_e1.json")))
 E1P = E1P["prompts"] if isinstance(E1P, dict) else E1P
-VI, VS = 40, 1
+VI, VS = 112, 2
 opts = [E1P[VI]["noun"]] + E1P[VI]["distractors"]
 order = np.random.default_rng([VI, VS - 1]).permutation(5)
 vlm = {"prompt": E1P[VI]["prompt"], "seed": VS, "options": [opts[k] for k in order], "answer": "ABCDE"[int(np.where(order == 0)[0][0])], "picked": {}}
