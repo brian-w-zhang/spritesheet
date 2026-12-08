@@ -1359,3 +1359,18 @@ The paired difference is +0.009 [−0.005, 0.022]. The 2M student was better on 
 - **Filter** (`scripts/filter_kd.py`): judge score kept 0.528 vs rejected 0.457 (mean best-minus-worst gap 0.112). Each draw position is kept equally often (62.3–62.7k), so there is no position bias.
 - **By eye** (24 random captions, local-only contact sheet: teacher drawings are made of PixelGPT-derived patches): the picks are plausible but noisy. They are sensible for ring, white jerboa, shelf and bracelet; close calls look arbitrary.
 - **Next:** fine-tune Mosaic 7 (v4s_kd256m_tiny_long) for 20k steps on the 250k kept draws (kd-mix 0.75, p-tiny 0.4, lr 3e-4) → v4s_kd256m_best, then E1 at g 0.3 and g 0, paired against Mosaic 7.
+
+### Mosaic 8 result: fine-tuned on the filtered draws (2026-12-08) [metrics/e1_v4skd256mb_g3.json, e1_v4skd256mb_g0.json, e1_paired_v4skd256mtl_g3__v4skd256mb_g3.json, e1_paired_v4skd256mb_g3__v4skd256mb_g0.json, e1_r5_paired_m8.json, size_check_m8.json; D-70]
+- **Run:** Mosaic 7 (`v4s_kd256m_tiny_long`) fine-tuned for 20k steps on the 250k kept draws (kd-mix 0.75, p-tiny 0.4, lr 3e-4) → `artifacts/model/v4s_kd256m_best`, 7,358 s. Val NLL on real sprites 2.466 at the start, 2.496 at the end (tok acc 0.486); the slight rise is expected because 75% of each batch is teacher drawings. Same size as Mosaic 7 (dm 256, 4 layers).
+- **E1 vs Mosaic 7, both at g 0.3 + v4s_u48, t 0.8, 187 prompts × 8 seeds; paired bootstrap over prompts:**
+  - naming (Qwen3-VL multiple choice): 0.674 → 0.706, +0.032, 95% CI [−0.001, +0.066], P(not better) 0.03; 47 prompts better, 35 worse.
+  - clear (not a blob): 0.463 → 0.463, +0.000 [−0.046, +0.044].
+  - eyes visible: 0.236 → 0.208, −0.028 [−0.094, +0.033] (53 prompts).
+  - facing: 0.500 → 0.578, +0.078 [−0.094, +0.250] (16 prompts, wide).
+  - CLIP R@5: 0.591 → 0.620, +0.029 [+0.002, +0.056], P(not better) 0.017. Objects 0.679 → 0.729, creatures 0.647 → 0.660, size 0.445 → 0.492.
+  - colour 0.950 → 0.969; giant/tiny area 4.14 → 4.39; near-duplicates 0.7% → 0.4%; seed diversity 0.434 → 0.410.
+- **No guidance (g 0, the cheap Sheet build) vs g 0.3:** naming 0.695 vs 0.706, −0.011 [−0.047, +0.025]; clear 0.414 vs 0.463, −0.048 [−0.091, −0.005]; R@5 0.608 vs 0.620, −0.011 [−0.039, +0.017]. Mosaic 8 at g 0 names about as well as Mosaic 7 at g 0.3, but looks blobbier.
+- **Size words** (`size_check_m8.json`, 20 objects × seeds): tiny/plain area 0.345 [0.269, 0.475] vs Mosaic 7's 0.339 [0.290, 0.407]; giant/plain 1.155 [1.109, 1.200]. Unchanged.
+- **By eye** (`sheets/v4skd256mtl_g3_vs_v4skd256mb_g3_{creatures,objects}.png`): mostly a tie. Better: skeleton (real skeletons instead of near-empty white), mouse (consistent pink mice), knight, gem. Worse: rabbit (sparser, more broken). The rest (cat, frog, crab, slime, sword, crown, tree, apple) look the same.
+- **Learned:** filtering helps a little, in the measures that track "is it the named thing" (naming +3 pts, R@5 +3 pts, the R@5 CI clears zero) but not in shape quality (clear, eyes flat). One fine-tune pass of best-of-4 is a small gain, not a new level.
+- **Next:** the no-guidance Sheet export is the open option (not pushed; Sheets pushes wait for the owner). Larger gains would need a better judge or k > 4.

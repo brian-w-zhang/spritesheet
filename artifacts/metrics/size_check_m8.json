@@ -1,0 +1,51 @@
+{
+ "objects": [
+  "cat",
+  "dog",
+  "frog",
+  "fox",
+  "owl",
+  "bird",
+  "fish",
+  "turtle",
+  "rabbit",
+  "dragon",
+  "slime",
+  "ghost",
+  "sword",
+  "shield",
+  "potion",
+  "crown",
+  "mushroom",
+  "tree",
+  "house",
+  "apple"
+ ],
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "models": {
+  "v4s_kd256m_best@g=0.3:t=0.8:u=v4s_u48": {
+   "tiny": 0.127,
+   "plain": 0.3911,
+   "giant": 0.4458,
+   "tiny_over_plain": 0.345,
+   "tiny_over_plain_ci95": [
+    0.269,
+    0.475
+   ],
+   "giant_over_plain": 1.155,
+   "giant_over_plain_ci95": [
+    1.109,
+    1.2
+   ]
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "metric": "clip_R@5 per prompt (mean over 8 seeds), paired bootstrap over prompts, 10000 draws, seed 0",
+ "pairs": {
+  "v4skd256mtl_g3__v4skd256mb_g3": {
+   "prompts": 187,
+   "a": 0.5909,
+   "b": 0.6197,
+   "diff": 0.0287,
+   "ci95": [
+    0.002,
+    0.0555
+   ],
+   "p_b_not_better": 0.0174
+  },
+  "v4skd256mb_g3__v4skd256mb_g0": {
+   "prompts": 187,
+   "a": 0.6197,
+   "b": 0.6083,
+   "diff": -0.0114,
+   "ci95": [
+    -0.0388,
+    0.0174
+   ],
+   "p_b_not_better": 0.7996
+  }
+ }
+}

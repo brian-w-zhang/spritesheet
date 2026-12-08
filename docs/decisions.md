@@ -228,6 +228,12 @@ Append-only. Format: `D-NN · date · decision · why · alternatives rejected`.
   - *Why:* the owner asked to watch the patches appear one by one, ideally automatically. Pure formulas can't animate: Sheets has no timer, and the fastest volatile recalc (NOW) is once a minute. A dropdown is the closest to a slider; the video shows the real sheet's values step by step.
   - *Rejected:* iterative-calculation counters (a checkbox that increments itself) change a spreadsheet-wide setting and only step once per edit anyway; Apps Script timers break the pure-formula rule.
   - *Superseded in part by D-71:* the dropdown is replaced by a checkbox step track, and the heat map and partial sprite are merged into one overlay.
+- **D-70 · 2026-12-08 · Mosaic 8: filtered distillation (best-of-4 teacher drawings, picked by a pixel-art judge).**
+  - *What:* the teacher (v4s_b + v4s_u48, g 0.75, t 0.8) draws 4 versions of each of 250k captions. `pixjudge`, a small contrastive sprite/caption model trained only on real sprites, keeps the best one. Mosaic 7 is fine-tuned on the kept draws for 20k steps (kd-mix 0.75, p-tiny 0.4) → `v4s_kd256m_best`, same size.
+  - *Why:* doubling the teacher set (1M → 2M) did not help, so the student copies bad draws as well as good ones. Picking keeps the good ones.
+  - *Result:* small, real gain on "is it the named thing": naming +0.032 (CI [−0.001, +0.066]) and CLIP R@5 +0.029 (CI [+0.002, +0.056]) vs Mosaic 7. Clear, eyes and size words unchanged. By eye mostly a tie (docs/09).
+  - *Not circular:* the judge that picks the draws is not used for evaluation (E1 is Qwen3-VL + CLIP; the blind reviews are separate).
+  - *Safety:* teacher drawings are made of PixelGPT-derived patches, so the draws, the filtered set and the filter contact sheet stay local. The judge weights stay in the untracked model dir.
 - **D-71 · 2026-12-07 · Studio layout 2: panels beside the sprite, a checkbox step track, an attention overlay (updates D-65, D-69).**
   - *What:* `emit_studio.py` moves every Studio panel next to the sprite (`scripts/push_studio.py` redeploys only the Prompt and Studio tabs of a live sheet):
     - **Removed:** the "How it drew this" filmstrip (8 thumbnails) and the separate heat map.
