@@ -7,8 +7,8 @@ The working copy is the Notion page "MP3 video script (source of truth)"; this f
 | Brian | 1 Cover · 2 Since MP2 · 3 Generations · 4 Training | 213 | 1:25 |
 | Sabrina | 5 How it draws · 6 Compiler · 7 Judging | 195 | 1:18 |
 | Adrian | 8 Gallery · 9 Critiques and Studio | 137 | 0:55 |
-| Mayank | 10 How we worked · 11 Use of AI · 12 Lessons | 182 | 1:13 |
-| **Total** | | **~728** | **~4:51** |
+| Mayank | 10 How we worked · 11 Use of AI · 12 Lessons | 196 | 1:18 |
+| **Total** | | **~742** | **~4:57** |
 
 ## 1 · Cover (Brian)
 Hi, we're Team Whiplash. SpriteSheet turns a text prompt into pixel art, and every step of the model is a Google Sheets formula. Every sprite behind me was drawn by this term's model.
@@ -39,14 +39,14 @@ We trained thirteen model variants. Here's the history, one prompt per column. O
 Three critiques changed the project. The biggest: a newcomer needs a path through the tabs. So we built Studio right beside the sprite, still pure formulas. Type a step number: green shows the patches the model looked at, then the five shapes it weighed, how much it listened to each word, and how sure it was at every step. The sheet was too slow, so we profiled it: a new prompt now draws in about ten seconds. And best-of-eight hid the typical sprite, so now we judge and show every seed.
 
 ## 10 · How we worked (Mayank)
-Same set-up as MP2: we met weekly to pick the next idea, and Claude Code ran it in between, now with parallel agents and AI judges. Here's one idea, start to finish. Our big model drew the best crabs but was too big for a sheet, so it drew training data for a small student. The first student got clearer; a wider one fit the sheet as Mosaic five, and more drawings made Mosaic six.
+Same set-up as MP2: we met weekly to pick the next idea, and Claude Code ran it in between. Here's one idea, start to finish. Our big model drew the best crabs but was too big for a sheet, so it drew training data for a small student. The first student got clearer; a wider one fit the sheet as Mosaic five, and more drawings made Mosaic six.
 
 
 ## 11 · Use of AI (Mayank)
 We decided, Claude Code built and ran, and AI judges scored blind. The checks caught three claims. Size control was "done", but never trained into the students; now tiny is a third the size. CLIP liked our MP2 model more than real sprites, so we dropped it. And loss said the teacher overfit, but it drew our best snakes.
 
-## 12 · Lessons and where it could go (Mayank)
-We learned to grade what people see, measure the real product, and that a good teacher beats a bigger student. Next time, we'd ask people sooner. Where it could go: Pixcell could compile any small model into a sheet you learn from, cell by cell. Thanks for watching.
+## 12 · Doing more with less (Mayank)
+Our thesis: constraints breed creativity. On one laptop, every idea that worked came from a limit. The teacher is the ceiling: students climbed toward it, then stopped. Structure beats size. And loss and CLIP misled us, so we test what people see. Next, we'd scale the teacher and study distillation's scaling laws, try animation under the same limits, and compile any small model into a sheet. Thanks for watching.
 
 ## Sources
 - Progress grid, generation cards, gallery (history, unseen pairs n_train = 0, wall), blind row, vision-judge example (E1 item 112 "a giant house", seed 2, raw answers in `artifacts/eval/e1/*/vlm.json`), crab story, teacher snake: `scripts/deck_mp3_figs.py` → `img/figs.json` (prompts, seeds, models).
@@ -59,6 +59,7 @@ We learned to grade what people see, measure the real product, and that a good t
 - Size words before/after (tiny ÷ plain area 0.93× → 0.34×): `size_words_m7.json` and docs/09 "scale words". Folded attention 12,012 formulas, 12.1–14.5 s warm vs 9.4–9.6 s: docs/09 D-61 A/B.
 - Teacher validation loss (lowest 2.456 at 12.5k, 2.635 at 50k): `artifacts/runs/v4s_b/train_log.jsonl`. First student clear +5 points: docs/09 "Distilled sheet-size student v4s_kd".
 - Critiques slide "brick" row: MP2 model 2/8 recognisable in `bank_blind_base3` (row picked from rows with MP2 ≤ 2/8 and Mosaic 5 8/8); all 8 seeds shown. CLIP ranks MP2 above real (R@5 0.443 vs 0.396): `e1_v3.json`, `e1_real.json`.
+- Lessons slide: teacher 70.2% vs students 59.6 / 63.6 / 68.7 / 69.0% (E1 naming `all`: `e1_v4sb.json`, `e1_v4s.json`, `e1_v4skd_g3.json`, `e1_v4skd256_g3.json`, `e1_v4skd256m_g3.json`); dictionary 0.799 → 0.921 fg reconstruction: D-57. Citations: Busbridge et al., Distillation Scaling Laws, ICML 2025 (arXiv 2502.08606); Gunasekar et al., Textbooks Are All You Need, 2023 (arXiv 2306.11644); Anthropic, Detecting and preventing distillation attacks, 2026-02-23.
 - Near-copies 0.7%: `e1_v4skd256mtl_g3.json` (`neardup_share_lt5pct` 0.0074).
 - Studio checks (main sprite pixel-identical, top-5 max error 1.1e-14, 3 prompts × 3 steps): `studio_sheet_v3.json`; design D-71.
 - Replay: `img/replay.json` (values read back from the v3 sheet).
