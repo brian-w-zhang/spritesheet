@@ -379,7 +379,7 @@
   (function () {
     const d = el("next"); if (!d) return; const s = svg(d, 1440, 650);
     // thesis
-    H(d, `<div style="font:400 18px/1.45 var(--sans);color:var(--muted)">One laptop, no pretraining budget, a spreadsheet as the runtime. Every idea that worked came from a limit: <b style="color:var(--ink)">the less we had, the more we had to understand.</b></div>`, 0, 0, 1440);
+    H(d, `<div style="font:400 18px/1.45 var(--sans);color:var(--muted)">One laptop, no pretraining budget, a spreadsheet as the runtime. Every idea that worked came from a limit: <b style="color:var(--ink)">the less we had to work with, the more we learned.</b></div>`, 0, 0, 1440);
     // ---- what we learned (left)
     lab(s, 0, 78, "What we learned");
     const LX = 0, LW = 680;
