@@ -109,3 +109,8 @@ ul.plain li b { font-weight: 600; }
 .step b { display: block; font: 600 16px var(--sans); color: var(--ink); margin-bottom: 4px; }
 .step.acc { border-color: var(--acc-line); background: var(--acc-bg); }
 .wall { position: absolute; }
+/* round 3 */
+.cdt b { display: block; font: 600 16px/1.25 var(--sans); color: var(--ink); }
+.cdt span:not(.k) { display: block; margin-top: 5px; font: 400 13.5px/1.38 var(--sans); color: var(--muted); }
+.cdt .k { display: block; font: 500 10.5px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--faint); margin-bottom: 4px; }
+table.t td.chg { color: var(--acc); font-weight: 500; }

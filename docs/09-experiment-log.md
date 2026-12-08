@@ -1324,3 +1324,20 @@ The paired difference is +0.009 [−0.005, 0.022]. The 2M student was better on 
   2. Model size: 1.1M params over 256 picks of 1,024 codes.
   3. Training length.
 - **Next:** finish the 6k teacher drawings and weight them more; caption art with the local VLM; then a dm192 model for 30k+ steps.
+
+### Scale words on Mosaic 7: all three trained words work (2026-12-07) [metrics/size_words_m7.json; scripts/deck_mp3_sizewords.py]
+- **Why:** D-58 trains with "tiny", "small" and "little", but the bank and the blind reviews only ever tested "tiny" and "giant".
+- **Check:** Mosaic 7 (v4s_kd256m_tiny_long, g 0.3, t 0.8, CPU twin), the 20 size_check objects × seeds 1–8. The table shows foreground area relative to the plain prompt, with a 95% bootstrap CI over objects.
+
+  | word | area / plain |
+  |---|---|
+  | tiny | 0.34 [0.29, 0.41] |
+  | small | 0.30 [0.27, 0.34] |
+  | little | 0.32 [0.29, 0.35] |
+  | giant (never trained) | 1.18 [1.11, 1.27] |
+
+- **By eye** (deck slide 4, `img/sizewords.png`, seed 2, no picking): all three words draw the same half-size sprite. Apples and houses still read at 12×12, while swords and shields lose their shape.
+- **Also fixed in the deck:**
+  - Mosaic 7 picks 4 palette colours (slots), not 8.
+  - The VLM judge sees seeds 1–4, not all 8.
+  - The MP2 vs now speed comparison is now first edit vs first edit (378 s vs 32 s); warm edits on MP2's sheet were never measured.

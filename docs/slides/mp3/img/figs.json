@@ -1,0 +1,224 @@
+{
+ "progress": {
+  "prompts": [
+   [
+    "anchor",
+    1
+   ],
+   [
+    "jellyfish",
+    4
+   ],
+   [
+    "wagon wheel",
+    2
+   ],
+   [
+    "lamp",
+    3
+   ],
+   [
+    "torch",
+    6
+   ],
+   [
+    "beetle",
+    5
+   ],
+   [
+    "ice cube",
+    2
+   ],
+   [
+    "crystal",
+    4
+   ]
+  ],
+  "rows": [
+   "v1",
+   "v2",
+   "v3",
+   "v4s",
+   "v4skd256",
+   "v4skd256m",
+   "v4skd256mtl"
+  ]
+ },
+ "gens": {
+  "prompt": [
+   "golden crown",
+   1
+  ],
+  "rows": [
+   "v1",
+   "v2",
+   "v3",
+   "v4s",
+   "v4skd256",
+   "v4skd256m",
+   "v4skd256mtl"
+  ]
+ },
+ "seeds": {
+  "prompts": [
+   "frog",
+   "maple leaf",
+   "anvil"
+  ],
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "rows": [
+   "v1",
+   "v2",
+   "v3",
+   "v4s",
+   "v4skd256",
+   "v4skd256m",
+   "v4skd256mtl"
+  ]
+ },
+ "range": {
+  "model": "v4skd256mtl",
+  "items": [
+   [
+    "coral",
+    2
+   ],
+   [
+    "bell",
+    3
+   ],
+   [
+    "pan",
+    4
+   ],
+   [
+    "book cover",
+    2
+   ],
+   [
+    "galaxy",
+    4
+   ],
+   [
+    "hemp rope",
+    2
+   ],
+   [
+    "broom",
+    4
+   ],
+   [
+    "geode",
+    3
+   ],
+   [
+    "monk",
+    5
+   ],
+   [
+    "pine cone",
+    8
+   ],
+   [
+    "tree root",
+    2
+   ],
+   [
+    "pear",
+    1
+   ],
+   [
+    "flask",
+    3
+   ],
+   [
+    "woven basket",
+    8
+   ],
+   [
+    "bread loaf",
+    1
+   ],
+   [
+    "owl",
+    6
+   ],
+   [
+    "fox",
+    5
+   ],
+   [
+    "duck",
+    2
+   ],
+   [
+    "wizard",
+    7
+   ],
+   [
+    "tent",
+    3
+   ],
+   [
+    "boulder",
+    2
+   ],
+   [
+    "wax seal",
+    3
+   ],
+   [
+    "bear cub",
+    1
+   ],
+   [
+    "house",
+    2
+   ]
+  ]
+ },
+ "blind": {
+  "prompt": "porcelain doll",
+  "i": 125,
+  "blocks": [
+   {
+    "letter": "A",
+    "model": "v3",
+    "rec": 2
+   },
+   {
+    "letter": "B",
+    "model": "v4skd256",
+    "rec": 7
+   },
+   {
+    "letter": "C",
+    "model": "v4skd192",
+    "rec": 8
+   }
+  ],
+  "best": "C",
+  "source": "artifacts/bank/blind/base3"
+ },
+ "crit": {
+  "prompt": "treasure chest",
+  "rows": [
+   "v3",
+   "v4skd256mtl"
+  ]
+ },
+ "vlm_example": {
+  "model": "v4skd256mtl",
+  "prompt": "key",
+  "seed": 4
+ }
+}
