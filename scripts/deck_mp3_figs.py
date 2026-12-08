@@ -54,7 +54,7 @@ save("progress.png", tile([[sprite(g, p, s) for p, s in PROG] for g in GEN], gap
 figs["progress"] = {"prompts": PROG, "rows": GEN}
 
 # 2 · generation cards: one prompt through all seven generations
-GENP = ("red potion", 2)
+GENP = ("red potion", 5)
 for k, g in enumerate(GEN):
     save(f"gen_{k + 1}.png", sprite(g, *GENP), 6)
 figs["gens"] = {"prompt": GENP, "rows": GEN}
