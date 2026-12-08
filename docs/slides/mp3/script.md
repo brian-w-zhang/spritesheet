@@ -33,9 +33,9 @@ We built two blind benchmarks to measure generation quality. In one, AI graders 
 
 
 ## 8 · Gallery (Adrian)
-We built a generation bank of over seven hundred thousand sprites: seven thousand prompts, eight seeds each, from every model variant, so you can see how the models improved over time. Looking through the bank, our latest model clearly generalizes across colours, materials and new word pairs, like magic golem, while four-legged animals remain a known gap.
+We built a generation bank of over seven hundred thousand sprites: seven thousand prompts, eight seeds each, from every model variant, so you can see how the models improved over time. Looking through the bank, our latest model clearly generalizes across colours, materials and new word pairs, while four-legged animals and abstract terms remain a known gap.
 
-*[Cut to `img/bank_zoom.mp4` (11 s) from "Looking through the bank"; made by `scripts/deck_mp3_bankzoom.py`.]*
+*[Cut to `img/bank_zoom.mp4` (7.5 s) from "Looking through the bank": the real atlas page with all 13 models, starting on earth golem, panning right through six golems, then zooming out to the whole bank. Made by `scripts/deck_mp3_bankrec.py`.]*
 
 ## 9 · Critiques and Studio (Adrian)
 The peer critiques changed three things. A newcomer needs a path through 84 tabs, so we built Studio: panels beside the sprite, still pure formulas. Pick a step and it shows where the model looked, what it weighed, and how sure it was. A new prompt now draws in about ten seconds, and we judge every seed. We turned down a toy-sized sheet, to speed up the real one instead, and LAMBDA formulas, which break in the engines we check against. People naming sprites became our AI judges, to scale.
