@@ -6,9 +6,9 @@ The working copy is the Notion page "MP3 video script (source of truth)"; this f
 |---|---|---|---|
 | Brian | 1 Cover · 2 Since MP2 · 3 Generations · 4 Training | 213 | 1:25 |
 | Sabrina | 5 How it draws · 6 Compiler · 7 Judging | 182 | 1:13 |
-| Adrian | 8 Gallery · 9 Studio · 10 Critiques | 162 | 1:05 |
+| Adrian | 8 Gallery · 9 Studio · 10 Critiques | 164 | 1:06 |
 | Mayank | 11 How we worked · 12 Use of AI · 13 Lessons | 166 + team line | 1:06 + ~0:08 |
-| **Total** | | **~723** | **~4:49** (with the team line ≈ 4:57) |
+| **Total** | | **~725** | **~4:50** (with the team line ≈ 4:58) |
 
 ## 1 · Cover (Brian)
 Hi, we're Team Whiplash. SpriteSheet turns a text prompt into pixel art, and every step of the model is a Google Sheets formula. Every sprite behind me was drawn by this term's model.
@@ -36,7 +36,7 @@ Critics said best-of-eight hides typical quality, so we built two blind tests. G
 Here's the history: each column is one prompt, every generation at the same seed. On the right, Mosaic seven on word pairs it never saw together, like a glass demon or a burning mushroom, and every seed, none picked. All seven thousand prompts are in our online bank. Four-legged animals are still weak.
 
 ## 9 · Studio (Adrian)
-Critics said a newcomer needs a path through the tabs, so we built Studio beside the sprite. Tick a box on the track to pick a step. You see the sprite so far, green where the model looked, the five shapes it weighed, how much it listened to each word, and how sure it was. Still pure formulas.
+Critics said a newcomer needs a path through the tabs, so we built Studio beside the sprite. Tick a box on the track to pick a step. You see the sprite so far, green where the model looked, the five shapes it weighed, and how much it listened to each word. Still pure formulas.
 
 ## 10 · Critiques (Adrian)
 Three critiques changed the project. Studio was the biggest: at step fifty, green shows the patches the model is looking at. The sheet was too slow, so we profiled it and cut the first redraw to thirty-two seconds. And when we tested guidance, it added nothing after distillation, so a build can drop a third of its tabs.
