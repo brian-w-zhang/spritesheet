@@ -6,9 +6,9 @@ The working copy is the Notion page "MP3 video script (source of truth)"; this f
 |---|---|---|---|
 | Brian | 1 Cover · 2 Since MP2 · 3 Generations · 4 Training | 218 | 1:27 |
 | Sabrina | 5 How it draws · 6 Compiler · 7 Judging | 182 | 1:13 |
-| Adrian | 8 Gallery · 9 Critiques and Studio | 139 | 0:56 |
+| Adrian | 8 Gallery · 9 Critiques and Studio | 148 | 0:59 |
 | Mayank | 10 How we worked · 11 Use of AI · 12 Lessons | 195 | 1:18 |
-| **Total** | | **~734** | **~4:54** |
+| **Total** | | **~743** | **~4:57** |
 
 ## 1 · Cover (Brian)
 Hi, we're Team Whiplash. In MP2, we built a text-to-pixel-art model that runs entirely as Google Sheets formulas. For MP3, we made it draw clearer sprites, run much faster, and show its work.
@@ -33,7 +33,7 @@ We built two blind benchmarks to measure generation quality. In one, AI graders 
 
 
 ## 8 · Gallery (Adrian)
-Thirteen model variants. On the left, the history, one prompt per column. On the right, Mosaic seven on word pairs that never appear together in a training caption, like magic golem, with every seed shown. All seven thousand prompts are in our online bank. The weak spot: four-legged animals.
+We built a generation bank of over seven hundred thousand sprites: seven thousand prompts, eight seeds each, from all thirteen model variants, so you can see how the models improved over time. Mosaic seven also handles word pairs that never appear together in a training caption, like magic golem. Four-legged animals and abstract words are a known gap.
 
 ## 9 · Critiques and Studio (Adrian)
 The peer critiques changed three things. A newcomer needs a path through 84 tabs, so we built Studio: panels beside the sprite, still pure formulas. Pick a step and it shows where the model looked, what it weighed, and how sure it was. A new prompt now draws in about ten seconds, and we judge every seed. We turned down a toy-sized sheet, to speed up the real one instead, and LAMBDA formulas, which break in the engines we check against. People naming sprites became our AI judges, to scale.
@@ -60,6 +60,7 @@ Our thesis: constraints breed creativity. On one laptop, every idea that worked 
 - Teacher validation loss (lowest 2.456 at 12.5k, 2.635 at 50k): `artifacts/runs/v4s_b/train_log.jsonl`. First student clear +5 points: docs/09 "Distilled sheet-size student v4s_kd".
 - Critiques slide, suggestions handled differently: LAMBDA unsupported in HyperFormula and LibreOffice (docs/05 function matrix); ~10 s per prompt as above. 
 - Critiques slide "brick" row: MP2 model 2/8 recognisable in `bank_blind_base3` (row picked from rows with MP2 ≤ 2/8 and Mosaic 5 8/8); all 8 seeds shown. CLIP ranks MP2 above real (R@5 0.443 vs 0.396): `e1_v3.json`, `e1_real.json`.
+- Gallery narration: 7,007 prompts × 8 seeds × 13 models = 728,728 sprites (bank meta.json; slide 8).
 - Lessons slide: teacher 70.2% vs students 59.6 / 63.6 / 68.7 / 69.0% (E1 naming `all`: `e1_v4sb.json`, `e1_v4s.json`, `e1_v4skd_g3.json`, `e1_v4skd256_g3.json`, `e1_v4skd256m_g3.json`); dictionary 0.799 → 0.921 fg reconstruction: D-57. Citations: Busbridge et al., Distillation Scaling Laws, ICML 2025 (arXiv 2502.08606); Liu et al., Understanding Knowledge Distillation in Post-Training, 2026 (arXiv 2606.22942); Lu & Liu, Strong Teacher Not Needed? On Distillation in LLM Pretraining, NeurIPS 2026 (arXiv 2605.23857); Anthropic, Detecting and preventing distillation attacks, 2026-02-23.
 - Near-copies 0.7%: `e1_v4skd256mtl_g3.json` (`neardup_share_lt5pct` 0.0074).
 - Studio checks (main sprite pixel-identical, top-5 max error 1.1e-14, 3 prompts × 3 steps): `studio_sheet_v3.json`; design D-71.
