@@ -14,10 +14,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs", "slides", "mp3", "img", "bank_zoom.mp4")
 URL = os.environ.get("BANK_URL", "http://localhost:3123/atlas")
 A = sys.argv[1] if len(sys.argv) > 1 else "earth golem"
-PAN_BLOCKS = 6                              # how many prompt blocks to pan right
+PAN_BLOCKS = 4                              # blocks covered by the pan before the zoom-out takes over
 W, H, FPS = 1920, 1080, 30
 S_PAN = 52                                   # pixels per atlas cell while panning (model names show from 40)
-T = dict(hold0=0.4, pan=2.5, hold1=0.2, zoom=3.2, hold2=1.2)    # ~7.5 s: fits "Looking through the bank ... known gap"
+T = dict(hold0=0.3, ramp=1.0, pan=4.0, zoom0=3.3, zoom=3.3, end=7.5)   # s; fits "Looking through the bank ... known gap"
 FF = os.environ.get("FFMPEG", "ffmpeg")
 
 def ease(u): return u * u * (3 - 2 * u)
@@ -52,20 +52,22 @@ with sync_playwright() as p:
     # camera in (centre x, centre y, scale): the pan keeps a block's left edge near the left of the frame
     cy = a["y"] + a["sy"] / 2
     c0 = (a["x"] - 3 + vw / 2 / S_PAN, cy)
-    c1 = (c0[0] + PAN_BLOCKS * a["sx"], cy)
     sf = min(vw / geo["W"], vh / geo["H"]) * 0.97
     c2 = (geo["W"] / 2, geo["H"] / 2)
-    t1 = T["hold0"]; t2 = t1 + T["pan"]; t3 = t2 + T["hold1"]; t4 = t3 + T["zoom"]; t5 = t4 + T["hold2"]
+    t5 = T["end"]
+    # pan: eases in over `ramp` seconds, then keeps a steady speed and never stops; the zoom-out starts while it is
+    # still moving, so the two blend into one move
+    V = PAN_BLOCKS * a["sx"] / (T["pan"] - T["ramp"] / 2)        # cells per second once up to speed
+    def panx(t):
+        d = max(0.0, t - T["hold0"]); R = T["ramp"]
+        return c0[0] + (V * d * d / (2 * R) if d < R else V * (d - R / 2))
 
     def cam(t):
-        if t <= t1: return (*c0, S_PAN)
-        if t <= t2: u = ease((t - t1) / T["pan"]); return (c0[0] + (c1[0] - c0[0]) * u, cy, S_PAN)
-        if t <= t3: return (*c1, S_PAN)
-        u = ease(min(1, (t - t3) / T["zoom"]))
+        u = ease(min(1, max(0, (t - T["zoom0"]) / T["zoom"])))
         s = math.exp(math.log(S_PAN) * (1 - u) + math.log(sf) * u)
-        # move the centre in step with the zoom (in screen terms), so the golem row stays put while it shrinks
-        v = (S_PAN / s - 1) / (S_PAN / sf - 1)
-        return (c1[0] + (c2[0] - c1[0]) * v, c1[1] + (c2[1] - c1[1]) * v, s)
+        v = (S_PAN / s - 1) / (S_PAN / sf - 1)                   # centre moves in step with the zoom, in screen terms
+        x = panx(t)
+        return (x + (c2[0] - x) * v, cy + (c2[1] - cy) * v, s)
 
     ff = subprocess.Popen([FF, "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-i", "-",
                            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-preset", "slow", "-movflags", "+faststart", OUT],
