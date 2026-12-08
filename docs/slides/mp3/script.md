@@ -6,9 +6,9 @@ The working copy is the Notion page "MP3 video script (source of truth)"; this f
 |---|---|---|---|
 | Brian | 1 Cover · 2 Since MP2 · 3 Generations · 4 Training | 218 | 1:27 |
 | Sabrina | 5 How it draws · 6 Compiler · 7 Judging | 196 | 1:18 |
-| Adrian | 8 Gallery · 9 Critiques and Studio | 141 | 0:56 |
-| Mayank | 10 How we worked · 11 Use of AI · 12 Lessons | 196 | 1:18 |
-| **Total** | | **~751** | **~5:00** |
+| Adrian | 8 Gallery · 9 Critiques and Studio | 139 | 0:56 |
+| Mayank | 10 How we worked · 11 Use of AI · 12 Lessons | 195 | 1:18 |
+| **Total** | | **~748** | **~4:59** |
 
 ## 1 · Cover (Brian)
 Hi, we're Team Whiplash. In MP2, we built a text-to-pixel-art model that runs entirely as Google Sheets formulas. For MP3, we made it draw clearer sprites, run much faster, and show its work.
@@ -33,13 +33,13 @@ To show typical quality, not our best seed of eight, we built two blind tests. A
 
 
 ## 8 · Gallery (Adrian)
-Thirteen model variants in all. On the left, the history, one prompt per column. On the right, Mosaic seven on word pairs that never appear together in a training caption, like magic golem, with every seed shown. All seven thousand prompts are in our online bank. The weak spot: four-legged animals.
+Thirteen model variants. On the left, the history, one prompt per column. On the right, Mosaic seven on word pairs that never appear together in a training caption, like magic golem, with every seed shown. All seven thousand prompts are in our online bank. The weak spot: four-legged animals.
 
 ## 9 · Critiques and Studio (Adrian)
 The peer critiques changed three things. A newcomer needs a path through 84 tabs, so we built Studio: panels beside the sprite, still pure formulas. Pick a step and it shows where the model looked, what it weighed, and how sure it was. A new prompt now draws in about ten seconds, and we judge every seed. We turned down a toy-sized sheet, to speed up the real one instead, and LAMBDA formulas, which break in the engines we check against. People naming sprites became our AI judges, to scale.
 
 ## 10 · How we worked (Mayank)
-Same set-up as MP2: a weekly meeting to review results and pick the next idea, with Claude Code running it in between. Here's one idea, start to finish: the teacher's higher-quality crabs became training data, the first student got clearer, a wider one fit the sheet as Mosaic five, and more drawings made Mosaic six.
+Same set-up as MP2: a weekly meeting to review results and pick the next idea, with Claude Code running it in between. One idea, start to finish: the teacher's higher-quality crabs became training data, the first student got clearer, a wider one fit the sheet as Mosaic five, and more drawings made Mosaic six.
 
 
 ## 11 · Use of AI (Mayank)
