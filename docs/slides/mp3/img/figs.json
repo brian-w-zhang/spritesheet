@@ -133,18 +133,18 @@
    "model": "v4skd256mtl",
    "seed": 1,
    "prompts": [
-    "black bell",
+    "magic golem",
+    "candy bell",
     "black lizard",
     "crystal lantern",
     "green candle",
     "jade strawberry",
     "sealed mask",
+    "burning sun",
+    "plastic octopus",
     "green tent",
     "burning mushroom",
-    "neon imp",
-    "purple fish",
-    "glass demon",
-    "rainbow basket"
+    "ghost wizard"
    ],
    "note": "n_train == 0 in the bank meta"
   },

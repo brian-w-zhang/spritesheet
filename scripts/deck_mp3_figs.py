@@ -92,8 +92,8 @@ d = ImageDraw.Draw(im)
 for r in range(7):
     d.text((0, 64 + r * (CELL + 8) + 34), f"M{r + 1}", fill=(104, 112, 131), font=FTB)
 im.save(os.path.join(OUT, "gallery_hist.png"))
-UNSEEN = ["black bell", "black lizard", "crystal lantern", "green candle", "jade strawberry", "sealed mask",
-          "green tent", "burning mushroom", "neon imp", "purple fish", "glass demon", "rainbow basket"]
+UNSEEN = ["magic golem", "candy bell", "black lizard", "crystal lantern", "green candle", "jade strawberry",
+          "sealed mask", "burning sun", "plastic octopus", "green tent", "burning mushroom", "ghost wizard"]
 assert all(meta["prompts"][idx[p]].get("n_train") == 0 for p in UNSEEN)
 cells = [(k // 6, k % 6, sprite("v4skd256mtl", p, 1)) for k, p in enumerate(UNSEEN)]
 labelled(cells, 6, 208, CELL + 40, under={(k // 6, k % 6): p for k, p in enumerate(UNSEEN)}).save(os.path.join(OUT, "gallery_unseen.png"))
