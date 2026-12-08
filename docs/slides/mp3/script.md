@@ -5,10 +5,10 @@ The working copy is the Notion page "MP3 video script (source of truth)"; this f
 | Speaker | Slides | Words | Time |
 |---|---|---|---|
 | Brian | 1 Cover · 2 Since MP2 · 3 Generations · 4 Training | 218 | 1:27 |
-| Sabrina | 5 How it draws · 6 Compiler · 7 Judging | 192 | 1:17 |
+| Sabrina | 5 How it draws · 6 Compiler · 7 Judging | 196 | 1:18 |
 | Adrian | 8 Gallery · 9 Critiques and Studio | 141 | 0:56 |
 | Mayank | 10 How we worked · 11 Use of AI · 12 Lessons | 196 | 1:18 |
-| **Total** | | **~747** | **~4:59** |
+| **Total** | | **~751** | **~5:00** |
 
 ## 1 · Cover (Brian)
 Hi, we're Team Whiplash. In MP2, we built a text-to-pixel-art model that runs entirely as Google Sheets formulas. For MP3, we made it draw clearer sprites, run much faster, and show its work.
@@ -26,7 +26,7 @@ Scaling up Mosaic four improved its sprites, but the bigger model no longer fit 
 Each word becomes a vector, four transformer blocks mix it with everything drawn so far, and the model picks the next three-by-three patch, with the seed adding randomness. Compared to MP2, the model is twice as wide, and it picks a four-colour palette first, dark to light. Patches no longer have colours baked in: each pixel just points to a palette colour, so the same 1,024 patches work in any colours.
 
 ## 6 · Compiler (Sabrina)
-Pixcell is our compiler: it turns the trained model into spreadsheet formulas. After profiling the real sheet in Chrome, it now writes one formula per row of a matrix multiply instead of one per multiply-add. Array formulas can be silently wrong in Sheets, so every build is read back and checked pixel for pixel against our Python reference.
+Our compiler turns a trained model into spreadsheet formulas. After profiling the live sheet in Chrome, it now writes matrix-multiply formulas that fill a whole row at once, instead of one formula per multiply-add. That drastically cut the formula count and recalculation time. Array formulas can be silently wrong in Sheets, so every build is read back and checked pixel for pixel.
 
 ## 7 · Judging (Sabrina)
 To show typical quality, not our best seed of eight, we built two blind tests. AI graders see all eight seeds with model names hidden: for "moth", MP2's model got three of eight, Mosaic five got all eight. Across 744 prompts, recognisable seeds went from 36 to 61 percent. And the vision model picks from five words: it called MP2's house a potion.
