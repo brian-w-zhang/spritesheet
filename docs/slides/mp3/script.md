@@ -11,45 +11,55 @@ The working copy is the Notion page "MP3 video script (source of truth)"; this f
 | **Total** | | **~749** | **~5:00** |
 
 ## 1 · Cover (Brian)
+*[0:00–0:13 · 13 s max]*
 Hi, we're Team Whiplash. In MP2, we built a text-to-pixel-art model that runs entirely as Google Sheets formulas. For MP3, we made it draw clearer sprites, run much faster, and show its work.
 
 ## 2 · Since MP2 (Brian)
+*[0:13–0:34 · 21 s max]*
 Since MP2, we've trained four new model generations, shown here. New training methods and a faster compiler improved every front. A vision model now names our sprites more often, and more of them have clear shapes. The workbook uses 27 times fewer formulas, and the live spreadsheet runs inference in seconds.
 
 ## 3 · Generations (Brian)
+*[0:34–0:55 · 21 s max]*
 Our model family is called Mosaic; MP2 ended on version three. Each new generation tested one idea. Four picks a palette of four colours first, then the patches that use it. Five uses distillation, learning from a bigger teacher model. Six learns from five times more teacher drawings. And seven better understands size adjectives.
 
 ## 4 · Training (Brian)
+*[0:55–1:24 · 29 s max]*
 Scaling up Mosaic four improved its sprites, but the bigger model no longer fit in a spreadsheet. So it became a teacher: it drew a million training sprites, and we distilled that into a student small enough for the sheet. A million drawings beat 200 thousand; two million barely helped. For Mosaic seven, we also shrank some training sprites and captioned them tiny, small or little, and all three words now work.
 
 ## 5 · How it draws (Sabrina)
+*[1:24–1:52 · 28 s max]*
 So how does it draw? Each word becomes a vector, four transformer blocks mix it with everything drawn so far, and the model picks the next three-by-three patch. Compared to MP2, the model is twice as wide, and it picks a four-colour palette first, dark to light. Patches no longer have colours baked in: each pixel points to a palette colour, so the same 1,024 patches work in any colours.
 
 ## 6 · Compiler (Sabrina)
+*[1:52–2:15 · 23 s max]*
 Our compiler turns a trained model into spreadsheet formulas. It now writes matrix-multiply formulas that fill a whole row at once, instead of one formula per multiply-add, drastically cutting the formula count and recalculation time. On every build, we check that the sheet draws exactly the same pixels as our Python model for the same prompt and seed.
 
 ## 7 · Judging (Sabrina)
+*[2:15–2:37 · 22 s max]*
 To measure whether each generation improved, we built two blind benchmarks. In one, AI graders mark which of eight seeds are recognisable, without knowing the model. In the other, a vision model names each sprite without seeing the prompt. Both showed clear gains for newer generations, a more trustworthy signal than MP2's CLIP scores.
 
 
 ## 8 · Gallery (Adrian)
+*[2:37–2:56 · 19 s max]*
 Every sprite lives in our generation bank: over seven hundred thousand, from seven thousand prompts with eight seeds each, from every model variant. Looking through the bank, our latest model clearly generalizes across colours, materials and new word pairs, while four-legged animals and abstract terms remain a known gap.
 
 *[Cut to `img/bank_zoom.mp4` (7.5 s) from "Looking through the bank": the real atlas page with all 13 models, starting on earth golem, easing into a pan through four golems that blends into the zoom-out to the whole bank. Made by `scripts/deck_mp3_bankrec.py`.]*
 
 ## 9 · Critiques and Studio (Adrian)
-We read every peer critique and prioritized the most common feedback: make it something people can learn from, make it faster, and show quality honestly. For learning, we built Studio: formula panels beside the sprite. Type a step and the live sheet shows where the model looked, the five patches it weighed, and how sure it was.
-
-*[From "For learning": play `img/studio_steps.mp4` (9.5 s, steps 1 → 64 read live from the sheet) over the Studio image at x 241, y 395, 910 × 350 on the 1920 × 1080 slide; preview `img/studio_steps_on_slide.mp4`. Made by `scripts/deck_mp3_studio_rec.py`.]* A new prompt now draws in about ten seconds, and the bank shows every seed. We turned down a toy-sized sheet and LAMBDA formulas, and adapted people naming sprites into our AI judges.
+*[2:56–3:32 · 36 s max]*
+We read every peer critique and prioritized the most common feedback: make it something people can learn from, make it faster, and show quality honestly. For learning, we built Studio: formula panels beside the sprite. Type a step and the live sheet shows where the model looked, the five patches it weighed, and how sure it was. A new prompt now draws in about ten seconds, and the bank shows every seed. We turned down a toy-sized sheet and LAMBDA formulas, and adapted people naming sprites into our AI judges.
 
 ## 10 · How we worked (Mayank)
+*[3:32–4:01 · 29 s max]*
 So how did we work? Like MP2, a weekly meeting picked the next idea, and Claude Code ran it in between, through one loop: train overnight, judge blind, look, then keep or drop. Take distillation. A meeting proposed letting our big model draw training data. The first student came back clearer, so we kept it. A wider student fit the sheet as Mosaic five, and a million drawings made Mosaic six.
 
 
 ## 11 · Use of AI (Mayank)
+*[4:01–4:32 · 31 s max]*
 That loop leaned on AI, with clear roles. We decided what to try; Claude Code built, trained and tested; AI judges scored blind. So every claim had to survive a check, and three didn't. Size control was marked done but never trained into the students; now tiny sprites are a third the size. CLIP preferred our MP2 model to real sprites, so we dropped it. And validation loss said the teacher overfit, yet its sprites kept improving.
 
 ## 12 · Doing more with less (Mayank)
+*[4:32–5:00 · 28 s max]*
 Throughout this project, we believed constraints breed creativity: working with less forced us to understand more. The teacher sets the ceiling for its students. Structure beats size. And every number has to earn our trust. In the future, SpriteSheet could be a case study for distillation scaling laws and other frontier research. Or we could grow the project itself, with animated sprites or a small video model. Thanks for watching.
 
 ## Sources
