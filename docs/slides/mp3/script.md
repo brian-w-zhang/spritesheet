@@ -4,36 +4,36 @@ The working copy is the Notion page "MP3 video script (source of truth)"; this f
 
 | Speaker | Slides | Words | Time |
 |---|---|---|---|
-| Brian | 1 Cover · 2 Since MP2 · 3 Generations · 4 Training | 218 | 1:27 |
+| Brian | 1 Cover · 2 Since MP2 · 3 Generations · 4 Training | 210 | 1:24 |
 | Sabrina | 5 How it draws · 6 Compiler · 7 Judging | 182 | 1:13 |
-| Adrian | 8 Gallery · 9 Critiques and Studio | 147 | 0:59 |
-| Mayank | 10 How we worked · 11 Use of AI · 12 Lessons | 225 | 1:30 |
-| **Total** | | **~772** | **~5:09** |
+| Adrian | 8 Gallery · 9 Critiques and Studio | 139 | 0:56 |
+| Mayank | 10 How we worked · 11 Use of AI · 12 Lessons | 218 | 1:27 |
+| **Total** | | **~749** | **~5:00** |
 
 ## 1 · Cover (Brian)
 Hi, we're Team Whiplash. In MP2, we built a text-to-pixel-art model that runs entirely as Google Sheets formulas. For MP3, we made it draw clearer sprites, run much faster, and show its work.
 
 ## 2 · Since MP2 (Brian)
-We trained four new model generations, and you can see the progression here. New training methods and a faster compiler made improvements on every front. Blind models can name our sprites more frequently, and shape clarity has increased. The workbook now uses 27 times fewer formulas, and the live spreadsheet can run inference in seconds.
+Since MP2, we've trained four new model generations, shown here. New training methods and a faster compiler improved every front. A vision model now names our sprites more often, and more of them have clear shapes. The workbook uses 27 times fewer formulas, and the live spreadsheet runs inference in seconds.
 
 ## 3 · Generations (Brian)
-Our model family is called Mosaic; MP2 ended on version three. Each new generation tested one idea. Four picks a palette of four colours first, then the patches that use it. Five uses distillation, learning from a bigger teacher model. Six learns from five times more teacher drawings. Seven has a better understanding of size adjectives.
+Our model family is called Mosaic; MP2 ended on version three. Each new generation tested one idea. Four picks a palette of four colours first, then the patches that use it. Five uses distillation, learning from a bigger teacher model. Six learns from five times more teacher drawings. And seven better understands size adjectives.
 
 ## 4 · Training (Brian)
-Scaling up Mosaic four improved its sprites, but the bigger model no longer fit in a spreadsheet. So it became a teacher: it drew a million training sprites, and we distilled that into a student small enough for the sheet. A million drawings beat 200 thousand; two million didn't help as much. For our latest model, we shrank some training sprites and captioned them tiny, small or little, and all three words now work.
+Scaling up Mosaic four improved its sprites, but the bigger model no longer fit in a spreadsheet. So it became a teacher: it drew a million training sprites, and we distilled that into a student small enough for the sheet. A million drawings beat 200 thousand; two million barely helped. For Mosaic seven, we also shrank some training sprites and captioned them tiny, small or little, and all three words now work.
 
 ## 5 · How it draws (Sabrina)
-Each word becomes a vector, four transformer blocks mix it with everything drawn so far, and the model picks the next three-by-three patch, with the seed adding randomness. Compared to MP2, the model is twice as wide, and it picks a four-colour palette first, dark to light. Patches no longer have colours baked in: each pixel just points to a palette colour, so the same 1,024 patches work in any colours.
+So how does it draw? Each word becomes a vector, four transformer blocks mix it with everything drawn so far, and the model picks the next three-by-three patch. Compared to MP2, the model is twice as wide, and it picks a four-colour palette first, dark to light. Patches no longer have colours baked in: each pixel points to a palette colour, so the same 1,024 patches work in any colours.
 
 ## 6 · Compiler (Sabrina)
-Our compiler turns a trained model into spreadsheet formulas. It now writes matrix-multiply formulas that fill a whole row at once, instead of one formula per multiply-add, which drastically cut the formula count and recalculation time. On every build, we check that the sheet draws exactly the same pixels as our Python model for the same prompt and seed.
+Our compiler turns a trained model into spreadsheet formulas. It now writes matrix-multiply formulas that fill a whole row at once, instead of one formula per multiply-add, drastically cutting the formula count and recalculation time. On every build, we check that the sheet draws exactly the same pixels as our Python model for the same prompt and seed.
 
 ## 7 · Judging (Sabrina)
-We built two blind benchmarks to measure generation quality. In one, AI graders mark which of eight seeds are recognisable, without knowing the model. In the other, a vision model names each sprite without seeing the prompt. Both showed clear gains for newer generations, a more trustworthy signal than MP2's CLIP scores.
+To measure whether each generation improved, we built two blind benchmarks. In one, AI graders mark which of eight seeds are recognisable, without knowing the model. In the other, a vision model names each sprite without seeing the prompt. Both showed clear gains for newer generations, a more trustworthy signal than MP2's CLIP scores.
 
 
 ## 8 · Gallery (Adrian)
-We built a generation bank of over seven hundred thousand sprites: seven thousand prompts, eight seeds each, from every model variant, so you can see how the models improved over time. Looking through the bank, our latest model clearly generalizes across colours, materials and new word pairs, while four-legged animals and abstract terms remain a known gap.
+Every sprite lives in our generation bank: over seven hundred thousand, from seven thousand prompts with eight seeds each, from every model variant. Looking through the bank, our latest model clearly generalizes across colours, materials and new word pairs, while four-legged animals and abstract terms remain a known gap.
 
 *[Cut to `img/bank_zoom.mp4` (7.5 s) from "Looking through the bank": the real atlas page with all 13 models, starting on earth golem, easing into a pan through four golems that blends into the zoom-out to the whole bank. Made by `scripts/deck_mp3_bankrec.py`.]*
 
@@ -48,7 +48,7 @@ So how did we work? Like MP2, a weekly meeting picked the next idea, and Claude 
 That loop leaned on AI, with clear roles. We decided what to try; Claude Code built, trained and tested; AI judges scored blind. So every claim had to survive a check, and three didn't. Size control was marked done but never trained into the students; now tiny sprites are a third the size. CLIP preferred our MP2 model to real sprites, so we dropped it. And validation loss said the teacher overfit, yet its sprites kept improving.
 
 ## 12 · Doing more with less (Mayank)
-Throughout this project, we believed constraints breed creativity: working with less forced us to understand more. The teacher sets the ceiling for its students. Structure beats size, in the model and in the formulas. And every number has to earn our trust. In the future, SpriteSheet could be a case study for distillation scaling laws and other frontier research. Or we could grow the project itself, with animated sprites or a small video model. Thanks for watching.
+Throughout this project, we believed constraints breed creativity: working with less forced us to understand more. The teacher sets the ceiling for its students. Structure beats size. And every number has to earn our trust. In the future, SpriteSheet could be a case study for distillation scaling laws and other frontier research. Or we could grow the project itself, with animated sprites or a small video model. Thanks for watching.
 
 ## Sources
 - Progress grid, generation cards, gallery (history, unseen pairs n_train = 0, wall), blind row, vision-judge example (E1 item 112 "a giant house", seed 2, raw answers in `artifacts/eval/e1/*/vlm.json`), crab story, teacher snake: `scripts/deck_mp3_figs.py` → `img/figs.json` (prompts, seeds, models).
