@@ -158,7 +158,7 @@ def emit_studio(wb: Workbook, cfg, L: int, T: int, S: int, render: bool) -> dict
     c_ov = d_c0 + NPX + 1                        # overlay: sprite so far + attention tint
     c_pn = c_ov + NPX + 1                        # panel
     step_s = f'"Step "&{sel}&" of {NP}'
-    wb.set(P, r_t, c_ov, f'="Step "&{sel}&": so far (green = looked at)"')
+    wb.set(P, r_t, c_ov, f'="Step "&{sel}&": attention (green = looked at)"')
     bold.append((r_t, c_ov))
     wb.add_block("StudioOverlay", P, d_r0, c_ov, NPX, NPX)
     if render:
