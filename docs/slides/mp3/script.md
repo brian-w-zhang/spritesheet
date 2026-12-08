@@ -5,10 +5,10 @@ The working copy is the Notion page "MP3 video script (source of truth)"; this f
 | Speaker | Slides | Words | Time |
 |---|---|---|---|
 | Brian | 1 Cover · 2 Since MP2 · 3 Generations · 4 Training | 218 | 1:27 |
-| Sabrina | 5 How it draws · 6 Compiler · 7 Judging | 199 | 1:20 |
+| Sabrina | 5 How it draws · 6 Compiler · 7 Judging | 194 | 1:18 |
 | Adrian | 8 Gallery · 9 Critiques and Studio | 139 | 0:56 |
 | Mayank | 10 How we worked · 11 Use of AI · 12 Lessons | 195 | 1:18 |
-| **Total** | | **~751** | **~5:00** |
+| **Total** | | **~746** | **~4:58** |
 
 ## 1 · Cover (Brian)
 Hi, we're Team Whiplash. In MP2, we built a text-to-pixel-art model that runs entirely as Google Sheets formulas. For MP3, we made it draw clearer sprites, run much faster, and show its work.
@@ -29,7 +29,7 @@ Each word becomes a vector, four transformer blocks mix it with everything drawn
 Our compiler turns a trained model into spreadsheet formulas. It now writes matrix-multiply formulas that fill a whole row at once, instead of one formula per multiply-add, which drastically cut the formula count and recalculation time. On every build, we check that the sheet draws exactly the same pixels as our Python model for the same prompt and seed.
 
 ## 7 · Judging (Sabrina)
-We built two blind benchmarks to measure generation quality. In the first, AI graders see all eight seeds from each model, with model names hidden, and mark which sprites are recognisable. In the second, a vision model that never sees the prompt names each sprite from the picture alone. Both showed clear gains for newer generations, a far more trustworthy signal than the CLIP scores we used in MP2.
+We built two blind benchmarks to measure generation quality. In the first, AI graders see all eight seeds from each model, with model names hidden, and mark which sprites are recognisable. In the second, a vision model that never sees the prompt names each sprite from the picture alone. Both showed clear gains for newer generations, a more trustworthy signal than MP2's CLIP scores.
 
 
 ## 8 · Gallery (Adrian)
