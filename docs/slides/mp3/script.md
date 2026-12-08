@@ -6,9 +6,9 @@ The working copy is the Notion page "MP3 video script (source of truth)"; this f
 |---|---|---|---|
 | Brian | 1 Cover · 2 Since MP2 · 3 Generations · 4 Training | 218 | 1:27 |
 | Sabrina | 5 How it draws · 6 Compiler · 7 Judging | 182 | 1:13 |
-| Adrian | 8 Gallery · 9 Critiques and Studio | 148 | 0:59 |
+| Adrian | 8 Gallery · 9 Critiques and Studio | 147 | 0:59 |
 | Mayank | 10 How we worked · 11 Use of AI · 12 Lessons | 195 | 1:18 |
-| **Total** | | **~743** | **~4:57** |
+| **Total** | | **~742** | **~4:57** |
 
 ## 1 · Cover (Brian)
 Hi, we're Team Whiplash. In MP2, we built a text-to-pixel-art model that runs entirely as Google Sheets formulas. For MP3, we made it draw clearer sprites, run much faster, and show its work.
@@ -33,7 +33,9 @@ We built two blind benchmarks to measure generation quality. In one, AI graders 
 
 
 ## 8 · Gallery (Adrian)
-We built a generation bank of over seven hundred thousand sprites: seven thousand prompts, eight seeds each, from all thirteen model variants, so you can see how the models improved over time. Mosaic seven also handles word pairs that never appear together in a training caption, like magic golem. Four-legged animals and abstract words are a known gap.
+We built a generation bank of over seven hundred thousand sprites: seven thousand prompts, eight seeds each, from every model variant, so you can see how the models improved over time. Looking through the bank, our latest model clearly generalizes across colours, materials and new word pairs, like magic golem, while four-legged animals remain a known gap.
+
+*[Cut to `img/bank_zoom.mp4` (11 s) from "Looking through the bank"; made by `scripts/deck_mp3_bankzoom.py`.]*
 
 ## 9 · Critiques and Studio (Adrian)
 The peer critiques changed three things. A newcomer needs a path through 84 tabs, so we built Studio: panels beside the sprite, still pure formulas. Pick a step and it shows where the model looked, what it weighed, and how sure it was. A new prompt now draws in about ten seconds, and we judge every seed. We turned down a toy-sized sheet, to speed up the real one instead, and LAMBDA formulas, which break in the engines we check against. People naming sprites became our AI judges, to scale.
