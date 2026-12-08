@@ -6,9 +6,9 @@ The working copy is the Notion page "MP3 video script (source of truth)"; this f
 |---|---|---|---|
 | Brian | 1 Cover · 2 Since MP2 · 3 Generations · 4 Training | 197 | 1:19 |
 | Sabrina | 5 How it draws · 6 Compiler · 7 Judging | 179 | 1:12 |
-| Adrian | 8 Gallery · 9 Critiques and Studio | 150 | 1:00 |
+| Adrian | 8 Gallery · 9 Critiques and Studio | 151 | 1:00 |
 | Mayank | 10 How we worked · 11 Use of AI · 12 Lessons | 217 | 1:27 |
-| **Total** | | **~743** | **~4:57** |
+| **Total** | | **~744** | **~4:58** |
 
 ## 1 · Cover (Brian)
 *[0:00–0:13 · 13 s max]*
@@ -46,20 +46,20 @@ Every sprite lives in our generation bank: over seven hundred thousand, from sev
 *[Cut to `img/bank_zoom.mp4` (7.5 s) from "Looking through the bank": the real atlas page with all 13 models, starting on earth golem, easing into a pan through four golems that blends into the zoom-out to the whole bank. Made by `scripts/deck_mp3_bankrec.py`.]*
 
 ## 9 · Critiques and Studio (Adrian)
-*[2:50–3:30 · 40 s max]*
-We prioritized the most common peer feedback: make it something people can learn from, make it faster, and show quality honestly. For learning, we built Studio: formula panels beside the sprite. Type a step and the live sheet shows where the model looked, the five patches it weighed, and how sure it was. A new prompt now draws in about ten seconds, and the bank shows every seed. We turned down a toy-sized sheet, to speed up the real one instead, and LAMBDA formulas, which break in the engines we check against. People naming sprites became our AI judges, to scale.
+*[2:50–3:31 · 41 s max]*
+We prioritized the most common peer feedback: make it something people can learn from, make it faster, and show quality honestly. For learning, we built Studio: formula panels beside the sprite. Type a step and the live sheet shows where the model looked, the five patches it weighed, and how sure it was. A new prompt now draws in about ten seconds, and the bank shows every seed. We turned down a toy-sized sheet, to speed up the real one instead, and LAMBDA formulas, which break in the engines we check against. For evals, people naming sprites became AI judges, for scalability.
 
 ## 10 · How we worked (Mayank)
-*[3:30–3:58 · 28 s max]*
+*[3:31–3:59 · 28 s max]*
 So how did we work? Like MP2, a weekly meeting picked the next idea, and Claude Code ran it in between, through one loop: train overnight, judge blind, look, keep or drop. Take distillation. A meeting proposed letting our big model draw training data. The first student came back clearer, so we kept it. A wider student fit the sheet as Mosaic five, and a million drawings made Mosaic six.
 
 
 ## 11 · Use of AI (Mayank)
-*[3:58–4:29 · 31 s max]*
+*[3:59–4:30 · 31 s max]*
 That loop leaned on AI, with clear roles. We decided what to try; Claude Code built, trained and tested; AI judges scored blind. So every claim had to survive a check, and three didn't. Size control was marked done but never trained into the students; now tiny sprites are a third the size. CLIP preferred our MP2 model to real sprites, so we dropped it. And validation loss said the teacher overfit, yet its sprites kept improving.
 
 ## 12 · Doing more with less (Mayank)
-*[4:29–4:57 · 28 s max]*
+*[4:30–4:58 · 28 s max]*
 Throughout this project, we believed constraints breed creativity: working with less forced us to understand more. The teacher sets the ceiling for its students. Structure beats size. And every number has to earn our trust. In the future, SpriteSheet could be a case study for distillation scaling laws and other frontier research. Or we could grow the project itself, with animated sprites or a small video model. Thanks for watching.
 
 ## Sources
