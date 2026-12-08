@@ -54,32 +54,61 @@ save("progress.png", tile([[sprite(g, p, s) for p, s in PROG] for g in GEN], gap
 figs["progress"] = {"prompts": PROG, "rows": GEN}
 
 # 2 · generation cards: one prompt through all seven generations
-GENP = ("rainbow", 1)
+GENP = ("red potion", 2)
 for k, g in enumerate(GEN):
     save(f"gen_{k + 1}.png", sprite(g, *GENP), 6)
 figs["gens"] = {"prompt": GENP, "rows": GEN}
 
-# 3 · every seed: three prompts, every generation, all 8 seeds
-SEEDP = ["frog", "maple leaf", "anvil"]
-for p in SEEDP:
-    save(f"seeds_{p.replace(' ', '-')}.png", tile([[sprite(g, p, s) for s in range(1, 9)] for g in GEN], gap=2, rgap=3), 3)
-figs["seeds"] = {"prompts": SEEDP, "seeds": list(range(1, 9)), "rows": GEN}
+# 3+4 · gallery (one slide): history grid, unseen word pairs, and a Mosaic 7 wall. Labels are burned in at 2x.
+from PIL import ImageDraw, ImageFont
+FT = ImageFont.truetype("/System/Library/Fonts/Helvetica.ttc", 21)
+FTB = ImageFont.truetype("/System/Library/Fonts/Helvetica.ttc", 22)
 
-# 4 · range: Mosaic 7, 24 prompts x seeds 1-4 (prompts chosen by eye, seeds not picked), each prompt a 2x2 block
-RANGE = ["fire", "heart", "apple", "blue slime", "candle", "tree stump", "fern frond", "acorn", "pouch", "wooden crate",
-         "cart wheel", "copper coin", "crystal shard", "barrel", "fence", "brick", "flare", "water drop", "rope coil",
-         "crystal geode", "golden crown", "moth", "flesh golem", "wraith"]
-BG8, BH = 8, 50   # gap inside a block, gap between rows of blocks (room for the label); px at 96 per sprite
-blk = 2 * CELL + BG8
-W, Hh = 6 * blk + 5 * 40, 4 * blk + 3 * BH
-im = np.full((Hh, W, 3), 255, np.uint8)
-for k, p in enumerate(RANGE):
-    x0, y0 = (k % 6) * (blk + 40), (k // 6) * (blk + BH)
-    for s in range(4):
-        x, y = x0 + (s % 2) * (CELL + BG8), y0 + (s // 2) * (CELL + BG8)
-        im[y:y + CELL, x:x + CELL] = sprite("v4skd256mtl", p, s + 1)
-save("range.png", im)
-figs["range"] = {"model": "v4skd256mtl", "prompts": RANGE, "seeds": [1, 2, 3, 4], "layout": "6 x 4 blocks of 2x2 seeds"}
+
+def labelled(cells, cols, colw, rowh, top=0, left=0, labels=None, under=None):
+    """cells: list of (row, col, array96). labels: {col: text} drawn above (wrapped to 2 lines); under: {(row,col): text}."""
+    rows = max(r for r, _, _ in cells) + 1
+    W = left + cols * colw; Hh = top + rows * rowh
+    im = Image.new("RGB", (W, Hh), "white"); d = ImageDraw.Draw(im)
+    for r, c, a in cells:
+        im.paste(Image.fromarray(a), (left + c * colw, top + r * rowh))
+    for c, t in (labels or {}).items():
+        words, lines = t.split(), [""]
+        for w in words:
+            lines[-1] = (lines[-1] + " " + w).strip() if len(lines[-1] + w) < 9 or not lines[-1] else lines[-1]
+            if w not in lines[-1].split(): lines.append(w)
+        for k, ln in enumerate(lines[-2:]):
+            d.text((left + c * colw, top - 56 + k * 25 + (25 if len(lines) == 1 else 0)), ln, fill=(29, 33, 38), font=FT)
+    for (r, c), t in (under or {}).items():
+        d.text((left + c * colw, top + r * rowh + CELL + 6), t, fill=(29, 33, 38), font=FT)
+    return im
+
+
+HIST = [("fire", 5), ("heart", 2), ("apple", 1), ("golden crown", 4), ("cherry", 4), ("lantern", 6), ("cactus", 5),
+        ("owl", 5), ("bell", 7), ("shield", 8), ("coral", 2), ("galaxy", 7), ("pine cone", 8), ("bear cub", 6)]
+cells = [(r, c, sprite(g, p, sd)) for r, g in enumerate(GEN) for c, (p, sd) in enumerate(HIST)]
+im = labelled(cells, len(HIST), CELL + 8, CELL + 8, top=64, left=76, labels={c: p for c, (p, _) in enumerate(HIST)})
+d = ImageDraw.Draw(im)
+for r in range(7):
+    d.text((0, 64 + r * (CELL + 8) + 34), f"M{r + 1}", fill=(104, 112, 131), font=FTB)
+im.save(os.path.join(OUT, "gallery_hist.png"))
+UNSEEN = ["black bell", "black lizard", "crystal lantern", "green candle", "jade strawberry", "sealed mask",
+          "green tent", "burning mushroom", "neon imp", "purple fish", "glass demon", "rainbow basket"]
+assert all(meta["prompts"][idx[p]].get("n_train") == 0 for p in UNSEEN)
+cells = [(k // 6, k % 6, sprite("v4skd256mtl", p, 1)) for k, p in enumerate(UNSEEN)]
+labelled(cells, 6, 208, CELL + 40, under={(k // 6, k % 6): p for k, p in enumerate(UNSEEN)}).save(os.path.join(OUT, "gallery_unseen.png"))
+WALL = ["candle", "tree stump", "fern frond", "acorn", "pouch", "cart wheel", "copper coin", "crystal shard", "barrel",
+        "crystal geode", "moth", "wraith"]
+blk = 2 * CELL + 6
+im = Image.new("RGB", (6 * (blk + 16) - 16, 2 * (blk + 40)), "white"); d = ImageDraw.Draw(im)
+for k, p in enumerate(WALL):
+    x0, y0 = (k % 6) * (blk + 16), (k // 6) * (blk + 40)
+    for sd in range(4):
+        im.paste(Image.fromarray(sprite("v4skd256mtl", p, sd + 1)), (x0 + (sd % 2) * (CELL + 6), y0 + (sd // 2) * (CELL + 6)))
+    d.text((x0, y0 + blk + 6), p, fill=(29, 33, 38), font=FT)
+im.save(os.path.join(OUT, "gallery_wall.png"))
+figs["gallery"] = {"history": {"prompts": HIST, "rows": GEN}, "unseen": {"model": "v4skd256mtl", "seed": 1, "prompts": UNSEEN, "note": "n_train == 0 in the bank meta"},
+                   "wall": {"model": "v4skd256mtl", "seeds": [1, 2, 3, 4], "prompts": WALL}}
 
 # 5 · blind review row: the real blocks for one base3 row, in the reviewers' A/B/C order, with their real counts
 B3 = os.path.join(ROOT, "artifacts", "bank", "blind", "base3")
@@ -87,13 +116,28 @@ key = json.load(open(os.path.join(B3, "key.json")))["key"]
 rev = {r["i"]: r for f in glob.glob(os.path.join(B3, "review_*.json")) for r in json.load(open(f))}
 sheets = json.load(open(os.path.join(B3, "sheets.json")))
 pr = {x["i"]: x["prompt"] for v in sheets.values() for x in v}
-I = next(i for i, p in pr.items() if p == "porcelain doll")
+I = next(i for i, p in pr.items() if p == "globe")
 blocks = []
 for L in "ABC":
     m = key[str(I)][L]
     blocks.append({"letter": L, "model": m, "rec": rev[I][L]["rec"]})
     save(f"blind_{L}.png", tile([[sprite(m, pr[I], s) for s in range(1, 9)]], gap=2), 3)
 figs["blind"] = {"prompt": pr[I], "i": I, "blocks": blocks, "best": rev[I]["best"], "source": "artifacts/bank/blind/base3"}
+
+# 5b · vision-judge example: E1 item "a octopus" (i 28), seed 2, MP2 model vs Mosaic 7, as the judge saw them
+E1P = json.load(open(os.path.join(ROOT, "eval", "prompts_e1.json")))
+E1P = E1P["prompts"] if isinstance(E1P, dict) else E1P
+VI, VS = 28, 2
+opts = [E1P[VI]["noun"]] + E1P[VI]["distractors"]
+order = np.random.default_rng([VI, VS - 1]).permutation(5)
+vlm = {"prompt": E1P[VI]["prompt"], "seed": VS, "options": [opts[k] for k in order], "answer": "ABCDE"[int(np.where(order == 0)[0][0])], "picked": {}}
+for m, bank in (("v3", "v3"), ("v4skd256mtl_g3", "v4skd256mtl")):
+    pal = np.array([[int(h[i:i + 2], 16) for i in (1, 3, 5)] for h in meta["models"][bank]["palette"]], np.uint8)
+    g = np.load(os.path.join(ROOT, "artifacts", "eval", "e1", m, "grids.npz"))["grids"][VI, VS - 1]
+    save(f"vlm_{bank}.png", np.kron(pal[g], np.ones((4, 4, 1), np.uint8)))
+    raw = {(r["i"], r["s"]): r["mc"] for r in json.load(open(os.path.join(ROOT, "artifacts", "eval", "e1", m, "vlm.json")))["raw"]}
+    vlm["picked"][bank] = raw[(VI, VS - 1)]
+figs["vlm_mc"] = vlm
 
 # 6 · critique evidence: all 8 seeds, MP2 model vs Mosaic 7
 CRIT = "treasure chest"
@@ -109,6 +153,15 @@ TINY = ["tiny heart", "tiny chest"]
 for g, nm in (("v4skd256m", "tiny_m6.png"), ("v4skd256mtl", "tiny_m7.png")):
     save(nm, tile([[sprite(g, p, sd) for p in TINY for sd in range(1, 5)]], gap=2))
 figs["tiny"] = {"prompts": TINY, "seeds": [1, 2, 3, 4], "rows": ["v4skd256m", "v4skd256mtl"]}
+
+# 9 · how-we-worked story: "fox", seeds 1-4, before / teacher / after distillation / more drawings
+for g in ("v4s", "v4sb", "v4skd", "v4skd256", "v4skd256m"):
+    save(f"kd_fox_{g}.png", tile([[sprite(g, "fox", sd) for sd in range(1, 5)]], gap=2))
+figs["kd_fox"] = {"prompt": "fox", "seeds": [1, 2, 3, 4], "models": ["v4s", "v4sb", "v4skd", "v4skd256", "v4skd256m"]}
+
+# 10 · AI slide: the teacher's sprites at the end of training (loss said "overfit")
+save("teacher_snake.png", tile([[sprite("v4sb", "snake", sd) for sd in range(1, 5)]], gap=2))
+figs["teacher_snake"] = {"model": "v4sb", "prompt": "snake", "seeds": [1, 2, 3, 4]}
 
 json.dump(figs, open(os.path.join(OUT, "figs.json"), "w"), indent=1)
 print(json.dumps(figs["blind"]))

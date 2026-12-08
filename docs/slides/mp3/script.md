@@ -1,14 +1,14 @@
-# MP3 narration (14 slides, 4 speakers, under 5 minutes)
+# MP3 narration (13 slides, 4 speakers, under 5 minutes)
 
 The working copy is the Notion page "MP3 video script (source of truth)"; this file mirrors it. Every number is on a slide and comes from `artifacts/metrics` (sources at the end). Budget: 150 words a minute. Bracketed lines are for the team to fill in.
 
 | Speaker | Slides | Words | Time |
 |---|---|---|---|
 | Brian | 1 Cover · 2 Since MP2 · 3 Generations · 4 Training | 213 | 1:25 |
-| Sabrina | 5 How it draws · 6 Compiler · 7 Every seed | 158 | 1:03 |
-| Adrian | 8 Judging · 9 Bank · 10 Studio | 160 | 1:04 |
-| Mayank | 11 Critiques · 12 How we worked · 13 Use of AI · 14 Lessons, SE 490 | 200 + team line | 1:20 + ~0:08 |
-| **Total** | | **~731** | **~4:52** (with the team line ≈ 5:00, so read briskly or trim) |
+| Sabrina | 5 How it draws · 6 Compiler · 7 Judging | 182 | 1:13 |
+| Adrian | 8 Gallery · 9 Studio · 10 Critiques | 162 | 1:05 |
+| Mayank | 11 How we worked · 12 Use of AI · 13 Lessons | 166 + team line | 1:06 + ~0:08 |
+| **Total** | | **~723** | **~4:49** (with the team line ≈ 4:57) |
 
 ## 1 · Cover (Brian)
 Hi, we're Team Whiplash. SpriteSheet turns a text prompt into pixel art, and every step of the model is a Google Sheets formula. Every sprite behind me was drawn by this term's model.
@@ -28,35 +28,31 @@ The drawing loop is the same as MP2. Each word becomes a vector, four transforme
 ## 6 · Compiler (Sabrina)
 Our compiler, Pixcell, turns the model into formulas. After profiling the real sheet in Chrome, we write one formula per row instead of one per multiply-add. One trap: array formulas can be silently wrong in Sheets, so every build is read back and checked pixel for pixel. We also corrected our MP2 timing: in the browser, the first redraw took six minutes, not two to three.
 
-## 7 · Every seed (Sabrina)
-Critics asked what a typical seed looks like, so here are all eight, for every generation. Early models drift or draw blobs. From Mosaic five on, the frog, the leaf and the anvil hold their shape on every seed.
+## 7 · Judging (Sabrina)
+Critics said best-of-eight hides typical quality, so we built two blind tests. Graders see all eight seeds with model names hidden: for "globe", MP2's model got zero of eight, Mosaic five got eight. Across 744 prompts, recognisable seeds went from 36 to 61 percent. And a vision model sees only the picture and picks from five words: it called MP2's octopus a spider.
 
-## 8 · Judging (Adrian)
-Here's how we judged. First, a blind review: 744 prompts, all eight seeds, three models. The model names were hidden and shuffled into blocks A, B and C. Five AI graders counted how many sprites a stranger would recognise. After unblinding, recognisable seeds went from 36 to 61 percent. Second, a vision model that never sees the prompt picks what each sprite is from five options. It names 67 percent, up from 54.
 
-## 9 · Bank (Adrian)
-Here's Mosaic seven on twenty-four prompts, four seeds each, none picked. Everything else is in our online bank: seven thousand prompts, eight seeds, thirteen models, searchable and zoomable. Four-legged animals and abstract words are still weak.
+## 8 · Gallery (Adrian)
+Here's the history: each column is one prompt, every generation at the same seed. On the right, Mosaic seven on word pairs it never saw together, like a glass demon or a burning mushroom, and every seed, none picked. All seven thousand prompts are in our online bank. Four-legged animals are still weak.
 
-## 10 · Studio (Adrian)
+## 9 · Studio (Adrian)
 Critics said a newcomer needs a path through the tabs, so we built Studio under the sprite. Pick any step from one to sixty-four. You see the sprite so far, where the model looked, the five shapes it weighed, and how much it listened to each word. It's still pure formulas.
 
-## 11 · Critiques (Mayank)
-Four critiques shaped this term. Best-of-eight hid typical quality, so we graded every seed blind: 36 to 61 percent. The sheet was slow, so we profiled it: the first redraw went from 378 seconds to 32. Newcomers needed a path through the tabs, so we built Studio. And guidance turned out to add nothing after distillation.
+## 10 · Critiques (Adrian)
+Three critiques changed the project. Studio was the biggest: at step forty, green shows the patches the model is looking at. The sheet was too slow, so we profiled it and cut the first redraw to thirty-two seconds. And when we tested guidance, it added nothing after distillation, so a build can drop a third of its tabs.
+
+## 11 · How we worked (Mayank)
+Same set-up as MP2, plus parallel agents and AI judges. Here's one idea, start to finish. Our big model drew the best foxes but was too big for a sheet, so it drew training data for a small student. The first student got clearer; a wider one fit the sheet as Mosaic five, and more drawings made Mosaic six. **[Team: one sentence on who owned what.]**
 
 
-## 12 · How we worked (Mayank)
-We met weekly to look at sprites and pick the next idea; in between, Claude Code ran experiments around the clock. Every idea went around this loop. For Mosaic six, more teacher drawings won the blind review, so we tried two million, which didn't help, and dropped it. **[Team: one sentence on who owned what.]**
+## 12 · Use of AI (Mayank)
+We decided, Claude Code built and ran, and AI judges scored blind. The checks caught three claims. Size control was "done", but never trained into the students; now tiny is a third the size. CLIP liked our MP2 model more than real sprites, so we dropped it. And loss said the teacher overfit, but it drew our best snakes.
 
-
-## 13 · Use of AI (Mayank)
-We made the decisions; AI did the execution, and this term AI also judged our work. Checks caught its confident mistakes. One example: size control was reported done but never measured. When we checked, "tiny" changed nothing. After retraining, tiny sprites are a third the size.
-
-## 14 · Lessons and SE 490 (Mayank)
-Most of the gain came from better tokens and the teacher. Our lessons: grade every seed, measure the real product, and fewer formulas isn't always faster. In SE 490 we want Pixcell to compile any small model into a sheet you can learn from, cell by cell. Thanks for watching.
-
+## 13 · Lessons and where it could go (Mayank)
+We learned to grade what people see, measure the real product, and that a good teacher beats a bigger student. Next time, we'd ask people sooner. Where it could go: Pixcell could compile any small model into a sheet you learn from, cell by cell. Thanks for watching.
 
 ## Sources
-- Progress grid, generation cards, seeds, range, blind row: `scripts/deck_mp3_figs.py` → `img/figs.json` (prompts, seeds, models).
+- Progress grid, generation cards, gallery (history, unseen pairs n_train = 0, wall), blind row, vision-judge example (E1 item 28, seed 2, raw answers in `artifacts/eval/e1/*/vlm.json`), fox story, teacher snake: `scripts/deck_mp3_figs.py` → `img/figs.json` (prompts, seeds, models).
 - Naming 54 → 67%, clear 22 → 46%, per-generation bars, real sprites 66% / 42%: `e1_v3.json`, `e1_real.json` (local), `e1_v4s.json`, `e1_v4skd256_g3.json`, `e1_v4skd256m_g3.json`, `e1_v4skd256mtl_g3.json` (Qwen3-VL-8B, 187 prompts, seeds 1–4).
 - Blind review 36 → 61%: `bank_blind_base3.json`; grader agreement r 0.92: `bank_blind_agreement_base3_dup.json`; 200k → 1M (+4.3 [3.1, 5.5]): `bank_blind_base_m.json`; 1M → 2M (+0.9 [−0.5, 2.2]): `bank_blind_base_m2.json`.
 - Size adjectives (tiny 0.34×, small 0.30×, little 0.32×, giant 1.18× of plain area): `size_words_m7.json` (`scripts/deck_mp3_sizewords.py`).
@@ -64,6 +60,7 @@ Most of the gain came from better tokens and the teacher. Our lessons: grade eve
 - Timings 378 s / 32.3 s / 9.7 s: `latency_browser_v4mm_vs_v3.json`, `latency_browser_v4skd256_mm.json` (`v4skd256mtl_mmult_onehot`).
 - Parameter counts: `artifacts/model/*/config.json`.
 - Size words before/after (tiny ÷ plain area 0.93× → 0.34×): `size_words_m7.json` and docs/09 "scale words". Folded attention 12,012 formulas, 12.1–14.5 s warm vs 9.4–9.6 s: docs/09 D-61 A/B.
+- Teacher validation loss (lowest 2.456 at 12.5k, 2.635 at 50k): `artifacts/runs/v4s_b/train_log.jsonl`. First student clear +5 points: docs/09 "Distilled sheet-size student v4s_kd".
 - Guidance adds nothing after distillation (0.687 vs 0.687): docs/09 "Peer feedback re-check". CLIP ranks MP2 above real (R@5 0.443 vs 0.396): `e1_v3.json`, `e1_real.json`.
 - Near-copies 0.7%: `e1_v4skd256mtl_g3.json` (`neardup_share_lt5pct` 0.0074).
 - Replay: `img/replay.json` (values read back from the v3 sheet).

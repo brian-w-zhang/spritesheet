@@ -42,7 +42,7 @@
 <section class="slide" data-tab="Generations" data-ref="Mosaic1:Mosaic7" data-f="=SEQUENCE(7)   ← seven generations; each tested one idea">
   <div class="body">
     <h2>Seven generations, <em>one idea each</em></h2>
-    <p class="sub">"rainbow", seed 1, drawn by each generation. Variants are the same idea at another size.</p>
+    <p class="sub">"red potion", seed 2, drawn by each generation. Variants are the same idea at another size.</p>
     <div id="gens" class="abs" style="left:0;top:126px;width:1440px;height:600px"></div>
   </div>
 </section>
@@ -60,7 +60,7 @@
 <!-- 5 · how it draws -->
 <section class="slide" data-tab="How it draws" data-ref="Score!A40" data-f="=MATCH(MAX(Score!A40:ALL40 + Noise!A40:ALL40), Score!A40:ALL40 + Noise!A40:ALL40, 0)">
   <div class="body">
-    <h2>How Mosaic 7 draws <em>"a red potion"</em></h2>
+    <h2>How Mosaic 7 draws <em>"a red mushroom"</em></h2>
     <p class="sub">The drawing loop is the one from MP2. Blue marks what changed.</p>
     <div id="arch" class="abs" style="left:0;top:126px;width:1440px;height:600px"></div>
   </div>
@@ -75,18 +75,6 @@
   </div>
 </section>
 
-<!-- 7 · every seed -->
-<section class="slide" data-tab="Every seed" data-ref="Seed!B3" data-f="=SEQUENCE(1,8)   ← all eight seeds, none picked">
-  <div class="body">
-    <h2>Every seed, <em>every generation</em></h2>
-    <p class="sub">All eight seeds, nothing picked. Older models change shape from seed to seed; Mosaic 5–7 keep the object.</p>
-    <div id="seeds"></div>
-    <img class="pix abs frame" src="img/seeds_frog.png" style="left:100px;top:156px;width:430px">
-    <img class="pix abs frame" src="img/seeds_maple-leaf.png" style="left:555px;top:156px;width:430px">
-    <img class="pix abs frame" src="img/seeds_anvil.png" style="left:1010px;top:156px;width:430px">
-  </div>
-</section>
-
 <!-- 8 · judging -->
 <section class="slide" data-tab="Judging" data-ref="Review!A1" data-f="=AVERAGE(recognisable_seeds)   ← model names hidden from the graders">
   <div class="body">
@@ -96,17 +84,19 @@
   </div>
 </section>
 
-<!-- 9 · range + bank -->
-<section class="slide" data-tab="Bank" data-ref="Atlas" data-f="=ATLAS(7007 prompts, 8 seeds, 13 models)">
+<!-- 8 · gallery (old "every seed" + "bank") -->
+<section class="slide" data-tab="Gallery" data-ref="Atlas" data-f="=ATLAS(7007 prompts, 8 seeds, 13 models)   ← spritesheet-bank.vercel.app">
   <div class="body">
-    <h2>Mosaic 7 across prompts <em>and seeds</em></h2>
-    <p class="sub">24 prompts, seeds 1–4 each, none picked. Everything else is in the online bank.</p>
-    <div id="range"></div>
-    <img class="pix abs" src="img/range.png" style="left:0;top:136px;width:855px">
-    <img class="abs frame" src="img/atlas_zoom.png" style="left:900px;top:136px;width:540px">
-    <div class="collab" style="left:900px;top:422px;width:540px;text-align:left">The atlas, zoomed in: Mosaic 1, 3 and 7, eight seeds each</div>
-    <div class="step" style="left:900px;top:456px;width:540px"><b>spritesheet-bank.vercel.app</b>7,007 prompts × 8 seeds × 13 Mosaic models. Search any prompt; zoom from the whole bank down to one sprite.</div>
-    <div class="step" style="left:900px;top:572px;width:540px"><b>Still weak</b>Four-legged animals (cats, dogs, horses) and abstract words ("shadow", "data").</div>
+    <h2>Seven generations, <em>thousands of sprites</em></h2>
+    <p class="sub">One prompt per column, same seed in every row. Then Mosaic 7 on words it never saw together, and on every seed.</p>
+    <img class="pix abs" src="img/gallery_hist.png" style="left:0;top:136px;width:766px" alt="14 prompts drawn by Mosaic 1 to 7">
+    <div class="lab abs" style="left:806px;top:132px">Word pairs never in a training caption · Mosaic 7, seed 1</div>
+    <img class="pix abs" src="img/gallery_unseen.png" style="left:806px;top:154px;width:624px" alt="12 unseen word pairs">
+    <div class="lab abs" style="left:806px;top:300px">Mosaic 7 · seeds 1–4, none picked</div>
+    <img class="pix abs" src="img/gallery_wall.png" style="left:806px;top:322px;width:634px" alt="12 prompts, 4 seeds each">
+    <img class="abs frame" src="img/atlas_zoom.png" style="left:0;top:552px;height:170px">
+    <div class="abs" style="left:350px;top:556px;width:420px"><div class="lab">Every sprite, every model</div><div style="font:600 25px var(--sans);color:var(--acc);margin-top:8px">spritesheet-bank.vercel.app</div><p style="font:400 15px/1.45 var(--sans);color:var(--muted);margin-top:8px">7,007 prompts × 8 seeds × 13 Mosaic models. Search a prompt, zoom from the whole bank down to one sprite.</p></div>
+    <div class="abs" style="left:806px;top:582px;width:634px;font:400 15px/1.45 var(--sans);color:var(--muted)"><b style="color:var(--ink)">2,811 of the 7,007 bank prompts</b> never appear in a training caption. Colour and material words carry over; <b style="color:var(--ink)">four-legged animals and abstract words</b> are still weak.</div>
   </div>
 </section>
 
@@ -126,7 +116,7 @@
 <section class="slide" data-tab="Critiques" data-ref="Feedback!A1" data-f="=COUNTA(Critiques!A:A)   → 11 peer critiques">
   <div class="body">
     <h2>What the critiques <em>changed</em></h2>
-    <p class="sub">Four suggestions that shaped this term: what they said, what we did, what happened.</p>
+    <p class="sub">Three critiques that changed the project: what they said, and what we did about it.</p>
     <div id="crit" class="abs" style="left:0;top:126px;width:1440px;height:600px"></div>
   </div>
 </section>
@@ -135,7 +125,7 @@
 <section class="slide" data-tab="How we worked" data-ref="Process" data-f="=COUNTA(decisions)   ← every design decision, with its evidence">
   <div class="body">
     <h2>How we worked</h2>
-    <p class="sub">Weekly meetings for decisions; agents and one shared loop for the work in between.</p>
+    <p class="sub">The same set-up as MP2, with new tools, and one idea followed from meeting to model.</p>
     <div id="work" class="abs" style="left:0;top:126px;width:1440px;height:600px"></div>
   </div>
 </section>
@@ -144,7 +134,7 @@
 <section class="slide" data-tab="Use of AI" data-ref="AI-USE.md" data-f="=IF(claim_checked, keep, ask_again)">
   <div class="body">
     <h2>How we used AI</h2>
-    <p class="sub">This term AI also judged our work. We set the rules, looked at the pictures, and checked every claim.</p>
+    <p class="sub">We decided, Claude Code built, and AI judges scored, blind. Every claim had to survive a check.</p>
     <div id="ai" class="abs" style="left:0;top:126px;width:1440px;height:600px"></div>
   </div>
 </section>
@@ -152,7 +142,7 @@
 <!-- 14 · lessons + SE 490 -->
 <section class="slide" data-tab="Lessons" data-ref="Next" data-f="=SORT(lessons)">
   <div class="body">
-    <h2>What we learned, <em>and what's next</em></h2>
+    <h2>What we learned, <em>and where it could go</em></h2>
     <div id="next" class="abs" style="left:0;top:76px;width:1440px;height:650px"></div>
   </div>
 </section>

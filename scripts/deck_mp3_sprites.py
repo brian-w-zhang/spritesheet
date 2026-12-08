@@ -28,6 +28,7 @@ WANT = {
     "frog": ("v4skd256mtl", "frog", 5),
     "crown": ("v4skd256mtl", "golden crown", 1),
     "crab": ("v4skd256mtl", "crab", 1),
+    "mush": ("v4skd256mtl", "red mushroom", 3),
 }
 for name, q in [("tinyheart", "tiny heart"), ("tinychest", "tiny treasure chest"), ("tinyfrog", "tiny frog")]:
     if q in idx:

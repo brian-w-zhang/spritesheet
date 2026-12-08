@@ -46,8 +46,8 @@
  },
  "gens": {
   "prompt": [
-   "rainbow",
-   1
+   "red potion",
+   2
   ],
   "rows": [
    "v1",
@@ -59,90 +59,157 @@
    "v4skd256mtl"
   ]
  },
- "seeds": {
-  "prompts": [
-   "frog",
-   "maple leaf",
-   "anvil"
-  ],
-  "seeds": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8
-  ],
-  "rows": [
-   "v1",
-   "v2",
-   "v3",
-   "v4s",
-   "v4skd256",
-   "v4skd256m",
-   "v4skd256mtl"
-  ]
- },
- "range": {
-  "model": "v4skd256mtl",
-  "prompts": [
-   "fire",
-   "heart",
-   "apple",
-   "blue slime",
-   "candle",
-   "tree stump",
-   "fern frond",
-   "acorn",
-   "pouch",
-   "wooden crate",
-   "cart wheel",
-   "copper coin",
-   "crystal shard",
-   "barrel",
-   "fence",
-   "brick",
-   "flare",
-   "water drop",
-   "rope coil",
-   "crystal geode",
-   "golden crown",
-   "moth",
-   "flesh golem",
-   "wraith"
-  ],
-  "seeds": [
-   1,
-   2,
-   3,
-   4
-  ],
-  "layout": "6 x 4 blocks of 2x2 seeds"
+ "gallery": {
+  "history": {
+   "prompts": [
+    [
+     "fire",
+     5
+    ],
+    [
+     "heart",
+     2
+    ],
+    [
+     "apple",
+     1
+    ],
+    [
+     "golden crown",
+     4
+    ],
+    [
+     "cherry",
+     4
+    ],
+    [
+     "lantern",
+     6
+    ],
+    [
+     "cactus",
+     5
+    ],
+    [
+     "owl",
+     5
+    ],
+    [
+     "bell",
+     7
+    ],
+    [
+     "shield",
+     8
+    ],
+    [
+     "coral",
+     2
+    ],
+    [
+     "galaxy",
+     7
+    ],
+    [
+     "pine cone",
+     8
+    ],
+    [
+     "bear cub",
+     6
+    ]
+   ],
+   "rows": [
+    "v1",
+    "v2",
+    "v3",
+    "v4s",
+    "v4skd256",
+    "v4skd256m",
+    "v4skd256mtl"
+   ]
+  },
+  "unseen": {
+   "model": "v4skd256mtl",
+   "seed": 1,
+   "prompts": [
+    "black bell",
+    "black lizard",
+    "crystal lantern",
+    "green candle",
+    "jade strawberry",
+    "sealed mask",
+    "green tent",
+    "burning mushroom",
+    "neon imp",
+    "purple fish",
+    "glass demon",
+    "rainbow basket"
+   ],
+   "note": "n_train == 0 in the bank meta"
+  },
+  "wall": {
+   "model": "v4skd256mtl",
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "prompts": [
+    "candle",
+    "tree stump",
+    "fern frond",
+    "acorn",
+    "pouch",
+    "cart wheel",
+    "copper coin",
+    "crystal shard",
+    "barrel",
+    "crystal geode",
+    "moth",
+    "wraith"
+   ]
+  }
  },
  "blind": {
-  "prompt": "porcelain doll",
-  "i": 125,
+  "prompt": "globe",
+  "i": 682,
   "blocks": [
    {
     "letter": "A",
-    "model": "v3",
-    "rec": 2
+    "model": "v4skd192",
+    "rec": 7
    },
    {
     "letter": "B",
     "model": "v4skd256",
-    "rec": 7
+    "rec": 8
    },
    {
     "letter": "C",
-    "model": "v4skd192",
-    "rec": 8
+    "model": "v3",
+    "rec": 0
    }
   ],
-  "best": "C",
+  "best": "B",
   "source": "artifacts/bank/blind/base3"
+ },
+ "vlm_mc": {
+  "prompt": "a octopus",
+  "seed": 2,
+  "options": [
+   "wizard",
+   "octopus",
+   "apple",
+   "knight",
+   "spider"
+  ],
+  "answer": "B",
+  "picked": {
+   "v3": "E",
+   "v4skd256mtl": "B"
+  }
  },
  "crit": {
   "prompt": "treasure chest",
@@ -170,6 +237,32 @@
   "rows": [
    "v4skd256m",
    "v4skd256mtl"
+  ]
+ },
+ "kd_fox": {
+  "prompt": "fox",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "models": [
+   "v4s",
+   "v4sb",
+   "v4skd",
+   "v4skd256",
+   "v4skd256m"
+  ]
+ },
+ "teacher_snake": {
+  "model": "v4sb",
+  "prompt": "snake",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
   ]
  }
 }
