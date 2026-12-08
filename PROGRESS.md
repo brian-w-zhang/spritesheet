@@ -9,6 +9,7 @@
 - **Studio step cell (D-72), live on `v3`:** the checkbox track is replaced by one number cell, Prompt!B38 (1-64); the amber marker in the certainty bars stays.
 - **Mural 3:** live on the probe sheet. The first render matches the reference (7.9 s). The A4 read-back and Studio check are running in `artifacts/runs/logs/mural3_chain.txt`.
 - **Bank site:** copy trimmed and the atlas carries Mural 1–3. Deployed to spritesheet-bank.vercel.app; redeploy after the latest edits.
+- **Bank site, 2026-12-08:** Mosaic 8 (`v4skd256mb`, D-70) added, listed first: 7,007 prompts × 8 seeds = 56,056 sprites, CPU 2,871 s (`bank_summary.json`). 14 models, redeployed; no visual-review verdicts for it yet; spec parity NOT RUN (no float64 spec export of Mosaic 8, same as Mosaic 7's bank entry).
 - **Mural 4 (D-68, in progress):** CC0 art (Cleveland) + SD-Turbo teacher data downloading and generating into `data/raw/mural4/`. Tokenizer chosen as 64×64 with 4×4 learned patches (docs/09). Next:
   1. `uv run python -m spritesheet.mural4.prep`
   2. `uv run python -m spritesheet.mural4.train --cfg '{"dm":128,"H":4,"mlp":384,"layers":5}' --steps 10000 --out artifacts/model/mural4`
