@@ -130,22 +130,37 @@
     txt(s, 434, 150, "MP2: 128 wide · 4 heads", { size: 12, fill: MUT }); txt(s, 434, 168, "0.81M weights", { size: 12, fill: MUT, mono: 1 });
     arrow(s, "M376 108 L414 108");
     col(700, "Pick, one at a time", "score + seeded noise → take the max", 1);
-    const bgv = SP.mush.g[0][0], cols = [...new Set(SP.mush.g.flat())].filter((v) => v !== bgv).slice(0, 4);
-    box(s, 700, 70, 330, 150, { fill: ACCBG, stroke: ACCL });
-    lab(s, 714, 92, "4 colour slots, of 48 colours", ACC);
-    cols.forEach((v, k) => E(s, "rect", { x: 714 + k * 30, y: 100, width: 26, height: 26, fill: SP.mush.pal[v], stroke: LINE }));
-    lab(s, 714, 152, "then 64 shape picks, of 1,024", ACC);
-    const shapes = [[1,1,0,1,1,0,0,0,0],[0,1,0,1,1,1,0,1,0],[1,1,1,0,0,0,1,1,1],[0,0,1,0,1,1,1,1,1],[1,0,1,0,1,0,1,0,1],[1,1,1,1,0,1,1,1,1]];
-    shapes.forEach((sh, k) => sh.forEach((b, j) => E(s, "rect", { x: 714 + k * 40 + (j % 3) * 10, y: 162 + Math.floor(j / 3) * 10, width: 10, height: 10, fill: b ? "#8a90a0" : "#fff" })));
-    txt(s, 714, 244, "MP2: 64 picks of coloured patches", { size: 12, fill: MUT });
+    // D-57 colour: the palette is sorted dark → light; each shape stores a rank per pixel (0 = background), not a colour
+    const G = SP.mush.g, bgv = G[0][0], hexL = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+    const cols = [...new Set(G.flat())].filter((v) => v !== bgv).sort((a, b) => hexL(SP.mush.pal[a]) - hexL(SP.mush.pal[b])).slice(0, 4);
+    const rank = (v) => v === bgv ? 0 : cols.indexOf(v) + 1;
+    box(s, 700, 62, 330, 178, { fill: ACCBG, stroke: ACCL });
+    lab(s, 714, 82, "First 4 colours, sorted dark → light", ACC);
+    cols.forEach((v, k) => { E(s, "rect", { x: 714 + k * 34, y: 90, width: 28, height: 24, fill: SP.mush.pal[v], stroke: LINE }); txt(s, 728 + k * 34, 128, String(k + 1), { size: 11, fill: MUT, anchor: "middle", mono: 1 }); });
+    if (cols.length < 4) txt(s, 714 + cols.length * 34 + 4, 107, "(4th unused)", { size: 11, fill: MUT });
+    lab(s, 714, 150, "Then 64 shapes: a rank per pixel", ACC);
+    const pt = [];
+    for (let py = 0; py < 8; py++) for (let px = 0; px < 8; px++) { const r = []; for (let j = 0; j < 9; j++) r.push(rank(G[py * 3 + Math.floor(j / 3)][px * 3 + j % 3])); pt.push(r); }
+    const has = (r, ...v) => v.every((x) => r.includes(x)), score = (r) => r.filter((v) => v).length;   // prefer patches mostly drawn
+    const best = (f) => pt.filter(f).sort((a, b) => score(b) - score(a))[0];
+    const ex = [best((r) => has(r, 2, 3)) || pt[27], best((r) => has(r, 1)) || pt[36]];   // red cap + cream spot; the darkest colour
+    const TONE = ["#ffffff", "#5c6170", "#9aa0ad", "#cdd1d9", "#eceef2"];
+    ex.forEach((r, k) => {
+      const x0 = 714 + k * 156, y0 = 160, c = 15;
+      r.forEach((v, j) => { const x = x0 + (j % 3) * c, y = y0 + Math.floor(j / 3) * c; E(s, "rect", { x, y, width: c, height: c, fill: TONE[v], stroke: LINE }); txt(s, x + c / 2, y + 11, String(v), { size: 10, mono: 1, anchor: "middle", fill: v === 1 || v === 2 ? "#fff" : INK }); });
+      arrow(s, `M${x0 + 50} ${y0 + 22} L${x0 + 74} ${y0 + 22}`);
+      r.forEach((v, j) => E(s, "rect", { x: x0 + 80 + (j % 3) * c, y: y0 + Math.floor(j / 3) * c, width: c, height: c, fill: v ? SP.mush.pal[cols[v - 1]] : SP.mush.pal[bgv] }));
+    });
+    txt(s, 714, 226, "rank 0 = background · rank k = colour k", { size: 11.5, fill: MUT });
+    txt(s, 714, 256, "MP2: 64 picks of patches with colours built in", { size: 12, fill: MUT });
     arrow(s, "M640 145 L694 145");
-    arrow(s, "M865 252 L865 286 L525 286 L525 232", { dash: "5 4", stroke: ACC });
-    txt(s, 695, 306, "each pick becomes the next input (68 picks)", { size: 12.5, fill: ACC, anchor: "middle" });
+    arrow(s, "M1020 246 L1020 290 L525 290 L525 232", { dash: "5 4", stroke: ACC });
+    txt(s, 770, 310, "each pick becomes the next input (68 picks)", { size: 12.5, fill: ACC, anchor: "middle" });
     col(1100, "Sprite", "24×24 pixels, 8×8 patches", 0);
     arrow(s, "M1036 145 L1094 145");
     sprite(s, SP.mush, 1100, 70, 9.5, { patch: 1 });
     H(d, `<table class="t" style="width:1440px"><tr><th style="width:18%"></th><th style="width:37%">MP2 · Mosaic 3</th><th>MP3 · Mosaic 7</th></tr>
-      <tr><td><b>What it picks</b></td><td>64 coloured 3×3 patches</td><td class="chg">4 colours, then 64 colour-free 3×3 shapes</td></tr>
+      <tr><td><b>What it picks</b></td><td>64 3×3 patches, colours built in</td><td class="chg">4 colours (dark → light), then 64 shapes that store a rank per pixel</td></tr>
       <tr><td><b>Model size</b></td><td>128 wide, 4 heads, 0.81M weights</td><td class="chg">256 wide, 8 heads, 2.7M weights</td></tr>
       <tr><td><b>Guidance</b></td><td>helper model at weight 0.75</td><td class="chg">same helper, weight 0.3</td></tr>
       <tr><td><b>Formulas</b></td><td>one per multiply-add: 493,532</td><td class="chg">one per row: 18,097 (slide 6)</td></tr>

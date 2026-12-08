@@ -5,10 +5,10 @@ The working copy is the Notion page "MP3 video script (source of truth)"; this f
 | Speaker | Slides | Words | Time |
 |---|---|---|---|
 | Brian | 1 Cover · 2 Since MP2 · 3 Generations · 4 Training | 213 | 1:25 |
-| Sabrina | 5 How it draws · 6 Compiler · 7 Judging | 183 | 1:13 |
+| Sabrina | 5 How it draws · 6 Compiler · 7 Judging | 195 | 1:18 |
 | Adrian | 8 Gallery · 9 Critiques and Studio | 137 | 0:55 |
 | Mayank | 10 How we worked · 11 Use of AI · 12 Lessons | 182 | 1:13 |
-| **Total** | | **~715** | **~4:46** |
+| **Total** | | **~728** | **~4:51** |
 
 ## 1 · Cover (Brian)
 Hi, we're Team Whiplash. SpriteSheet turns a text prompt into pixel art, and every step of the model is a Google Sheets formula. Every sprite behind me was drawn by this term's model.
@@ -23,7 +23,7 @@ That took four new generations, each testing one idea. Mosaic four picks colours
 The dataset is the same as MP2. Our best model was too big for a sheet, so it became a teacher: it drew a million sprites, and a smaller student learned from them. That's knowledge distillation. A million drawings beat 200 thousand; two million didn't help. For Mosaic seven we shrank some training sprites and captioned them tiny, small or little, and all three words now work.
 
 ## 5 · How it draws (Sabrina)
-The drawing loop is the same as MP2. Each word becomes a vector, four transformer blocks mix it with everything drawn so far, and the model adds seeded noise and takes the best option. What changed is in blue: the model is twice as wide, and it picks four colours before sixty-four shapes.
+The drawing loop is the same as MP2. Each word becomes a vector, four transformer blocks mix it with everything drawn so far, and the model adds seeded noise and takes the best option. What changed is in blue: the model is twice as wide, and it picks four colours first, dark to light. Then each shape only says which of the four goes where.
 
 ## 6 · Compiler (Sabrina)
 Our compiler, Pixcell, turns the model into formulas. After profiling the real sheet in Chrome, we write one formula per row instead of one per multiply-add. One trap: array formulas can be silently wrong in Sheets, so every build is read back and checked pixel for pixel. We also corrected our MP2 timing: in the browser, the first redraw took six minutes, not two to three.
