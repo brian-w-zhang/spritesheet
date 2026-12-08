@@ -46,8 +46,8 @@
  },
  "gens": {
   "prompt": [
-   "bloom",
-   6
+   "rainbow",
+   1
   ],
   "rows": [
    "v1",
