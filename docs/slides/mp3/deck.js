@@ -353,7 +353,7 @@
     [["MP2 model", 0.443, GREY], ["real sprites", 0.396, GREEN]].forEach((b, k) => { const y = 362 + k * 46; E(s, "rect", { x: 568, y, width: 600 * b[1], height: 30, fill: b[2] }); txt(s, 576, y + 20, b[0], { size: 13.5, weight: 600, fill: k ? "#fff" : INK }); txt(s, 576 + 600 * b[1], y + 20, b[1].toFixed(2), { size: 14, weight: 600 }); });
     H(d, `So we switched to a vision model that names sprites and to blind grading of every seed (slide 7).`, 568, 468, 384, "", "font:400 14px/1.4 var(--sans);color:var(--ink)");
     // 3 · loss
-    C(1000, 440, "“Validation loss says the teacher overfits.”", "Loss bottomed out early, then rose. But its final sprites were the biggest jump of the project.");
+    C(1000, 440, "“Validation loss says the teacher overfits.”", "Loss bottomed out early, then rose. But its final sprites were a clear step up.");
     const V = [[2500, 2.6023], [5000, 2.5103], [7500, 2.4741], [10000, 2.4614], [12500, 2.4559], [15000, 2.4623], [17500, 2.4657], [20000, 2.4784], [22500, 2.4945], [25000, 2.5082], [27500, 2.5261], [30000, 2.5426], [32500, 2.5515], [35000, 2.5789], [37500, 2.5967], [40000, 2.6105], [42500, 2.6202], [45000, 2.6299], [47500, 2.6338], [50000, 2.6346]];
     const px = (st) => 1018 + (st / 50000) * 400, py = (v) => 430 - ((v - 2.44) / 0.2) * 80;
     E(s, "path", { d: "M" + V.map((p) => `${px(p[0]).toFixed(1)} ${py(p[1]).toFixed(1)}`).join(" L"), fill: "none", stroke: RED, "stroke-width": 2 });

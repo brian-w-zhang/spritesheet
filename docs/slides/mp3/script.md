@@ -20,7 +20,7 @@ Each column is one prompt at one seed, drawn by every version of our model: last
 That took four new generations, each testing one idea. Mosaic four picks colours first, then colour-free shapes. Five used distillation from a bigger teacher, six scaled up the teacher drawings five times, and seven learned size adjectives. The judge's scores climb, then level off.
 
 ## 4 · Training (Brian)
-The dataset is the same as MP2. Our best model was too big for a sheet, so it became a teacher: it drew a million sprites, and a smaller student learned from them. That's knowledge distillation. A million drawings beat 200 thousand; two million didn't help. For Mosaic seven we shrank some training sprites and captioned them tiny, small or little, and all three words now work.
+The dataset is the same as MP2. Our strongest model was too big for a sheet, so it became a teacher: it drew a million sprites, and a smaller student learned from them. That's knowledge distillation. A million drawings beat 200 thousand; two million didn't help. For Mosaic seven we shrank some training sprites and captioned them tiny, small or little, and all three words now work.
 
 ## 5 · How it draws (Sabrina)
 The drawing loop is the same as MP2. Each word becomes a vector, four transformer blocks mix it with everything drawn so far, and the model adds seeded noise and takes the best option. What changed is in blue: the model is twice as wide, and it picks four colours first, dark to light. Then each shape only says which of the four goes where.
@@ -43,7 +43,7 @@ Same set-up as MP2: we met weekly to pick the next idea, and Claude Code ran it 
 
 
 ## 11 · Use of AI (Mayank)
-We decided, Claude Code built and ran, and AI judges scored blind. The checks caught three claims. Size control was "done", but never trained into the students; now tiny is a third the size. CLIP liked our MP2 model more than real sprites, so we dropped it. And loss said the teacher overfit, but it drew our best snakes.
+We decided, Claude Code built and ran, and AI judges scored blind. The checks caught three claims. Size control was "done", but never trained into the students; now tiny is a third the size. CLIP liked our MP2 model more than real sprites, so we dropped it. And loss said the teacher overfit, but it drew stronger snakes.
 
 ## 12 · Doing more with less (Mayank)
 Our thesis: constraints breed creativity. On one laptop, every idea that worked came from a limit. The teacher is the ceiling: students climbed toward it, then stopped. Structure beats size. And loss and CLIP misled us, so we test what people see. Next, we'd scale the teacher and study distillation's scaling laws, try animation under the same limits, and compile any small model into a sheet. Thanks for watching.
