@@ -35,6 +35,7 @@ All 5 test prompts matched the reference pixel for pixel. Comparable to v1 by ey
 By eye, v3 does not yet beat v1: outputs average many sprites into blobs (*mode averaging*). Current work: learned variants, a VQ code grid with an autoregressive prior, guidance and a critic fine-tune. See `docs/09-experiment-log.md`.
 
 - Team Whiplash · UWaterloo SE 390 · Advanced Technology
-- Training data: Noto Emoji (Apache-2.0), Twemoji (CC-BY 4.0), Fluent Emoji (MIT), OpenMoji (CC BY-SA 4.0), Unicode CLDR annotations, PixelGPT 24×24 20K (CC BY 4.0), plus optional icon sets. Full credits will be in `ATTRIBUTION.md`. Raw data is not redistributed here; see `scripts/fetch_data.sh`.
+- Training data: Noto Emoji (Apache-2.0), Twemoji (CC-BY 4.0), Fluent Emoji (MIT), OpenMoji (CC BY-SA 4.0), Unicode CLDR annotations, PixelGPT 24×24 20K (CC BY 4.0), plus optional icon sets. Full credits: `ATTRIBUTION.md`. Raw data is not redistributed here; see `scripts/fetch_data.sh`.
+- License: code and docs are MIT (`LICENSE`); third-party data, and weights and sprites derived from it, keep their own terms (`ATTRIBUTION.md`).
 
 Start with `docs/00-README-START-HERE.md`.
