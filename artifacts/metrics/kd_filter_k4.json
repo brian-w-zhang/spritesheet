@@ -1,0 +1,17 @@
+{
+ "k": 4,
+ "captions": 250000,
+ "kept": 250000,
+ "score_mean_all": 0.4745,
+ "score_mean_kept": 0.5279,
+ "score_mean_rejected": 0.4567,
+ "mean_gap_best_minus_worst": 0.1117,
+ "kept_draw_index_share": [
+  62466,
+  62651,
+  62541,
+  62342
+ ],
+ "judge": "artifacts/model/pixjudge",
+ "source": "data/build/v3/kd_v4s_b_k4.npz"
+}

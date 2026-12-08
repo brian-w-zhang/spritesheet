@@ -1351,3 +1351,11 @@ The paired difference is +0.009 [−0.005, 0.022]. The 2M student was better on 
 - **Tests:** `tests/test_pixcell_p.py` 16 passed (overlay and bars checked cell by cell, including a jump track); the other suites 37 passed.
 - **Not done:** the deck's Studio slide still shows the old screenshot and `Prompt!B89`; the replay video was not re-rendered with the new overlay (`studio_replay.py` is updated but not re-run).
 
+
+### Mosaic 8 groundwork: best-of-4 teacher drawings, filtered by a pixel-art judge (2026-12-07) [metrics/kd_filter_k4.json; D-70]
+- **Why:** 1M → 2M teacher drawings gave no clear gain (`bank_blind_base_m2.json`), so the student copies the teacher's bad draws as faithfully as its good ones. Filtering keeps only the teacher's better draws.
+- **Teacher draws:** v4s_b + v4s_u48 (g 0.75, t 0.8, as for the 1M set), k = 4 draws per caption: 250k captions × 4 = 1M draws in 2,507 s on the M4 (`scripts/gen_teacher_codes.py --k 4`, log `kd_gen_v4s_b_k4.txt`).
+- **Judge** (`scripts/train_pixjudge.py`, `artifacts/model/pixjudge/eval.json`): a small contrastive sprite ↔ caption model trained only on real PixelGPT train sprites (4,000 steps, batch 512). Held-out validation, 1,000 sprites: R@1 0.155, R@10 0.474 (chance 0.01), median rank 12. It is deliberately not an evaluation judge: E1 (Qwen3-VL) and the blind reviews stay independent.
+- **Filter** (`scripts/filter_kd.py`): judge score kept 0.528 vs rejected 0.457 (mean best-minus-worst gap 0.112). Each draw position is kept equally often (62.3–62.7k), so there is no position bias.
+- **By eye** (24 random captions, local-only contact sheet: teacher drawings are made of PixelGPT-derived patches): the picks are plausible but noisy. They are sensible for ring, white jerboa, shelf and bracelet; close calls look arbitrary.
+- **Next:** fine-tune Mosaic 7 (v4s_kd256m_tiny_long) for 20k steps on the 250k kept draws (kd-mix 0.75, p-tiny 0.4, lr 3e-4) → v4s_kd256m_best, then E1 at g 0.3 and g 0, paired against Mosaic 7.
