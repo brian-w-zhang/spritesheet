@@ -1,11 +1,12 @@
 """Assemble the MP3 video: each slide of the deck (1920x1080, rendered from docs/slides/mp3 served on :8765) is shown for
-exactly as long as its narration, with the two clips cut in:
+exactly as long as its narration, with the clips cut in:
+  slide 5: img/slide05_anim.mp4 (the whole slide, "a red mushroom" drawn step by step from the live sheet; made by
+           scripts/deck_mp3_slide5_anim.py) from the first frame, looped;
   slide 8: img/bank_zoom.mp4 full-screen from the words "Looking through the bank" to the end of the slide
            (it holds on its last frame, the whole bank, if the take is longer than the clip);
-  slide 9: img/studio_steps.mp4 over the Studio image (same box as the static image) from "For learning",
-           holding on step 64 until the slide ends.
-Cue times come from the word position in script.md (the take is assumed to be read at an even pace), unless given with
---cue8/--cue9 in seconds from the start of the trimmed take.
+  slide 9: img/studio_steps.mp4 over the Studio image (same box as the static image) from the first frame, looped.
+The slide-8 cue comes from the word position in script.md (the take is assumed to be read at an even pace), unless
+given with --cue8 in seconds from the start of the trimmed take.
 
   uv run --with playwright python scripts/build_mp3_video.py AUDIO_DIR [--out video.mp4]
 AUDIO_DIR holds one file per slide whose name starts with the slide number: 01_brian.m4a ... 12_mayank.m4a.
@@ -17,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DECK = os.path.join(ROOT, "docs", "slides", "mp3")
 FF = os.environ.get("FFMPEG", "ffmpeg"); FP = FF.replace("ffmpeg", "ffprobe") if "/" in FF else "ffprobe"
 STUDIO_BOX = (241, 395, 910, 350)          # x, y, w, h of the Studio image on slide 9 at 1920x1080 (measured from the deck)
-CUES = {8: "Looking through the bank", 9: "For learning"}
+CUES = {8: "Looking through the bank"}
 PAD = 0.25
 
 def run(*a): subprocess.run(a, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
@@ -47,7 +48,7 @@ def render_slides(dst):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("audio"); ap.add_argument("--out", default=os.path.join(DECK, "video", "mp3_video.mp4"))
-    ap.add_argument("--cue8", type=float); ap.add_argument("--cue9", type=float)
+    ap.add_argument("--cue8", type=float)
     a = ap.parse_args()
     tmp = tempfile.mkdtemp(prefix="mp3vid_")
     n = render_slides(tmp); print("slides rendered:", n, flush=True)
@@ -75,8 +76,12 @@ def main():
             ins = ["-i", clip, "-i", wav]
         elif k == 9:
             x, y, w, h = STUDIO_BOX; clip = os.path.join(DECK, "img", "studio_steps.mp4")
-            vf = f"[1:v]scale={w}:{h}:flags=lanczos,setpts=PTS-STARTPTS+{cue:.3f}/TB[c];[0:v][c]overlay={x}:{y}:eof_action=repeat,format=yuv420p[v];" + audio_f.format(a=2)
-            ins = ["-i", clip, "-i", wav]
+            vf = f"[1:v]scale={w}:{h}:flags=lanczos[c];[0:v][c]overlay={x}:{y},format=yuv420p[v];" + audio_f.format(a=2)
+            ins = ["-stream_loop", "-1", "-i", clip, "-i", wav]
+        elif k == 5:
+            clip = os.path.join(DECK, "img", "slide05_anim.mp4")
+            vf = "[1:v]scale=1920:1080,fps=30,format=yuv420p[v];" + audio_f.format(a=2)
+            ins = ["-stream_loop", "-1", "-i", clip, "-i", wav]
         else:
             vf = "[0:v]format=yuv420p[v];" + audio_f.format(a=1); ins = ["-i", wav]
         run(FF, "-y", "-loop", "1", "-framerate", "30", "-t", f"{d:.3f}", "-i", img, *ins, "-filter_complex", vf,

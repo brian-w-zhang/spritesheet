@@ -17,8 +17,10 @@ A = sys.argv[1] if len(sys.argv) > 1 else "earth golem"
 PAN_BLOCKS = 4                              # blocks covered by the pan before the zoom-out takes over
 W, H, FPS = 1920, 1080, 30
 S_PAN = 52                                   # pixels per atlas cell while panning (model names show from 40)
-T = dict(hold0=0.3, ramp=1.0, pan=4.0, zoom0=3.3, zoom=3.3, end=7.5)   # s; fits "Looking through the bank ... known gap"
+T = dict(hold0=0.3, ramp=1.0, pan=4.0, drift0=2.8, drift=2.0, zoom0=4.2, zoom=5.8, end=11.0)   # s; ~10 s of narration after the cue
+DRIFT_ROWS = 1.2                            # prompt-block rows the camera drifts down while the pan slows into the zoom
 FF = os.environ.get("FFMPEG", "ffmpeg")
+SKIP = {"v4skd256mb"}                       # Mosaic 8 stays out of the MP3 presentation (bank only)
 
 def ease(u): return u * u * (3 - 2 * u)
 
@@ -29,6 +31,7 @@ with sync_playwright() as p:
     pg.wait_for_function("window.__atlas && window.__atlas.meta && window.__atlas.L.secs.length > 0", timeout=120_000)
     order = pg.evaluate("Object.keys(window.__atlas.meta.models)")
     # switch every model on (the chips are labelled M1, M4 Large, ...): click the ones not yet selected
+    order = [k for k in order if k not in SKIP]
     for k in order:
         lab = pg.evaluate(f"window.__atlas.meta.models['{k}'].label").replace("Mosaic ", "M")
         on = pg.evaluate(f"window.__atlas.L.secs.some(s => s.kind === 'sprite' && s.models.includes('{k}'))")
@@ -38,6 +41,8 @@ with sync_playwright() as p:
     n = pg.evaluate("window.__atlas.L.secs.find(s => s.kind === 'sprite').models.length")
     print("models on:", n, flush=True)
     pg.add_style_tag(content="nextjs-portal { display: none !important; }")   # the dev-server badge
+    pg.evaluate("""(skip) => { const L = skip.map(k => window.__atlas.meta.models[k].label.replace('Mosaic ', 'M'));
+      document.querySelectorAll('button').forEach(b => { if (L.includes(b.textContent.trim())) b.style.display = 'none'; }); }""", list(SKIP))
     pg.mouse.move(W - 2, H - 2)              # keep the hover highlight out of frame
     geo = pg.evaluate("""(a) => {
       const S = window.__atlas, ps = S.meta.prompts, LEFT = 10;
@@ -67,7 +72,9 @@ with sync_playwright() as p:
         s = math.exp(math.log(S_PAN) * (1 - u) + math.log(sf) * u)
         v = (S_PAN / s - 1) / (S_PAN / sf - 1)                   # centre moves in step with the zoom, in screen terms
         x = panx(t)
-        return (x + (c2[0] - x) * v, cy + (c2[1] - cy) * v, s)
+        dy = DRIFT_ROWS * a["sy"] * ease(min(1, max(0, (t - T["drift0"]) / T["drift"])))   # a gentle turn downward
+        y = cy + dy
+        return (x + (c2[0] - x) * v, y + (c2[1] - y) * v, s)
 
     ff = subprocess.Popen([FF, "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-i", "-",
                            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-preset", "slow", "-movflags", "+faststart", OUT],
