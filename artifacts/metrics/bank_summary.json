@@ -201,6 +201,17 @@
    "time": "2026-12-03 09:53",
    "mean_clip_text": 0.3347,
    "mean_clip_real": 0.9144
+  },
+  "v4skd256mb": {
+   "spec": "v4s_kd256m_best@g=0.3:t=0.8:u=v4s_u48",
+   "sprites": 56056,
+   "seconds": 2870.7,
+   "ms_per_sprite": 51.21,
+   "distinct_per_prompt_mean": 8.0,
+   "device": "cpu",
+   "time": "2026-12-08 03:36",
+   "mean_clip_text": 0.3374,
+   "mean_clip_real": 0.918
   }
  }
 }

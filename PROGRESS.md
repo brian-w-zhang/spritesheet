@@ -153,3 +153,5 @@ Started 2026-11-04 ~00:30 EST (overnight `/goal` run). Updated after every miles
     - learner test (`docs/11-learner-test.md`) and the human naming test (5+ viewers);
     - the deck's yellow cells;
     - recording the video.
+
+- **2026-12-08 · Mosaic 8 in the generation bank (not in the MP3 deck or script).** `scripts/bank_add_models.py --add v4skd256mb=v4s_kd256m_best@g=0.3:t=0.8:u=v4s_u48`: 7,007 prompts × 8 seeds = 56,056 sprites, 8 distinct per prompt, 2,871 s on CPU (`artifacts/metrics/bank_summary.json`). Atlas model order gains `v4skd256mb` (M8 chip). Deployed to spritesheet-bank.vercel.app; `/mural4` checked still 404.

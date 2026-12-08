@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const ORDER = ["v1", "v2", "v3", "v4s", "v4sb", "v4skd", "v4skd192", "v4skd256", "v4skd192m", "v4skd256m", "v4skd256m2",
-  "v4skd256mt", "v4skd256mtl"];                         // oldest -> newest, drawn top -> bottom in each block
+  "v4skd256mt", "v4skd256mtl", "v4skd256mb"];                       // oldest -> newest, drawn top -> bottom in each block
 const DEFAULT = ["v1", "v3", "v4skd256mtl"];            // MP2 start, MP2 demo, MP3 demo
 const SEEDS = 8, LEFT = 10, HEAD = 8, GAP = 8;          // label margin (cols), section header (rows), gap between sections
 

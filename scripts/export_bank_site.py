@@ -29,6 +29,7 @@ NAMES = {
     "v4skd256m2": ("Mosaic 6.1", 6, "Mosaic 6 on 2M teacher samples"),
     "v4skd256mt": ("Mosaic 7 Preview", 7, "Mosaic 6 + size control ('tiny X' draws small), short fine-tune"),
     "v4skd256mtl": ("Mosaic 7", 7, "Mosaic 6 + size control, full fine-tune; the current Sheets demo build"),
+    "v4skd256mb": ("Mosaic 8", 8, "Mosaic 7 fine-tuned on filtered teacher drawings (best of 4 per caption, picked by a judge); same size (2.7M)"),
 }
 
 
