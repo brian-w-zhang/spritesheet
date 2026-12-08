@@ -5,10 +5,10 @@ The working copy is the Notion page "MP3 video script (source of truth)"; this f
 | Speaker | Slides | Words | Time |
 |---|---|---|---|
 | Brian | 1 Cover · 2 Since MP2 · 3 Generations · 4 Training | 218 | 1:27 |
-| Sabrina | 5 How it draws · 6 Compiler · 7 Judging | 198 | 1:19 |
+| Sabrina | 5 How it draws · 6 Compiler · 7 Judging | 192 | 1:17 |
 | Adrian | 8 Gallery · 9 Critiques and Studio | 141 | 0:56 |
 | Mayank | 10 How we worked · 11 Use of AI · 12 Lessons | 196 | 1:18 |
-| **Total** | | **~753** | **~5:01** |
+| **Total** | | **~747** | **~4:59** |
 
 ## 1 · Cover (Brian)
 Hi, we're Team Whiplash. In MP2, we built a text-to-pixel-art model that runs entirely as Google Sheets formulas. For MP3, we made it draw clearer sprites, run much faster, and show its work.
@@ -23,7 +23,7 @@ Our model family is called Mosaic; MP2 ended on version three. Each new generati
 Scaling up Mosaic four improved its sprites, but the bigger model no longer fit in a spreadsheet. So it became a teacher: it drew a million training sprites, and we distilled that into a student small enough for the sheet. A million drawings beat 200 thousand; two million didn't help as much. For our latest model, we shrank some training sprites and captioned them tiny, small or little, and all three words now work.
 
 ## 5 · How it draws (Sabrina)
-In Mosaic 7, each word becomes a vector, four transformer blocks mix it with everything drawn so far, and the model picks the next three-by-three patch, with the seed adding randomness. Compared to MP2, the model is twice as wide, and it picks a four-colour palette first, dark to light. Patches no longer have colours baked in: each pixel just points to a palette colour, so the same 1,024 patches can draw any shape in any colours.
+Each word becomes a vector, four transformer blocks mix it with everything drawn so far, and the model picks the next three-by-three patch, with the seed adding randomness. Compared to MP2, the model is twice as wide, and it picks a four-colour palette first, dark to light. Patches no longer have colours baked in: each pixel just points to a palette colour, so the same 1,024 patches work in any colours.
 
 ## 6 · Compiler (Sabrina)
 Pixcell is our compiler: it turns the trained model into spreadsheet formulas. After profiling the real sheet in Chrome, it now writes one formula per row of a matrix multiply instead of one per multiply-add. Array formulas can be silently wrong in Sheets, so every build is read back and checked pixel for pixel against our Python reference.
