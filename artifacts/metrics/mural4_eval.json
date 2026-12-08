@@ -1,0 +1,15 @@
+{
+ "model": "mural4",
+ "prompts": 1000,
+ "seeds": 2,
+ "tau": 0.9,
+ "size": 64,
+ "patch": 4,
+ "clip_match": 0.2977,
+ "clip_shuffled": 0.2836,
+ "r_at_1": 0.006,
+ "r_at_10": 0.0455,
+ "chance_r_at_10": 0.01,
+ "seed_diversity": 0.9389,
+ "note": "CLIP ViT-B/32 on 64x64 drawings upscaled to 224 (nearest); held-out prompts from teacher.py seed 999"
+}

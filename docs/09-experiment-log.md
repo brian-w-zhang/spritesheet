@@ -1304,3 +1304,23 @@ The paired difference is +0.009 [−0.005, 0.022]. The 2M student was better on 
 - 18,132 pictures: 14,960 CC0 artworks with metadata captions, plus 3,172 SD-Turbo teacher drawings (the teacher was paused at ~3k of 6k so training could have the GPU). With mirrors, 36,264 training grids.
 - 64×64, 64 colours, 1,024 learned 4×4 patches. Reconstruction error 11.44 (mean abs RGB); 1,021 of the 1,024 codes are used.
 - Training: PatchGPT dm128 L5 H4, 10k steps, batch 48, 40% teacher drawings per batch (`artifacts/runs/mural4/`).
+
+### Mural 4 run 1: results (2026-12-07) [metrics/mural4_eval.json; eval/mural4/mural4/sheet_0..3.png]
+- **Training:** 10k steps in 48 min. Val NLL 3.151, token accuracy 0.315; the curve was flat from about 8k steps. 1.13M params.
+- **Held-out eval:** 1,000 prompts × 2 seeds, CLIP ViT-B/32.
+
+  | | Score |
+  |---|---|
+  | Match to own prompt | 0.298 |
+  | Match to a shuffled prompt | 0.284 |
+  | R@1 | 0.6% |
+  | R@10 | 4.6% (chance 1%) |
+  | Seeds differ | 94% of pixels |
+
+- **By eye:** painterly colour fields (sea, sky, cliffs, dusk palettes) with loose structure. Night and space prompts get dark palettes, and sea or lake prompts get blue water. Objects and creatures are not recognisable: no fox, lighthouse or ramen. Many pictures show horizontal smear artefacts from patch boundaries.
+- **Verdict:** above chance, but not good enough to show as a result. It reads as "impressionist mush". Not added to the deck or atlas.
+- **Likely limits, in order:**
+  1. Data: art captions come from museum titles ("Landscape with …"), and only ~3k teacher drawings, which are the ones that pair simple prompts with clear subjects.
+  2. Model size: 1.1M params over 256 picks of 1,024 codes.
+  3. Training length.
+- **Next:** finish the 6k teacher drawings and weight them more; caption art with the local VLM; then a dm192 model for 30k+ steps.
