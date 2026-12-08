@@ -178,7 +178,7 @@ export default function Atlas() {
     (async () => {
       const m = await (await fetch("/data/meta.json")).json();
       setMeta(m);
-      try { const r = await fetch("/data/mural/meta.json"); if (r.ok) setMural(await r.json()); } catch {}
+      // Mural scenes are kept out of the atlas: it shows the Mosaic sprite models only (mural data stays in public/data/mural).
     })().catch((e) => setErr(`Could not load the bank: ${e.message}`));
   }, []);
 
