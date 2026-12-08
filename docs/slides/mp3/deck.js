@@ -265,11 +265,11 @@
     const X = 960, W = 480;
     Q("Too slow to play with.", X, 4, W, 22);
     did("Profiled the real sheet in Chrome, then wrote one formula per row instead of one per multiply-add.", X, 44, W);
-    lab(s, X, 128, "First redraw after opening the sheet");
-    E(s, "rect", { x: X, y: 138, width: 400, height: 30, fill: GREY }); txt(s, X + 410, 159, "378 s", { size: 18, weight: 600, fill: MUT });
-    E(s, "rect", { x: X, y: 176, width: 400 * 32 / 378, height: 30, fill: ACC }); txt(s, X + 400 * 32 / 378 + 10, 199, "32 s", { size: 24, weight: 700, fill: ACC });
-    txt(s, X + 120, 199, "then about 10 s per new prompt", { size: 13.5, fill: MUT });
-    E(s, "line", { x1: X, x2: X + W, y1: 260, y2: 260, stroke: LINE });
+    H(d, `<div style="display:flex;align-items:baseline;gap:12px"><div style="font:700 52px var(--sans);color:var(--acc);letter-spacing:-0.02em">~10 s</div><div style="font:500 16px/1.35 var(--sans);color:var(--ink)">per new prompt<div style="font:400 13px var(--sans);color:var(--muted)">Mosaic 7 in Chrome: 9.6–12.1 s over 4 prompts</div></div></div>`, X, 96, W);
+    lab(s, X, 196, "First redraw after opening the sheet, MP2 → now");
+    E(s, "rect", { x: X, y: 205, width: 400, height: 20, fill: GREY }); txt(s, X + 410, 221, "378 s", { size: 15, weight: 600, fill: MUT });
+    E(s, "rect", { x: X, y: 230, width: 400 * 32 / 378, height: 20, fill: ACC }); txt(s, X + 400 * 32 / 378 + 10, 246, "32 s", { size: 15, weight: 700, fill: ACC });
+    E(s, "line", { x1: X, x2: X + W, y1: 266, y2: 266, stroke: LINE });
     // best of 8 (replaces the guidance check, which only covered Mosaic 5)
     Q("Best of 8 hides the typical sprite.", X, 282, W, 22);
     did("We now judge every seed, blind (slide 7), and show whole rows of seeds, not just the best one.", X, 322, W);
