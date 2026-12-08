@@ -38,7 +38,9 @@ Every sprite lives in our generation bank: over seven hundred thousand, from sev
 *[Cut to `img/bank_zoom.mp4` (7.5 s) from "Looking through the bank": the real atlas page with all 13 models, starting on earth golem, easing into a pan through four golems that blends into the zoom-out to the whole bank. Made by `scripts/deck_mp3_bankrec.py`.]*
 
 ## 9 · Critiques and Studio (Adrian)
-We read every peer critique and prioritized the most common feedback: make it something people can learn from, make it faster, and show quality honestly. For learning, we built Studio: formula panels beside the sprite. Type a step and the live sheet shows where the model looked, the five patches it weighed, and how sure it was. A new prompt now draws in about ten seconds, and the bank shows every seed. We turned down a toy-sized sheet and LAMBDA formulas, and adapted people naming sprites into our AI judges.
+We read every peer critique and prioritized the most common feedback: make it something people can learn from, make it faster, and show quality honestly. For learning, we built Studio: formula panels beside the sprite. Type a step and the live sheet shows where the model looked, the five patches it weighed, and how sure it was.
+
+*[From "For learning": play `img/studio_steps.mp4` (9.5 s, steps 1 → 64 read live from the sheet) over the Studio image at x 241, y 395, 910 × 350 on the 1920 × 1080 slide; preview `img/studio_steps_on_slide.mp4`. Made by `scripts/deck_mp3_studio_rec.py`.]* A new prompt now draws in about ten seconds, and the bank shows every seed. We turned down a toy-sized sheet and LAMBDA formulas, and adapted people naming sprites into our AI judges.
 
 ## 10 · How we worked (Mayank)
 So how did we work? Like MP2, a weekly meeting picked the next idea, and Claude Code ran it in between, through one loop: train overnight, judge blind, look, then keep or drop. Take distillation. A meeting proposed letting our big model draw training data. The first student came back clearer, so we kept it. A wider student fit the sheet as Mosaic five, and a million drawings made Mosaic six.
