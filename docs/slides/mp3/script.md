@@ -4,49 +4,49 @@ The working copy is the Notion page "MP3 video script (source of truth)"; this f
 
 | Speaker | Slides | Words | Time |
 |---|---|---|---|
-| Brian | 1 Cover · 2 Since MP2 · 3 Generations · 4 Training | 223 | 1:29 |
-| Sabrina | 5 How it draws · 6 Compiler · 7 Judging | 176 | 1:10 |
-| Adrian | 8 Gallery · 9 Critiques and Studio | 148 | 0:59 |
-| Mayank | 10 How we worked · 11 Use of AI · 12 Lessons | 197 | 1:19 |
-| **Total** | | **~744** | **~4:58** |
+| Brian | 1 Cover · 2 Since MP2 · 3 Generations · 4 Training | 216 | 1:26 |
+| Sabrina | 5 How it draws · 6 Compiler · 7 Judging | 190 | 1:16 |
+| Adrian | 8 Gallery · 9 Critiques and Studio | 146 | 0:58 |
+| Mayank | 10 How we worked · 11 Use of AI · 12 Lessons | 196 | 1:18 |
+| **Total** | | **~748** | **~4:59** |
 
 ## 1 · Cover (Brian)
-Hi, we're Team Whiplash. SpriteSheet turns a text prompt into pixel art, and every step of the model is a Google Sheets formula, so you can read an image model cell by cell. Every sprite behind me was drawn by this term's model.
+Hi, we're Team Whiplash. SpriteSheet is our text-to-pixel-art model that runs entirely as Google Sheets formulas. This term we made it draw clearer sprites, redraw in seconds, and explain itself.
 
 ## 2 · Since MP2 (Brian)
-Each column is one prompt at one seed, drawn by every version of our model: last term on top, today's sheet at the bottom. A vision model now names 67 percent of our sprites, about as many as real training sprites, and twice as many have clean shapes. The workbook went from half a million formulas to eighteen thousand, and the first redraw from six minutes to thirty seconds.
+Each column is one prompt at one seed, drawn by every version: MP2's at the top, today's at the bottom. A vision model that sees only the picture now names 67 percent of our sprites, about as many as real training sprites, and twice as many have clear shapes. The workbook went from half a million formulas to eighteen thousand, and the first redraw from six minutes to thirty seconds.
 
 ## 3 · Generations (Brian)
-That took four new generations, each testing one idea. Mosaic four picks colours first, then colour-free shapes. Five used distillation from a bigger teacher, six scaled up the teacher drawings five times, and seven learned size adjectives. The judge's scores climb, then level off.
+We call each model generation Mosaic; MP2 ended on Mosaic three. This term added four, each testing one idea. Four picks colours first, then colour-free shapes. Five learns from a bigger teacher model. Six learns from five times more teacher drawings. Seven understands size words. The judge's scores climb, then level off.
 
 ## 4 · Training (Brian)
-The dataset is the same as MP2. Our strongest model was too big for a sheet, so it became a teacher: it drew a million sprites, and a smaller student learned from them. That's knowledge distillation. A million drawings beat 200 thousand; two million didn't help. For Mosaic seven we shrank some training sprites and captioned them tiny, small or little, and all three words now work.
+Our strongest model was too big for a sheet, so it became a teacher: it drew a million sprites, and a smaller student that fits the sheet learned from them. That's knowledge distillation. A million drawings beat 200 thousand; two million didn't help. For Mosaic seven we shrank some training sprites and captioned them tiny, small or little, and all three words now work.
 
 ## 5 · How it draws (Sabrina)
-The drawing loop is the same as MP2. Each word becomes a vector, four transformer blocks mix it with everything drawn so far, and the model adds seeded noise and takes the best option. What changed is in blue: the model is twice as wide, and it picks four colours first, dark to light. Then each shape only says which of the four goes where.
+Each word becomes a vector, four transformer blocks mix it with everything drawn so far, and the model picks the next three-by-three patch, with the seed adding randomness. Blue marks what changed. The model is twice as wide, and it picks four colours first, dark to light. Then each shape only says which of the four goes where, so one shape works in any colour.
 
 ## 6 · Compiler (Sabrina)
-Our compiler, Pixcell, turns the model into formulas. After profiling the real sheet in Chrome, we write one formula per row instead of one per multiply-add. One trap: array formulas can be silently wrong in Sheets, so every build is read back and checked pixel for pixel.
+Pixcell is our compiler: it turns the trained model into spreadsheet formulas. After profiling the real sheet in Chrome, it now writes one formula per row of a matrix multiply instead of one per multiply-add: 27 times fewer formulas. Array formulas can be silently wrong in Sheets, so every build is read back and checked pixel for pixel against our Python reference.
 
 ## 7 · Judging (Sabrina)
-Critics said best-of-eight hides typical quality, so we built two blind tests. Graders see all eight seeds with model names hidden: for "moth", MP2's model got three of eight, Mosaic five got all eight. Across 744 prompts, recognisable seeds went from 36 to 61 percent. And a vision model sees only the picture and picks from five words: it called MP2's house a potion.
+To show typical quality, not our best seed of eight, we built two blind tests. AI graders see all eight seeds with model names hidden: for "moth", MP2's model got three of eight, Mosaic five got all eight. Across 744 prompts, recognisable seeds went from 36 to 61 percent. And the vision model picks from five words: it called MP2's house a potion.
 
 
 ## 8 · Gallery (Adrian)
-We trained thirteen model variants. Here's the history, one prompt per column. On the right, Mosaic seven on word pairs it never saw together, like a magic golem, and every seed, none picked. All seven thousand prompts are in our online bank; four-legged animals are still weak.
+Thirteen model variants in all. On the left, the history, one prompt per column. On the right, Mosaic seven on word pairs that never appear together in a training caption, like magic golem, with every seed shown. All seven thousand prompts are in our online bank. The weak spot: four-legged animals.
 
 ## 9 · Critiques and Studio (Adrian)
-Three critiques changed the project. The biggest: a newcomer needs a path through the tabs. So we built Studio beside the sprite, still pure formulas. Type a step: it shows where the model looked, the shapes it weighed, and how sure it was. The sheet was too slow, so we profiled it: a new prompt now draws in about ten seconds. Best-of-eight hid the typical sprite, so we judge every seed. We turned down a toy-sized sheet, since we'd rather speed up the real one, and LAMBDA, which breaks our parity checks. People naming sprites became our AI judges, to scale.
+The peer critiques changed three things. A newcomer needs a path through 84 tabs, so we built Studio: panels beside the sprite, still pure formulas. Pick a step and it shows where the model looked, what it weighed, and how sure it was. A new prompt now draws in about ten seconds, and we judge every seed, not the best of eight. We turned down a toy-sized sheet, to speed up the real one instead, and LAMBDA formulas, which break in the engines we check against. People naming sprites became our AI judges, to scale.
 
 ## 10 · How we worked (Mayank)
-Same set-up as MP2: we met weekly to pick the next idea, and Claude Code ran it in between. Here's one idea, start to finish. Our big model drew higher-quality crabs but was too big for a sheet, so it drew training data for a small student. The first student got clearer; a wider one fit the sheet as Mosaic five, and more drawings made Mosaic six.
+Same set-up as MP2: a weekly meeting to review results and pick the next idea, with Claude Code running it in between. Here's one idea, start to finish: the teacher's higher-quality crabs became training data, the first student got clearer, a wider one fit the sheet as Mosaic five, and more drawings made Mosaic six.
 
 
 ## 11 · Use of AI (Mayank)
-We decided, Claude Code built and ran, and AI judges scored blind. The checks caught three claims. Size control was "done", but never trained into the students; now tiny is a third the size. CLIP liked our MP2 model more than real sprites, so we dropped it. And loss said the teacher overfit, but it drew stronger snakes.
+We decided what to try; Claude Code built and ran it; AI judges scored blind. The checks caught three wrong claims. Size control was marked done but never reached the students; now tiny is a third the size. CLIP liked our MP2 model more than real sprites, so we dropped it. And validation loss said the teacher overfit, but it drew stronger snakes.
 
 ## 12 · Doing more with less (Mayank)
-Our thesis: constraints breed creativity. On one laptop, every idea that worked came from a limit. The teacher is the ceiling: students climbed toward it, then stopped. Structure beats size. And every number has to earn our trust: loss and CLIP misled us. In SE 490, we'd scale the teacher and study distillation's scaling laws, try animation under the same limits, and compile any small model into a sheet. Thanks for watching.
+Our thesis: constraints breed creativity. On one laptop, every idea that worked came from a limit. The teacher is the ceiling: students climbed toward it, then stopped. Structure beats size, in the model and in the formulas. And every number has to earn our trust: loss and CLIP misled us. In SE 490, we'd scale the teacher and study distillation's scaling laws, try animation under the same limits, and compile other small models into sheets. Thanks for watching.
 
 ## Sources
 - Progress grid, generation cards, gallery (history, unseen pairs n_train = 0, wall), blind row, vision-judge example (E1 item 112 "a giant house", seed 2, raw answers in `artifacts/eval/e1/*/vlm.json`), crab story, teacher snake: `scripts/deck_mp3_figs.py` → `img/figs.json` (prompts, seeds, models).
