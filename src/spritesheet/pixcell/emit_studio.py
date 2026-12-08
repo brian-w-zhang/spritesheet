@@ -63,7 +63,7 @@ def emit_studio(wb: Workbook, cfg, L: int, T: int, S: int, render: bool, r_top: 
     # row 1: patch #, token t+1 (Score row), attention row n+1, max, Z, picked code, p(picked), rank
     sel = "Studio!$A$1"
     wb.add_block("Studio.sel", St, 1, 1, 1, 8)
-    wb.set(St, 1, 1, f'=MAX(1,MIN({NP},INT(VALUE({SEL_IN}&""))))')   # D-69: the dropdown stores "01".."64" as text
+    wb.set(St, 1, 1, f"=MAX(1,MIN({NP},INT(1*{SEL_IN})))")   # D-69: the dropdown stores "01".."64" as text; 1* converts
     wb.set(St, 1, 2, f"=$A$1+{S}")                           # Score / Codes row (1-based) of the picked shape
     wb.set(St, 1, 3, f"=$A$1+{S + L - 1}")                   # attention row (1-based) whose output picked it
     TI = wb.add_block("Studio.tidx", St, 3, 1, 1, T)          # constant 1..T (one-hot row selector)
