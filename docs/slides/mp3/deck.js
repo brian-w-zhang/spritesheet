@@ -273,15 +273,15 @@
     const Q = (t, x, y, w, size) => H(d, `<div style="font:500 ${size}px/1.25 var(--sans);letter-spacing:-0.01em">“${t}”</div>`, x, y, w);
     const did = (t, x, y, w) => H(d, `<div style="display:flex;gap:10px;align-items:baseline;font:400 15px/1.4 var(--sans);color:var(--muted)"><span style="color:var(--acc);font-weight:600">→</span><span>${t}</span></div>`, x, y, w);
     // hero: Studio (D-72: the step is one number cell); speed and guidance beside it
-    box(s, 0, 0, 920, 600, { fill: "#fff" });
+    box(s, 0, 0, 920, 506, { fill: "#fff" });
     Q("Make it something people can learn from.", 26, 20, 860, 30);
     did("84 tabs is a lot to follow, so we built <b style=\"color:var(--ink)\">Studio</b> right beside the sprite, all formulas. Type a step, and every panel redraws for it.", 26, 70, 860);
-    H(d, `<img src="img/studio_crit.png" style="width:868px;display:block;border:1px solid ${LINE}">`, 26, 112, 868);
+    H(d, `<img src="img/studio_crit.png" style="width:760px;display:block;border:1px solid ${LINE}">`, 80, 104, 760);
     const cap = [["Attention", "the sprite so far; green = the patches it looked at, amber = the one it is drawing."],
                  ["Choices", "the 5 shapes it weighed, with odds, and how much it listened to each word."],
                  ["Certainty", "one bar per step, taller = surer; the chosen step is amber."]];
-    H(d, `<div style="display:flex;gap:22px;font:400 14px/1.4 var(--sans);color:var(--muted)">${cap.map(([a, b]) => `<div style="flex:1"><b style="color:var(--ink)">${a}</b>: ${b}</div>`).join("")}</div>`, 26, 462, 868);
-    H(d, `<div style="font:400 13px var(--sans);color:var(--faint)">"cute jellyfish", seed 1, step 50, on the live Mosaic 7 sheet.</div>`, 26, 560, 868);
+    H(d, `<div style="display:flex;gap:22px;font:400 14px/1.4 var(--sans);color:var(--muted)">${cap.map(([a, b]) => `<div style="flex:1"><b style="color:var(--ink)">${a}</b>: ${b}</div>`).join("")}</div>`, 26, 414, 868);
+    H(d, `<div style="font:400 13px var(--sans);color:var(--faint)">"cute jellyfish", seed 1, step 50, on the live Mosaic 7 sheet.</div>`, 26, 482, 868);
     // speed
     const X = 960, W = 480;
     Q("Too slow to play with.", X, 4, W, 22);
@@ -292,14 +292,20 @@
       txt(s, X, y + 12, b[0], { size: 13.5 }); E(s, "rect", { x: X, y: y + 18, width: w, height: 20, fill: b[2] });
       txt(s, X + w + 8, y + 33, (b[1] >= 100 ? Math.round(b[1]) : b[1]) + " s", { size: 14, weight: 600, fill: k ? ACC : MUT });
     });
-    H(d, "MP2 later edits: not measured (Chrome lost its connection mid-test).", X, 266, W, "note");
-    E(s, "line", { x1: X, x2: X + W, y1: 304, y2: 304, stroke: LINE });
+    H(d, "MP2 later edits: not measured (Chrome lost its connection mid-test).", X, 262, W, "note");
+    E(s, "line", { x1: X, x2: X + W, y1: 290, y2: 290, stroke: LINE });
     // best of 8 (replaces the guidance check, which only covered Mosaic 5)
-    Q("Best of 8 hides the typical sprite.", X, 320, W, 22);
-    did("We now judge every seed, blind (slide 7), and show whole rows of seeds, not just the best one.", X, 360, W);
-    lab(s, X, 432, "\"brick\", all 8 seeds, none picked");
-    txt(s, X, 472, "MP2 model", { size: 13.5, weight: 500, fill: MUT }); txt(s, X, 523, "Mosaic 7", { size: 13.5, weight: 500, fill: MUT });
-    H(d, `<img class="pix" src="img/crit_seeds.png" style="width:390px;display:block">`, X + 90, 444, 390);
+    Q("Best of 8 hides the typical sprite.", X, 302, W, 22);
+    did("We now judge every seed, blind (slide 7), and show whole rows of seeds, not just the best one.", X, 340, W);
+    lab(s, X, 406, "\"brick\", all 8 seeds, none picked");
+    txt(s, X, 446, "MP2 model", { size: 13.5, weight: 500, fill: MUT }); txt(s, X, 497, "Mosaic 7", { size: 13.5, weight: 500, fill: MUT });
+    H(d, `<img class="pix" src="img/crit_seeds.png" style="width:390px;display:block">`, X + 90, 418, 390);
+    // suggestions we adapted or turned down (course guide: say which critiques you rejected, and why)
+    lab(s, 0, 536, "Suggestions we adapted or turned down", ACC); E(s, "line", { x1: 0, x2: 1440, y1: 544, y2: 544, stroke: LINE });
+    const NO = [["“A tiny sheet that redraws in seconds.”", "Turned down: we sped up the real model instead (about 10 s a prompt). A toy wouldn't be the model that draws the sprites."],
+                ["“Use LAMBDA and REDUCE.”", "Turned down: LAMBDA breaks in two of the engines we check pixel parity with, so we used MMULT."],
+                ["“Have people name the sprites.”", "Adapted: blind AI graders and a vision judge do it, so we could score every seed of thousands of prompts in the time we had."]];
+    NO.forEach(([q, a], k) => H(d, `<b style="font:600 15px var(--sans)">${q}</b><div style="font:400 13.5px/1.4 var(--sans);color:var(--muted);margin-top:3px">${a}</div>`, k * 490, 554, 460));
   })();
 
   // ---------- 12: how we worked (same structure as MP2, what's new, and one idea start to finish) ----------
@@ -397,7 +403,7 @@
     PX.forEach((p, k) => { const y = 434 + k * 27; txt(s, CX, y + 14, p[0], { size: 12.5, fill: MUT }); E(s, "line", { x1: CX, x2: CX + 5.7 * p[0].length, y1: y + 10, y2: y + 10, stroke: RED, "stroke-width": 1.2 }); txt(s, CX + 124, y + 14, "→ " + p[1], { size: 12.5, fill: INK, weight: 500 }); });
     // ---- where it could go (right)
     const RX = 740, RW = 700;
-    lab(s, RX, 78, "Where it could go");
+    lab(s, RX, 78, "Next, in SE 490");
     box(s, RX, 90, RW, 318, { fill: ACCBG, stroke: ACCL, sw: 1.5 });
     H(d, `<b style="font:600 19px var(--sans);color:var(--acc)">A case study in scaling distillation</b>
       <div style="font:400 14.5px/1.45 var(--sans);color:var(--ink);margin-top:6px">Our results say the student is capped by its teacher. Next: make the teacher as good as we can (more weights, then keep only its best drawings), and measure how far each step lifts the student.</div>
