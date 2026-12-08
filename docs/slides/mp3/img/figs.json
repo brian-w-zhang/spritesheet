@@ -196,19 +196,19 @@
   "source": "artifacts/bank/blind/base3"
  },
  "vlm_mc": {
-  "prompt": "a octopus",
-  "seed": 2,
+  "prompt": "a book",
+  "seed": 1,
   "options": [
-   "wizard",
-   "octopus",
-   "apple",
-   "knight",
-   "spider"
+   "house",
+   "frog",
+   "pig",
+   "wand",
+   "book"
   ],
-  "answer": "B",
+  "answer": "E",
   "picked": {
-   "v3": "E",
-   "v4skd256mtl": "B"
+   "v3": "B",
+   "v4skd256mtl": "E"
   }
  },
  "crit": {

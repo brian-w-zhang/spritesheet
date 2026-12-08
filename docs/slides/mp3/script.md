@@ -29,7 +29,7 @@ The drawing loop is the same as MP2. Each word becomes a vector, four transforme
 Our compiler, Pixcell, turns the model into formulas. After profiling the real sheet in Chrome, we write one formula per row instead of one per multiply-add. One trap: array formulas can be silently wrong in Sheets, so every build is read back and checked pixel for pixel. We also corrected our MP2 timing: in the browser, the first redraw took six minutes, not two to three.
 
 ## 7 · Judging (Sabrina)
-Critics said best-of-eight hides typical quality, so we built two blind tests. Graders see all eight seeds with model names hidden: for "globe", MP2's model got zero of eight, Mosaic five got eight. Across 744 prompts, recognisable seeds went from 36 to 61 percent. And a vision model sees only the picture and picks from five words: it called MP2's octopus a spider.
+Critics said best-of-eight hides typical quality, so we built two blind tests. Graders see all eight seeds with model names hidden: for "globe", MP2's model got zero of eight, Mosaic five got eight. Across 744 prompts, recognisable seeds went from 36 to 61 percent. And a vision model sees only the picture and picks from five words: it called MP2's book a frog.
 
 
 ## 8 · Gallery (Adrian)
@@ -52,7 +52,7 @@ We decided, Claude Code built and ran, and AI judges scored blind. The checks ca
 We learned to grade what people see, measure the real product, and that a good teacher beats a bigger student. Next time, we'd ask people sooner. Where it could go: Pixcell could compile any small model into a sheet you learn from, cell by cell. Thanks for watching.
 
 ## Sources
-- Progress grid, generation cards, gallery (history, unseen pairs n_train = 0, wall), blind row, vision-judge example (E1 item 28, seed 2, raw answers in `artifacts/eval/e1/*/vlm.json`), crab story, teacher snake: `scripts/deck_mp3_figs.py` → `img/figs.json` (prompts, seeds, models).
+- Progress grid, generation cards, gallery (history, unseen pairs n_train = 0, wall), blind row, vision-judge example (E1 item 40, seed 1, raw answers in `artifacts/eval/e1/*/vlm.json`), crab story, teacher snake: `scripts/deck_mp3_figs.py` → `img/figs.json` (prompts, seeds, models).
 - Naming 54 → 67%, clear 22 → 46%, per-generation bars, real sprites 66% / 42%: `e1_v3.json`, `e1_real.json` (local), `e1_v4s.json`, `e1_v4skd256_g3.json`, `e1_v4skd256m_g3.json`, `e1_v4skd256mtl_g3.json` (Qwen3-VL-8B, 187 prompts, seeds 1–4).
 - Blind review 36 → 61%: `bank_blind_base3.json`; grader agreement r 0.92: `bank_blind_agreement_base3_dup.json`; 200k → 1M (+4.3 [3.1, 5.5]): `bank_blind_base_m.json`; 1M → 2M (+0.9 [−0.5, 2.2]): `bank_blind_base_m2.json`.
 - Size adjectives (tiny 0.34×, small 0.30×, little 0.32×, giant 1.18× of plain area): `size_words_m7.json` (`scripts/deck_mp3_sizewords.py`).
